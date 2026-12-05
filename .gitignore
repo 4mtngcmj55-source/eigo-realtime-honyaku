@@ -1,0 +1,15 @@
+# 秘密の情報・ログイン情報（念のため）
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+
+# 依存パッケージ
+node_modules/
+
+# Windowsが自動で作るファイル
+Thumbs.db
+desktop.ini
