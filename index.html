@@ -3,86 +3,382 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://translation.googleapis.com">
-<meta name="theme-color" content="#0b6b50">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://translation.googleapis.com">
+<meta name="theme-color" content="#0f3d3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英語翻訳">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>英語リアルタイム翻訳</title>
 <style>
-:root{color-scheme:light dark;--bg:#f5f6f3;--fg:#17211d;--sub:#5b6862;--line:#d3d9d4;--accent:#0b6b50;--on:#fff;--err:#b3261e;--fs:28px}
-@media(prefers-color-scheme:dark){:root{--bg:#111714;--fg:#eef3ef;--sub:#9aa9a1;--line:#303b35;--accent:#5fd0a5;--on:#08251b;--err:#ff8a80}}
-*{box-sizing:border-box}
-html,body{overscroll-behavior:none}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:"Yu Gothic UI","Meiryo",-apple-system,"Hiragino Sans",sans-serif;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
-h1{font-size:17px;margin:0 auto 0 0}
-button,select,input{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);cursor:pointer}
-input{cursor:text;width:100%}
-select option{background:var(--bg);color:var(--fg)}
-button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
-button:disabled,select:disabled{opacity:.4;cursor:default}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#status{padding:8px 20px;font-size:14px;color:var(--sub);border-bottom:1px solid var(--line);white-space:pre-line}
+/* VOICE: 毎日ひらきたくなる、きりっと上品な英語の相棒
+   IDEA: 洋書の辞書の見出し語 × 赤シート × 手帳の習慣トラッカー。翻訳は同時通訳ブースの字幕
+   PICTURE: 深いティールの帯に大きな数字。学習中は見出し語が主役のカード
+   COLOUR and TYPE: ティールの帯、白い紙、赤シートのコーラル、達成のミント、ご褒美の黄。見出し語はセリフ体、和文はゴシック
+   LAYOUT: 上に帯、下にタブ。スマホ1カラム、最大760px */
+:root{--bg:#f2f5f4;--card:#fff;--ink:#12201f;--sub:#5a6b69;--line:#dbe4e2;--band:#0f3d3e;--bandink:#eaf4f2;--coral:#ff5a4e;--corsoft:#ffe5e2;--yel:#ffd23f;--mint:#16946f;--mintsoft:#dcf3ea;
+  --l1:#16946f;--l2:#2f6fe0;--l3:#9a4fd0;--err:#c4291d;--fs:26px;--tabh:64px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --num:"Avenir Next","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  --ja:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1516;--card:#132123;--ink:#e7efed;--sub:#92a5a2;--line:#24373a;--band:#0f2e30;--corsoft:#3a1d1b;--mint:#3fcf9f;--mintsoft:#12302a;--l1:#3fcf9f;--l2:#82aaff;--l3:#cf9bf2;--err:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ja);overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 18px;cursor:pointer;font-weight:700;letter-spacing:.02em;transition:transform .12s ease,background .2s}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+select{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.hot{background:#12201f;border-color:#12201f;color:var(--yel)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.wrap{max-width:calc(760px + 2 * max(4vw,16px));margin:0 auto;padding:0 max(4vw,16px) 40px}
+.muted{color:var(--sub);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hide,[hidden]{display:none!important}
+.band{background:var(--band);color:var(--bandink);padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px) 24px}
+.band .in{max-width:760px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{margin:0;font:600 28px/1.1 var(--serif);letter-spacing:.005em}
+.brand h1 small{font:600 12px var(--ja);opacity:.7;margin-left:8px;letter-spacing:.08em}
+.chip{font:700 12px var(--ja);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- 下のタブ ---- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;max-width:220px;min-height:52px;border:0;background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--sub);padding:0}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-selected=true]{color:var(--ink)}
+.tabbar button[aria-selected=true] svg{color:var(--coral)}
+
+/* ---- 翻訳 ---- */
+#vTr{display:flex;flex-direction:column;height:calc(100dvh - var(--tabh) - env(safe-area-inset-bottom))}
+#vTr .band{padding-bottom:18px}
+.trctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.trctl button{min-height:54px;font-size:17px;border:0}
+#go.stop{background:#fff;color:var(--coral)}
+#src{width:100%;margin-top:10px;background:rgba(255,255,255,.1);color:var(--bandink);border-color:rgba(255,255,255,.22)}
+#src option{color:#12201f;background:#fff}
+#status{padding:10px max(4vw,16px);font-size:14px;color:var(--sub);white-space:pre-line;border-bottom:1px solid var(--line);background:var(--card)}
 #status.err{color:var(--err);font-weight:700}
-#status.live{color:var(--accent);font-weight:700}
-#cfg{padding:8px 20px;border-bottom:1px solid var(--line);font-size:14px}
-#cfg summary{cursor:pointer;color:var(--sub)}
-#cfg select{width:100%;max-width:100%}
-#cfg label{display:block;margin:10px 0 4px}
-#cfg p{margin:6px 0;color:var(--sub);font-size:13px;line-height:1.5}
-main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px}
-.row{max-width:1000px;margin:0 auto 22px}
-.ja{font-size:var(--fs);line-height:1.5;font-weight:600;overflow-wrap:anywhere}
-.en{font-size:15px;line-height:1.5;color:var(--sub);overflow-wrap:anywhere}
-.tmp .ja{opacity:.6}
+#status.live{color:var(--mint);font-weight:700}
+#status.live::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:0;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.8)}}
+#cfg{padding:10px max(4vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:var(--card)}
+#cfg summary{cursor:pointer;color:var(--sub);font-weight:700}
+#cfg select,#cfg input{width:100%}
+#cfg input{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+#cfg label{display:block;margin:10px 0 4px;font-weight:700}
+#cfg p{margin:6px 0;color:var(--sub);font-size:13px;line-height:1.6}
+.tools{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+.tools button,.tools select{flex:none;min-height:40px;border-radius:99px;font-size:14px;padding:0 16px}
+#log{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px max(4vw,16px) 28px}
+#log .row{max-width:760px;margin:0 auto 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;animation:rise .3s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+#log .ja{font-size:var(--fs);line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+#log .en{font:17px/1.5 var(--serif);color:var(--sub);overflow-wrap:anywhere;margin-top:4px}
+#log .tmp{border-style:dashed}
+#log .tmp .ja{opacity:.55}
 .hide-en .en{display:none}
-[hidden]{display:none!important}
-@media(max-width:600px){
-  header{padding:10px 12px;gap:8px}
-  h1{flex-basis:100%;font-size:16px}
-  /* iPhoneで入力時に画面が拡大されないよう16px以上にする */
-  button,select,input{font-size:16px;padding:10px 12px;min-height:44px}
-  #status,#cfg{padding:8px 12px}
-  main{padding:14px 12px}
-  :root{--fs:24px}
-}
+.empty{max-width:420px;margin:8vh auto 0;text-align:center;color:var(--sub)}
+.empty b{display:block;font:600 30px/1.2 var(--serif);color:var(--ink);margin-bottom:8px}
+.empty ol{text-align:left;display:inline-block;margin:14px 0 0;padding-left:1.3em;font-size:15px;line-height:1.9}
+#log:has(.row) .empty{display:none}
+
+/* ---- 単語：ホーム ---- */
+.streak{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:end;margin-top:20px}
+.big{font:700 clamp(64px,18vw,96px)/.85 var(--num);letter-spacing:-.03em}
+.big span{font:700 18px var(--ja);letter-spacing:0;margin-left:6px}
+.today{font-size:14px;opacity:.88;padding-bottom:6px}
+.today b{font:700 22px var(--num);margin-right:2px}
+.week{display:flex;gap:clamp(6px,2vw,12px);margin-top:20px}
+.day{flex:1;text-align:center;font-size:12px;opacity:.75}
+.day i{display:block;aspect-ratio:1;max-width:38px;margin:0 auto 4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28)}
+.day.on i{background:var(--coral);border-color:var(--coral)}
+.day.now{opacity:1;font-weight:700}.day.now i{outline:2px solid #fff;outline-offset:2px}
+.lv{display:flex;align-items:center;gap:12px;margin-top:18px}.lv b{font:700 19px var(--num);color:var(--yel);white-space:nowrap}
+.xpbar{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--coral));border-radius:9px;transition:width .6s cubic-bezier(.2,1.2,.4,1)}
+#xpT{font-size:13px;opacity:.8;white-space:nowrap}
+.msg{margin:12px 0 0;font-size:14px;opacity:.9}
+.acts0{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px}.acts0 button{min-height:56px;font-size:16px}
+.msh{display:flex;justify-content:space-between;font-weight:900;font-size:15px;margin:6px 2px 8px}
+.ms{display:grid;gap:8px;margin:0 0 16px}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.mi .t{font-weight:700;font-size:15px}.mi .pb{height:6px;border-radius:5px;background:var(--line);overflow:hidden}.mi .pb i{display:block;height:100%;background:var(--coral);transition:width .5s}
+.mi .c{grid-row:1/3;grid-column:2;font:700 14px var(--num);color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.mi.got{background:var(--mintsoft);border-color:transparent}.mi.got .pb i{background:var(--mint)}.mi.got .c{color:var(--mint);border-color:var(--mint)}
+.srch{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.hits{list-style:none;padding:0;margin:6px 0 0}
+.hits button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left;font-weight:500;min-height:52px}
+.hits b{font:600 20px var(--serif)}.hits span{text-align:right;font-size:14px;color:var(--sub)}
+h2{font-size:18px;font-weight:900;margin:30px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--lc)}
+h2 .muted{font-weight:500}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.unit{text-align:left;padding:14px;min-height:150px;display:flex;flex-direction:column;gap:2px;border-radius:20px;font-weight:500;position:relative}
+.unit .n{font:700 13px var(--num);letter-spacing:.12em;color:var(--lc)}
+.unit .w{font:600 22px/1.2 var(--serif);margin-top:2px}
+.unit .r{font-size:12px;color:var(--sub)}
+.stars{font-size:15px;color:#f5b301;letter-spacing:2px;line-height:1.3}.stars i{font-style:normal;color:var(--line)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--lc)}
+.unit.done{background:var(--mintsoft);border-color:transparent}
+.badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:900;padding:2px 8px;border-radius:99px;background:var(--coral);color:#fff}
+.note{margin-top:28px}
+
+/* ---- 単語：学習 ---- */
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:calc(14px + env(safe-area-inset-top)) 0 12px}
+.head strong{font:700 15px var(--num);letter-spacing:.12em;color:var(--lc,var(--ink))}
+.back{min-height:42px;border-radius:99px;padding:0 16px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.tabs button{flex:none;min-height:40px;border-radius:99px;padding:0 16px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.aud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.aud button{min-height:36px;border-radius:99px;font-size:13px;padding:0 14px;font-weight:500}
+.aud button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 0 -6px var(--card),0 12px 0 -5px var(--line),0 26px 40px -24px rgba(0,30,30,.4);min-height:min(56vh,460px);padding:62px 22px 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:pan-y;transition:transform .25s ease,box-shadow .2s}
+.wc::before{content:"";position:absolute;top:18px;left:20px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.cno{position:absolute;top:16px;right:20px;font:500 13px var(--num);color:var(--sub);letter-spacing:.06em}
+.say{position:absolute;top:10px;left:50%;transform:translateX(-50%);min-height:40px;font-size:13px;border-radius:99px;padding:0 14px;display:flex;align-items:center;gap:6px}
+.say svg{width:16px;height:16px}
+.en{font:600 clamp(42px,12vw,68px)/1.05 var(--serif);overflow-wrap:anywhere}
+.ipa{font:400 18px "Lucida Sans Unicode","Arial Unicode MS","Hiragino Sans",sans-serif;color:var(--sub);margin-top:8px}
+.pos{display:inline-block;font-size:12px;font-weight:900;padding:1px 9px;border-radius:6px;border:1px solid var(--sub);color:var(--sub);margin-right:6px;vertical-align:2px}
+.ans{margin-top:18px;width:100%;max-width:520px}
+.ja{font-size:clamp(20px,5.4vw,25px);font-weight:900;position:relative;display:inline-block;padding:4px 14px}
+.sheet{position:absolute;inset:-2px -8px;background:var(--coral);border-radius:8px;transition:transform .35s ease,opacity .35s}
+.wc.open .sheet{transform:translateY(130%);opacity:0}
+.more{visibility:hidden;opacity:0;transition:opacity .3s .1s}
+.wc.open .more{visibility:visible;opacity:1}
+.ex{margin:14px 0 0;font:19px/1.5 var(--serif);text-align:left;border-left:3px solid var(--coral);padding:2px 0 2px 12px}
+.ex mark,.qx mark{background:none;color:var(--coral);font-weight:700}
+.exj{text-align:left;font-size:14px;color:var(--sub);padding-left:15px;margin-top:2px}
+.nt{text-align:left;font-size:13px;margin-top:10px;background:var(--bg);border-radius:10px;padding:8px 12px;line-height:1.7}
+.hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--sub);padding:0 12px}
+.wc.open .hint{display:none}
+button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+.wc[data-sw=ok]{box-shadow:0 0 0 4px var(--mint)}.wc[data-sw=ng]{box-shadow:0 0 0 4px var(--coral)}
+.wc::after{position:absolute;top:60px;padding:2px 12px;border:3px solid;border-radius:8px;font-weight:900;font-size:22px;opacity:0;transition:opacity .15s;pointer-events:none}
+.wc[data-sw=ok]::after{content:"覚えた";left:22px;color:var(--mint);transform:rotate(-12deg);opacity:1}
+.wc[data-sw=ng]::after{content:"まだ";right:22px;color:var(--coral);transform:rotate(12deg);opacity:1}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.acts button{min-height:60px;font-size:18px;border-radius:16px}
+.ng{border:1.5px solid var(--coral);color:var(--coral)}.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{display:flex;gap:3px;margin:14px 0 0}.prog i{flex:1;height:6px;border-radius:4px;background:var(--line)}.prog i.ok{background:var(--mint)}.prog i.ng{background:var(--coral)}.prog i.cur{background:var(--ink)}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.combo{font:700 16px var(--num);color:var(--coral);white-space:nowrap}
+.combo.go{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.qq{font:600 clamp(36px,10vw,54px)/1.1 var(--serif);text-align:center;margin:8px 0 18px;overflow-wrap:anywhere}
+.qq.jp{font:900 clamp(22px,6vw,28px)/1.4 var(--ja)}
+.qx{font:17px/1.5 var(--serif);text-align:center;color:var(--sub);margin:-8px 0 16px}
+.ch{display:grid;gap:10px}
+.ch button{text-align:left;min-height:58px;font-size:17px;padding:8px 18px;font-weight:600}
+.ch.en-opt button{font:600 22px var(--serif)}
+.ch button:disabled{opacity:.5}.ch button.right,.ch button.wrong{opacity:1}
+.right{background:var(--mintsoft)!important;border-color:var(--mint)!important;color:var(--ink)!important}
+.wrong{background:var(--corsoft)!important;border-color:var(--coral)!important}
+.shake{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{margin-top:14px;text-align:left}
+.fb .ex{font-size:17px}
+.nextb{width:100%;margin-top:14px;min-height:54px}
+.sp{display:flex;gap:8px;margin-top:6px}
+.sp input{flex:1;min-height:58px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font:600 24px var(--serif)}
+.sp button{min-height:58px}
+.blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--coral);color:var(--coral);font-weight:700}
+.res{text-align:center}
+.res .sc{font:700 76px/1 var(--num);letter-spacing:-.03em;margin:8px 0}
+.res .sc small{font-size:26px}
+.stamp{display:inline-block;margin:12px 0 4px;padding:4px 20px;border:4px solid var(--coral);color:var(--coral);font-size:30px;font-weight:900;border-radius:10px;transform:rotate(-6deg);animation:stamp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:rotate(-6deg) scale(2.4);opacity:0}}
+.miss{list-style:none;padding:0;margin:16px 0;text-align:left}
+.miss button{width:100%;display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-weight:500;text-align:left;min-height:50px}
+.miss b{font:600 19px var(--serif)}.miss span{text-align:right;font-size:14px}
+.rbtn{display:grid;gap:10px;margin-top:16px}
+
+/* ---- タイムアタック ---- */
+.tabar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.tabar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--yel))}
+.tasc{font:700 44px/1 var(--num)}#taT{font:700 22px var(--num)}#taT.low{color:var(--coral)}
+.pop{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;font:700 17px var(--num);color:var(--yel);background:#12201f;padding:6px 14px;border-radius:99px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);pointer-events:none;z-index:30;white-space:nowrap;animation:up 1s ease-out forwards}
+@keyframes up{0%{opacity:0;transform:translateY(-8px) scale(.85)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.taintro{text-align:center;padding:10px 0}
+.taintro .big2{font:700 64px/1 var(--num);margin:6px 0}
+
+/* ---- 記録 ---- */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 24px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.tile b{display:block;font:700 30px/1.1 var(--num)}.tile span{font-size:13px;color:var(--sub)}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rh{font-size:17px;font-weight:900;margin:26px 0 10px}
+.lvp{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.lvr{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.lvr .b{height:12px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}.lvr .b i{display:block;height:100%}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.heat i[data-v="1"]{background:color-mix(in srgb,var(--coral) 30%,var(--line))}.heat i[data-v="2"]{background:color-mix(in srgb,var(--coral) 55%,var(--line))}.heat i[data-v="3"]{background:color-mix(in srgb,var(--coral) 80%,var(--line))}.heat i[data-v="4"]{background:var(--coral)}
+.heat i.fut{background:transparent}.heat i.now{outline:2px solid var(--ink)}
+.legend{display:flex;gap:4px;align-items:center;justify-content:flex-end;font-size:12px;color:var(--sub);margin:8px 2px 0}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.days{list-style:none;padding:0;margin:0}.days li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.days .b{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.days .b i{display:block;height:100%;background:var(--coral)}
+.days .t{white-space:nowrap;color:var(--sub)}.days .t b{color:var(--ink);font-family:var(--num)}
+.bk textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:13px/1.5 ui-monospace,monospace}
+
+/* ---- 単語の詳細シート・通知 ---- */
+.scrim{position:fixed;inset:0;background:rgba(5,20,20,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.bs{width:min(760px,100%);max-height:88dvh;overflow-y:auto;background:var(--card);border-radius:26px 26px 0 0;padding:22px max(4vw,20px) calc(24px + env(safe-area-inset-bottom));animation:slide .28s cubic-bezier(.2,1,.4,1)}
+@keyframes slide{from{transform:translateY(40%)}}
+.bs .en{font-size:clamp(40px,11vw,56px)}
+.bs .ja{padding:0;margin-top:10px}
+.bs .row{margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;visibility:hidden;background:#12201f;color:#fff;padding:13px 22px;border-radius:99px;font-weight:900;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,1.4,.4,1),opacity .3s;z-index:50;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}.toast b{color:var(--yel);font-family:var(--num);font-size:20px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+@media(max-width:600px){.brand h1{font-size:25px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>英語リアルタイム翻訳</h1>
-  <button id="prep" class="main">1. 準備</button>
-  <select id="src" aria-label="音声の入力元"><option value="mic">マイクの音</option><option value="pc">タブ・PCの音</option></select>
-  <button id="go" class="main" disabled>2. 開始</button>
-  <button id="toggle" aria-pressed="true">英文を隠す</button>
-  <select id="size" aria-label="文字の大きさ"><option value="20px">文字 小</option><option value="28px" selected>文字 中</option><option value="40px">文字 大</option></select>
-  <button id="save">保存</button>
-  <button id="clear">消す</button>
-</header>
-<div id="status" role="status">読み込み中…</div>
-<details id="cfg" hidden>
-  <summary>翻訳の設定</summary>
-  <label for="prov">翻訳サービス</label>
-  <select id="prov">
-    <option value="mymemory">MyMemory(無料・1日の上限あり)</option>
-    <option value="google">Google Cloud 翻訳(APIキー必要)</option>
-  </select>
-  <div id="keybox" hidden>
-    <label for="key">Google Cloud の APIキー</label>
-    <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
-    <p>キーはこのスマホの中だけに保存され、翻訳のときGoogleにだけ送られます。Google Cloudの設定で、このサイトのURLからしか使えないよう制限しておくと安全です。</p>
+
+<!-- ================= 翻訳 ================= -->
+<section id="vTr" class="view" hidden>
+  <header class="band">
+    <div class="in">
+      <div class="brand"><h1>Live 翻訳<small>英語 → 日本語</small></h1><span class="chip" id="modeChip"></span></div>
+      <div class="trctl">
+        <button id="prep" class="pri">1. 準備</button>
+        <button id="go" class="hot" disabled>2. 開始</button>
+      </div>
+      <select id="src" aria-label="音声の入力元"><option value="mic">マイクの音を聞く</option><option value="pc">タブ・PCの音を聞く</option></select>
+    </div>
+  </header>
+  <div id="status" role="status">読み込み中…</div>
+  <details id="cfg" hidden>
+    <summary>翻訳の設定</summary>
+    <label for="prov">翻訳サービス</label>
+    <select id="prov">
+      <option value="mymemory">MyMemory(無料・1日の上限あり)</option>
+      <option value="google">Google Cloud 翻訳(APIキー必要)</option>
+    </select>
+    <div id="keybox" hidden>
+      <label for="key">Google Cloud の APIキー</label>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
+      <p>キーはこのスマホの中だけに保存され、翻訳のときGoogleにだけ送られます。Google Cloudの設定で、このサイトのURLからしか使えないよう制限しておくと安全です。</p>
+    </div>
+    <p>この端末では、英語の音声はブラウザの音声認識サービス(iPhoneはApple)で文字にし、その文字を上の翻訳サービスへ送って日本語にします。</p>
+  </details>
+  <div class="tools">
+    <button id="toggle" aria-pressed="true">英文を隠す</button>
+    <select id="size" aria-label="文字の大きさ"><option value="20px">文字 小</option><option value="26px" selected>文字 中</option><option value="36px">文字 大</option></select>
+    <button id="save">保存</button>
+    <button id="clear">消す</button>
   </div>
-  <p>この端末では、英語の音声はブラウザの音声認識サービス(iPhoneはApple)で文字にし、その文字を上の翻訳サービスへ送って日本語にします。</p>
-</details>
-<main id="log"></main>
+  <main id="log">
+    <div class="empty"><b>Listen &amp; Read</b>聞こえた英語が、ここに日本語で流れます。<ol><li>「1. 準備」を押す</li><li>「2. 開始」を押す</li><li>英語の音声を聞かせる</li></ol></div>
+  </main>
+</section>
+
+<!-- ================= 単語 ================= -->
+<section id="vVo" class="view" hidden>
+  <header class="band" id="vband">
+    <div class="in">
+      <div class="brand"><h1>Vocab 1000<small>大学受験 英単語</small></h1><span class="num" id="sOk" style="opacity:.85;font-size:14px"></span></div>
+      <div class="streak">
+        <div class="big" id="stN">0<span>日連続</span></div>
+        <div class="today">今日 <b id="tdL">0</b>語覚えた ・ <b id="tdA">0</b>問解いた</div>
+      </div>
+      <div class="week" id="week"></div>
+      <div class="lv"><b id="lvN">Lv.1</b><span class="xpbar"><i id="xpI"></i></span><span class="num" id="xpT"></span></div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section id="home">
+      <div class="acts0">
+        <button class="pri" id="bNext">続きから学習</button>
+        <button class="hot" id="bTA">タイムアタック</button>
+        <button id="bWeak">苦手を復習</button>
+        <button id="bLog">記録を見る</button>
+      </div>
+      <div class="msh"><span>今日のミッション</span><span class="num" id="msN"></span></div>
+      <div class="ms" id="ms"></div>
+      <input class="srch" id="q" type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="単語・意味で検索">
+      <ul class="hits" id="hits"></ul>
+      <div id="levels"></div>
+      <p class="muted note">収録語・訳・例文はClaudeが大学入試でよく出る語を選んで書いたものです。市販の単語帳とは収録・順番が対応していません。</p>
+    </section>
+
+    <section id="study" hidden>
+      <div class="head"><button class="back" id="bBack">← 一覧</button><strong id="stTitle"></strong></div>
+      <div class="tabs" id="tabs" role="group" aria-label="学習方法"><button data-m="card">カード</button><button data-m="quiz">4択</button><button data-m="spell">つづり</button><button data-m="test">確認テスト</button></div>
+      <div class="aud"><button id="aAuto" aria-pressed="false">自動で読み上げ</button><button id="aSlow" aria-pressed="false">ゆっくり</button><button id="aSe" aria-pressed="true">効果音</button></div>
+      <div id="sBody"></div>
+    </section>
+
+    <section id="tav" hidden>
+      <div class="head"><button class="back" id="bBack3">← やめる</button><strong>TIME ATTACK</strong></div>
+      <div id="taBody"></div>
+    </section>
+
+    <section id="logv" hidden>
+      <div class="head"><button class="back" id="bBack2">← 一覧</button><strong>RECORD</strong></div>
+      <div class="tiles">
+        <div class="tile"><b id="lgCur">0</b><span>連続日数</span></div>
+        <div class="tile"><b id="lgMax">0</b><span>最長記録</span></div>
+        <div class="tile"><b id="lgDays">0</b><span>学習した日</span></div>
+        <div class="tile"><b id="lgAcc">–</b><span>今までの正答率</span></div>
+      </div>
+      <div class="rh">レベル別の達成度</div>
+      <div class="lvp" id="lvp"></div>
+      <div class="rh">この16週間</div>
+      <div class="heat" id="heat"></div>
+      <div class="legend">少<i style="background:var(--line)"></i><i style="background:color-mix(in srgb,var(--coral) 30%,var(--line))"></i><i style="background:color-mix(in srgb,var(--coral) 55%,var(--line))"></i><i style="background:color-mix(in srgb,var(--coral) 80%,var(--line))"></i><i style="background:var(--coral)"></i>多</div>
+      <div class="rh">最近14日の内訳</div>
+      <ul class="days" id="days"></ul>
+      <div class="rh">記録の引っ越し</div>
+      <div class="bk">
+        <p class="muted">記録はこの端末のブラウザにだけ保存されています。別の端末へ移すときは、下の文字をコピーして、移した先の「読み込む」に貼り付けてください。</p>
+        <textarea id="bkT" aria-label="記録のデータ" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:10px"><button id="bkC">コピー</button><button id="bkL">読み込む</button><button id="bkR" class="ng">記録を消す</button></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<nav class="tabbar" role="tablist" aria-label="画面の切り替え">
+  <button role="tab" id="tTr" aria-selected="false" data-v="vTr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>翻訳</button>
+  <button role="tab" id="tVo" aria-selected="false" data-v="vVo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M9 7h7M9 11h5"/></svg>単語</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <script>
 'use strict';
+{
+// ---------- タブの切り替え ----------
+const views = ['vTr', 'vVo'];
+function showTab(v) {
+  for (const id of views) document.getElementById(id).hidden = id !== v;
+  document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  try { localStorage.setItem('tab', v); } catch {}
+  window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('tabchange', {detail: v}));
+}
+document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => showTab(b.dataset.v));
+let first = 'vVo';
+try { first = localStorage.getItem('tab') || 'vVo'; } catch {}
+showTab(views.includes(first) ? first : 'vVo');
+}
+</script>
+
+<script>
+'use strict';
+{
+// ---------- リアルタイム翻訳 ----------
 const $ = id => document.getElementById(id);
 const log = $('log');
 // PC版Chrome: 端末内の音声認識と翻訳(音声も文字も外に出さない)
@@ -167,7 +463,7 @@ async function prepare() {
       try { await cloudTranslate('Hello.'); } catch (e) { throw new Error('翻訳サービスにつながりません: ' + e.message); }
     }
     $('go').disabled = false;
-    $('prep').textContent = '準備完了';
+    $('prep').textContent = '準備完了 ✓';
     status(MODE === 'local' ? '準備完了。入力元を選び「2. 開始」を押してください。' : '準備完了。「2. 開始」を押してください。');
   } catch (e) {
     $('prep').disabled = false;
@@ -286,8 +582,8 @@ async function start() {
     running = true; failures = 0;
     const gen = ++generation;
     $('src').disabled = true;
-    $('go').textContent = '停止';
-    status(MODE === 'local' ? '● 聞き取り中(音声はこのPCの中だけで処理)' : '● 聞き取り中', 'live');
+    $('go').textContent = '■ 停止'; $('go').classList.add('stop');
+    status(MODE === 'local' ? '聞き取り中(音声はこのPCの中だけで処理)' : '聞き取り中', 'live');
     begin(gen);
   } catch (e) {
     stop();
@@ -301,7 +597,7 @@ function stop() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = track = null;
   $('src').disabled = false;
-  $('go').textContent = '2. 開始';
+  $('go').textContent = '2. 開始'; $('go').classList.remove('stop');
   status('停止しました。');
 }
 
@@ -317,6 +613,7 @@ if (MODE === 'cloud') {
   $('key').onchange = () => store.set('gkey', $('key').value.trim());
   if (!store.get('prov')) $('cfg').open = true;
 }
+$('modeChip').textContent = MODE === 'local' ? '端末内で処理' : MODE === 'cloud' ? 'オンライン翻訳' : '非対応のブラウザ';
 status(!MODE ? 'このブラウザは音声認識に対応していません。iPhoneはSafari、PCは最新のGoogle Chromeで開いてください。'
   : MODE === 'local' ? '「1. 準備」を押してください。初回は英語音声認識と翻訳のデータをダウンロードします。'
   : '「1. 準備」を押してください。マイクの使用を確認します。', MODE ? '' : 'err');
@@ -329,7 +626,7 @@ $('toggle').onclick = () => {
   $('toggle').setAttribute('aria-pressed', String(!hidden));
 };
 $('size').onchange = () => document.documentElement.style.setProperty('--fs', $('size').value);
-$('clear').onclick = () => { if (log.children.length && confirm('画面の翻訳をすべて消しますか?')) log.querySelectorAll('.row:not(.tmp)').forEach(x => x.remove()); };
+$('clear').onclick = () => { if (log.querySelector('.row:not(.tmp)') && confirm('画面の翻訳をすべて消しますか?')) log.querySelectorAll('.row:not(.tmp)').forEach(x => x.remove()); };
 $('save').onclick = () => {
   const text = [...log.querySelectorAll('.row:not(.tmp)')].map(x => x.querySelector('.ja').textContent + '\r\n' + x.querySelector('.en').textContent).join('\r\n\r\n');
   if (!text) { if (!running) status('保存する翻訳がまだありません。'); return; }
@@ -341,6 +638,9 @@ $('save').onclick = () => {
 };
 // ネット上(https)で開いたときだけ、すぐ開けるよう画面を保存する
 if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
+<script src="words.js"></script>
+<script src="vocab.js"></script>
 </body>
 </html>
