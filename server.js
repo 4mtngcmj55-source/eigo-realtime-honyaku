@@ -1,10 +1,17 @@
 // このPCの中からだけ開ける、表示用の小さなサーバー
 const http = require('http'), fs = require('fs'), path = require('path');
-const page = path.join(__dirname, 'index.html');
+const files = {
+  '/': ['index.html', 'text/html; charset=utf-8'],
+  '/manifest.json': ['manifest.json', 'application/manifest+json'],
+  '/icon-180.png': ['icon-180.png', 'image/png'],
+  '/icon-192.png': ['icon-192.png', 'image/png'],
+  '/icon-512.png': ['icon-512.png', 'image/png']
+};
 const server = http.createServer((req, res) => {
-  if (req.url !== '/') { res.writeHead(404); return res.end(); }
-  res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-  fs.createReadStream(page).pipe(res);
+  const f = files[req.url];
+  if (!f) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, {'Content-Type': f[1], 'Cache-Control': 'no-store'});
+  fs.createReadStream(path.join(__dirname, f[0])).pipe(res);
 });
 server.on('error', e => {
   console.error(e.code === 'EADDRINUSE' ? 'ポート8765は使用中です。すでに起動していないか確認してください。' : e.message);
