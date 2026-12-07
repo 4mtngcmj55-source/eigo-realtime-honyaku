@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://translation.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://translation.googleapis.com https://api.anthropic.com">
 <meta name="theme-color" content="#0f3d3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -261,12 +261,20 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
     <label for="prov">翻訳サービス</label>
     <select id="prov">
       <option value="mymemory">MyMemory(無料・1日の上限あり)</option>
+      <option value="claude">Claude(APIキー必要・自然な訳)</option>
       <option value="google">Google Cloud 翻訳(APIキー必要)</option>
     </select>
     <div id="keybox" hidden>
-      <label for="key">Google Cloud の APIキー</label>
-      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
-      <p>キーはこのスマホの中だけに保存され、翻訳のときGoogleにだけ送られます。Google Cloudの設定で、このサイトのURLからしか使えないよう制限しておくと安全です。</p>
+      <label for="key" id="keyLabel">APIキー</label>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="modelbox" hidden>
+        <label for="model">Claudeのモデル</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Haiku 5.5(速い・安い・おすすめ)</option>
+          <option value="claude-opus-5-5">Opus 5.5(高品質・遅め・約40倍の料金)</option>
+        </select>
+      </div>
+      <p id="keyNote"></p>
     </div>
     <p>この端末では、英語の音声はブラウザの音声認識サービス(iPhoneはApple)で文字にし、その文字を上の翻訳サービスへ送って日本語にします。</p>
   </details>
@@ -400,8 +408,57 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
 };
 function provider() { return $('prov').value; }
+const KEYS = {
+  google: {store: 'gkey', label: 'Google Cloud の APIキー', ph: 'AIza…',
+    note: 'キーはこのスマホの中だけに保存され、翻訳のときGoogleにだけ送られます。Google Cloudの設定で、このサイトのURLからしか使えないよう制限しておくと安全です。'},
+  claude: {store: 'ckey', label: 'Claude の APIキー', ph: 'sk-ant-…',
+    note: 'キーはこのスマホの中だけに保存され、翻訳のときAnthropicにだけ送られます。キーを人に見せたり、チャットに貼ったりしないでください。料金は前払いのクレジットから引かれます。'}
+};
+function showKeybox() {
+  const k = KEYS[provider()];
+  $('keybox').hidden = !k;
+  if (!k) return;
+  $('keyLabel').textContent = k.label;
+  $('key').placeholder = k.ph;
+  $('key').value = store.get(k.store);
+  $('keyNote').textContent = k.note;
+  $('modelbox').hidden = provider() !== 'claude';
+}
+// 直前の数文を文脈として渡すと、代名詞や話の流れに合った訳になる
+const recent = [];
+async function claudeTranslate(text) {
+  const key = $('key').value.trim();
+  if (!key) throw new Error('「翻訳の設定」にAPIキーを入れてください。');
+  const model = $('model').value;
+  const ctx = recent.length ? '直前の発言(参考。訳さない):\n' + recent.join('\n') + '\n\n' : '';
+  const body = {
+    model, max_tokens: 1024,
+    system: 'あなたは英語→日本語の同時通訳者です。音声認識で文字にした英語を、自然で読みやすい日本語に訳します。認識の誤りらしい箇所は文脈から推測して訳します。訳文だけを出力し、説明・注釈・引用符・原文は付けません。',
+    messages: [{role: 'user', content: ctx + '訳す英文:\n' + text}]
+  };
+  if (model === 'claude-haiku-5-5') body.thinking = {type: 'disabled'};
+  else body.output_config = {effort: 'low'};
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21',
+      'anthropic-dangerous-direct-browser-access': 'true'},
+    body: JSON.stringify(body)
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const m = (j.error && j.error.message) || ('HTTP ' + res.status);
+    if (res.status === 401) throw new Error('APIキーが正しくないか、期限切れです。');
+    if (/credit balance/i.test(m)) throw new Error('クレジット残高が足りません。');
+    if (res.status === 429) throw new Error('混み合っています。少し待ってください。');
+    throw new Error(m);
+  }
+  const out = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+  if (!out) throw new Error(j.stop_reason === 'refusal' ? 'この文は翻訳できませんでした。' : '訳文が空でした。');
+  return out;
+}
 
 async function cloudTranslate(text) {
+  if (provider() === 'claude') return claudeTranslate(text);
   if (provider() === 'google') {
     const key = $('key').value.trim();
     if (!key) throw new Error('「翻訳の設定」にAPIキーを入れてください。');
@@ -485,11 +542,11 @@ function stick(change) {
   if (atEnd) log.scrollTop = log.scrollHeight;
 }
 // 話している途中の文は、最新の文だけを仮訳する
-// 外部サービスでは通信量を抑えるため間隔をあけ、MyMemoryでは仮訳しない
+// 外部サービスでは通信量を抑えるため間隔をあけ、MyMemoryとClaude Opusでは仮訳しない
 async function draft(row, text) {
   row.pending = text;
   stick(() => { row.en.textContent = text; });
-  if (row.busy || (MODE === 'cloud' && provider() === 'mymemory')) return;
+  if (row.busy || (MODE === 'cloud' && (provider() === 'mymemory' || (provider() === 'claude' && $('model').value !== 'claude-haiku-5-5')))) return;
   row.busy = true;
   let last = '';
   while (!row.done && row.pending !== last) {
@@ -508,7 +565,10 @@ function commit(row, text) {
   stick(() => { row.en.textContent = text; });
   finals = finals.then(async () => {
     let out;
-    try { out = await translate(text); } catch (e) { out = '(翻訳できませんでした: ' + e.message + ')'; }
+    try {
+      out = await translate(text);
+      recent.push(text); if (recent.length > 3) recent.shift();
+    } catch (e) { out = '(翻訳できませんでした: ' + e.message + ')'; }
     stick(() => { row.ja.textContent = out; row.el.classList.remove('tmp'); });
   });
 }
@@ -607,10 +667,12 @@ if (MODE === 'cloud') {
   $('src').hidden = true;
   $('cfg').hidden = false;
   $('prov').value = store.get('prov') || 'mymemory';
-  $('key').value = store.get('gkey');
-  $('keybox').hidden = provider() !== 'google';
-  $('prov').onchange = () => { store.set('prov', provider()); $('keybox').hidden = provider() !== 'google'; };
-  $('key').onchange = () => store.set('gkey', $('key').value.trim());
+  if (![...$('prov').options].some(o => o.value === $('prov').value)) $('prov').value = 'mymemory';
+  $('model').value = store.get('cmodel') || 'claude-haiku-5-5';
+  showKeybox();
+  $('prov').onchange = () => { store.set('prov', provider()); showKeybox(); };
+  $('key').onchange = () => { const k = KEYS[provider()]; if (k) store.set(k.store, $('key').value.trim()); };
+  $('model').onchange = () => store.set('cmodel', $('model').value);
   if (!store.get('prov')) $('cfg').open = true;
 }
 $('modeChip').textContent = MODE === 'local' ? '端末内で処理' : MODE === 'cloud' ? 'オンライン翻訳' : '非対応のブラウザ';
