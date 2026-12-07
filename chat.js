@@ -67,7 +67,7 @@ function say(text, slow) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US'; if (voice) u.voice = voice;
-  u.rate = LEVELS[T.lv].rate * (slow ? 0.75 : 1);
+  u.rate = slow ? Math.min(0.6, LEVELS[T.lv].rate * 0.7) : LEVELS[T.lv].rate;
   speechSynthesis.speak(u);
 }
 // iPhoneは、ボタンを押した瞬間に一度話させておかないと、あとから自動で読み上げられない

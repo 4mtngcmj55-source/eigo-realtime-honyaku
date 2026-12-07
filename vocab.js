@@ -97,7 +97,7 @@ function speak(text) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/\*/g, ''));
   u.lang = 'en-US'; if (voice) u.voice = voice;
-  u.rate = S.set.slow ? 0.7 : 0.95;
+  u.rate = S.set.slow ? 0.6 : 0.95;
   speechSynthesis.speak(u);
 }
 let ac = null;
@@ -299,10 +299,11 @@ function listenStart() {
       <button id="lsNext" aria-label="次の例文"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button></div>
     <div class="lsbar"><i id="lsBar"></i></div>
     <div class="lsopt">${opt('word', '単語も読む')}${opt('ja', '日本語訳も読む')}${opt('twice', '英文を2回')}${opt('loop', 'くり返し')}${opt('showEn', '英文を表示')}${opt('showJa', '訳を表示')}
-      <select id="lsRate" aria-label="読む速さ" style="min-height:36px;border-radius:99px;font-size:13px"><option value="0.7">とてもゆっくり</option><option value="0.8">ゆっくり</option><option value="0.9">ふつう</option><option value="1">速め</option></select></div>
+      <select id="lsRate" aria-label="読む速さ" style="min-height:36px;border-radius:99px;font-size:13px"><option value="0.55">とてもゆっくり</option><option value="0.7">ゆっくり</option><option value="0.9">ふつう</option><option value="1.05">速め</option></select></div>
     <ol class="lslist" id="lsL">${LS.ws.map((w, i) => `<li><button data-i="${i}"><span class="k">${i + 1}</span><span class="e" lang="en">${hi(w.ex)}</span><span class="j">${esc(w.exj)}</span></button></li>`).join('')}</ol>
   </div>`;
   $('lsRate').value = String(o.rate);
+  if (!$('lsRate').value) $('lsRate').value = '0.9';
   $('lsRate').onchange = () => { S.set.ls = Object.assign(lsSet(), {rate: Number($('lsRate').value)}); save(); };
   $('lsn').querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
     const k = b.dataset.o, v = !lsSet()[k];
@@ -335,10 +336,12 @@ async function lsPlay() {
   while (alive()) {
     const w = LS.ws[LS.i], o = lsSet();
     lsShow(true); bump('v');
-    if (o.word) { await utter(w.w, 'en-US', o.rate); if (!alive()) return; await wait(450); }
-    for (let k = 0; k < (o.twice ? 2 : 1) && alive(); k++) { await utter(plain(w.ex), 'en-US', o.rate); if (alive()) await wait(600); }
+    // 上の「ゆっくり」もここで効かせる(英語だけ遅くし、日本語訳はふつうの速さ)
+    const er = o.rate * (S.set.slow ? 0.75 : 1);
+    if (o.word) { await utter(w.w, 'en-US', er); if (!alive()) return; await wait(450); }
+    for (let k = 0; k < (o.twice ? 2 : 1) && alive(); k++) { await utter(plain(w.ex), 'en-US', er); if (alive()) await wait(600); }
     if (!alive()) return;
-    if (o.ja) { await utter(w.exj, 'ja-JP', Math.min(1.1, o.rate + 0.15)); if (!alive()) return; }
+    if (o.ja) { await utter(w.exj, 'ja-JP', 1); if (!alive()) return; }
     await wait(900);
     if (!alive()) return;
     if (LS.i < LS.ws.length - 1) LS.i++;
