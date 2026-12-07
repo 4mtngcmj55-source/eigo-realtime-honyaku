@@ -163,7 +163,7 @@ function render() {
     h += `<div class="costart"><b>Let's talk!</b>AIのEmmaと、英語で自由に話せます。
       <div class="lvd"><strong>${esc(L.name)}(${esc(L.tag)})</strong>${esc(L.desc)}</div>
       <select id="coTopic" aria-label="話題">${TOPICS.map(t => `<option value="${t[0]}"${t[0] === T.topic ? ' selected' : ''}>${esc(t[1])}</option>`).join('')}</select>
-      <button class="pri" id="coStart"${getKey() ? '' : ' disabled'}>会話を始める</button>
+      <button class="pri" id="coStart">会話を始める</button>
       <p class="muted">🎤を押して英語で話すか、文字で打ってください。分からないときは日本語で書けば、英語での言い方を教えてくれます。</p></div>`;
   }
   T.msgs.forEach((m, i) => {
@@ -182,10 +182,19 @@ function render() {
   const last = [...T.msgs].reverse().find(m => m.r === 'a');
   $('coHints').innerHTML = T.hint && last && last.hints && !busy ? last.hints.map(x => `<button lang="en">${esc(x)}</button>`).join('') : '';
   $('coHints').hidden = !$('coHints').innerHTML;
-  $('coSend').disabled = busy || !getKey();
-  $('coMic').disabled = busy || !getKey() || !SR;
+  $('coSend').disabled = busy;
+  $('coMic').disabled = busy;
   bind();
   log.scrollTop = log.scrollHeight;
+}
+// キー欄に入っているのに「保存」を押し忘れていたら、ここで保存する
+function needKey() {
+  const box = $('coKey');
+  if (box && box.value.trim() && box.value.trim() !== getKey()) setKey(box.value.trim());
+  if (getKey()) return false;
+  err = '先に上の欄にAPIキー(sk-ant-…)を貼り付けて「保存」を押してください。';
+  showKey = true; render(); log.scrollTop = 0;
+  return true;
 }
 function bind() {
   if ($('coKeySave')) $('coKeySave').onclick = () => {
@@ -196,6 +205,7 @@ function bind() {
   if ($('coKeyClose')) $('coKeyClose').onclick = () => { showKey = false; render(); };
   if ($('coTopic')) $('coTopic').onchange = () => { T.topic = $('coTopic').value; save(); };
   if ($('coStart')) $('coStart').onclick = () => {
+    if (needKey()) return;
     unlockSpeech();
     T.topic = $('coTopic').value;
     T.msgs = [{r: 'u', t: '(Start the conversation now. Greet me and ask your first question.)', hidden: true}];
@@ -232,7 +242,8 @@ async function turn() {
 }
 function send() {
   const t = $('coIn').value.trim();
-  if (!t || busy || !getKey()) return;
+  if (busy || needKey()) return;
+  if (!t) { $('coIn').focus(); return; }
   unlockSpeech();
   if (window.speechSynthesis) speechSynthesis.cancel();
   // 直前が送れなかった自分の発言なら、つなげて送り直す
@@ -264,7 +275,8 @@ let rec = null;
 function stopMic() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch {} } $('coMic').classList.remove('on'); }
 $('coMic').onclick = () => {
   if (rec) { rec.stop(); return; }
-  if (!SR || busy) return;
+  if (busy || needKey()) return;
+  if (!SR) { err = 'このブラウザは音声入力に対応していません。iPhoneはSafariで開くか、文字で入力してください。'; render(); return; }
   unlockSpeech();
   if (window.speechSynthesis) speechSynthesis.cancel();
   const r = rec = new SR();

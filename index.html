@@ -766,7 +766,7 @@ if (MODE === 'cloud') {
   $('model').value = store.get('cmodel') || 'claude-haiku-5-5';
   showKeybox();
   $('prov').onchange = () => { store.set('prov', provider()); showKeybox(); };
-  $('key').onchange = () => { const k = KEYS[provider()]; if (k) store.set(k.store, $('key').value.trim()); };
+  $('key').oninput = $('key').onchange = () => { const k = KEYS[provider()]; if (k) store.set(k.store, $('key').value.trim()); };
   $('model').onchange = () => store.set('cmodel', $('model').value);
   if (!store.get('prov')) $('cfg').open = true;
 }
