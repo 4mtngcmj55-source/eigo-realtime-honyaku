@@ -158,6 +158,7 @@ function showV(id) {
   $('vband').hidden = id !== 'home';
   scrollTo(0, 0);
   if (id !== 'tav') stopTA();
+  if (id !== 'study') stopListen();
 }
 
 // ---------- ホーム ----------
@@ -252,7 +253,8 @@ function setMode(m) {
   cur.mode = m;
   $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   if (window.speechSynthesis) speechSynthesis.cancel();
-  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, test: () => quizStart(true)})[m]();
+  stopListen();
+  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true)})[m]();
 }
 $('tabs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); };
 $('bBack').onclick = renderHome; $('bBack2').onclick = renderHome; $('bBack3').onclick = renderHome;
@@ -261,6 +263,92 @@ for (const [id, k] of [['aAuto', 'auto'], ['aSlow', 'slow'], ['aSe', 'se']]) {
   b.setAttribute('aria-pressed', String(!!S.set[k]));
   b.onclick = () => { S.set[k] = !S.set[k]; save(); b.setAttribute('aria-pressed', String(S.set[k])); };
 }
+
+// ---- 例文の通し聞き ----
+// 単語 → 例文(英) → 訳(日) の順に、ユニットの全例文を続けて読み上げる
+let jaVoice = null;
+function pickJa() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; jaVoice = vs.find(v => /^ja[-_]JP/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { pickJa(); speechSynthesis.addEventListener('voiceschanged', pickJa); }
+const LS_DEF = {word: true, ja: true, twice: false, loop: false, showEn: true, showJa: true, rate: 0.9};
+let LS = null;
+const lsSet = () => Object.assign({}, LS_DEF, S.set.ls);
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
+function utter(text, lang, rate) {
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = rate;
+    if (lang === 'en-US' && voice) u.voice = voice;
+    if (lang === 'ja-JP' && jaVoice) u.voice = jaVoice;
+    // 一部の端末では終わりの合図が来ないことがあるので、長さから見た上限でも次へ進む
+    const t = setTimeout(res, 2500 + text.length * (lang === 'ja-JP' ? 260 : 110) / rate);
+    u.onend = u.onerror = () => { clearTimeout(t); res(); };
+    speechSynthesis.speak(u);
+  });
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function listenStart() {
+  if (!window.speechSynthesis) { $('sBody').innerHTML = '<div class="qbox res"><p>この端末は読み上げに対応していません。</p></div>'; return; }
+  LS = {ws: cur.ws, i: 0, playing: false, gen: 0};
+  const o = lsSet();
+  const opt = (k, label) => `<button data-o="${k}" aria-pressed="${!!o[k]}">${label}</button>`;
+  $('sBody').innerHTML = `<div class="lsn" id="lsn">
+    <div class="lsnow" aria-live="polite"><div class="n num" id="lsN"></div><div class="w" id="lsW" lang="en"></div><p class="ex" id="lsE" lang="en"></p><p class="exj" id="lsJ"></p></div>
+    <div class="lsctl"><button id="lsPrev" aria-label="前の例文"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button class="pri" id="lsPlay"></button>
+      <button id="lsNext" aria-label="次の例文"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button></div>
+    <div class="lsbar"><i id="lsBar"></i></div>
+    <div class="lsopt">${opt('word', '単語も読む')}${opt('ja', '日本語訳も読む')}${opt('twice', '英文を2回')}${opt('loop', 'くり返し')}${opt('showEn', '英文を表示')}${opt('showJa', '訳を表示')}
+      <select id="lsRate" aria-label="読む速さ" style="min-height:36px;border-radius:99px;font-size:13px"><option value="0.7">とてもゆっくり</option><option value="0.8">ゆっくり</option><option value="0.9">ふつう</option><option value="1">速め</option></select></div>
+    <ol class="lslist" id="lsL">${LS.ws.map((w, i) => `<li><button data-i="${i}"><span class="k">${i + 1}</span><span class="e" lang="en">${hi(w.ex)}</span><span class="j">${esc(w.exj)}</span></button></li>`).join('')}</ol>
+  </div>`;
+  $('lsRate').value = String(o.rate);
+  $('lsRate').onchange = () => { S.set.ls = Object.assign(lsSet(), {rate: Number($('lsRate').value)}); save(); };
+  $('lsn').querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+    const k = b.dataset.o, v = !lsSet()[k];
+    S.set.ls = Object.assign(lsSet(), {[k]: v}); save();
+    b.setAttribute('aria-pressed', String(v)); lsView();
+  });
+  $('lsPlay').onclick = () => LS.playing ? lsPause() : lsPlay();
+  $('lsPrev').onclick = () => lsJump(Math.max(0, LS.i - 1));
+  $('lsNext').onclick = () => lsJump(Math.min(LS.ws.length - 1, LS.i + 1));
+  $('lsL').onclick = e => { const b = e.target.closest('[data-i]'); if (b) lsJump(Number(b.dataset.i)); };
+  lsShow(); lsView();
+}
+function lsView() {
+  const o = lsSet(), el = $('lsn'); if (!el) return;
+  el.classList.toggle('noen', !o.showEn); el.classList.toggle('noja', !o.showJa);
+  $('lsPlay').innerHTML = LS.playing ? PAUSE + '一時停止' : PLAY + (LS.i || LS.done ? '再生' : '通しで聞く');
+}
+function lsShow(scroll) {
+  const w = LS.ws[LS.i];
+  $('lsN').textContent = (LS.i + 1) + ' / ' + LS.ws.length;
+  $('lsW').textContent = w.w; $('lsE').innerHTML = hi(w.ex); $('lsJ').textContent = w.exj;
+  $('lsBar').style.width = ((LS.i + 1) / LS.ws.length * 100) + '%';
+  $('lsL').querySelectorAll('li').forEach((li, k) => li.classList.toggle('cur', k === LS.i));
+  if (scroll) { const li = $('lsL').children[LS.i]; if (li) li.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+}
+async function lsPlay() {
+  const g = ++LS.gen; LS.playing = true; LS.done = false; lsView();
+  speechSynthesis.cancel();
+  const alive = () => LS && LS.gen === g && LS.playing;
+  while (alive()) {
+    const w = LS.ws[LS.i], o = lsSet();
+    lsShow(true); bump('v');
+    if (o.word) { await utter(w.w, 'en-US', o.rate); if (!alive()) return; await wait(450); }
+    for (let k = 0; k < (o.twice ? 2 : 1) && alive(); k++) { await utter(plain(w.ex), 'en-US', o.rate); if (alive()) await wait(600); }
+    if (!alive()) return;
+    if (o.ja) { await utter(w.exj, 'ja-JP', Math.min(1.1, o.rate + 0.15)); if (!alive()) return; }
+    await wait(900);
+    if (!alive()) return;
+    if (LS.i < LS.ws.length - 1) LS.i++;
+    else if (o.loop) LS.i = 0;
+    else { LS.playing = false; LS.done = true; LS.i = 0; lsShow(true); lsView(); se('win'); toast('20文を通しで聞きました'); return; }
+  }
+}
+function lsPause() { LS.playing = false; LS.gen++; speechSynthesis.cancel(); lsView(); }
+function lsJump(i) { const was = LS.playing; lsPause(); LS.i = i; lsShow(true); if (was) lsPlay(); else lsView(); }
+function stopListen() { if (LS) { LS.playing = false; LS.gen++; LS = null; if (window.speechSynthesis) speechSynthesis.cancel(); } }
 
 // ---- カード ----
 let C = null;
@@ -559,7 +647,7 @@ $('bkL').onclick = () => {
 $('bkR').onclick = () => { if (confirm('学習の記録をすべて消します。元に戻せません。よろしいですか？')) { S = blank(); save(); renderLog(); toast('記録を消しました'); } };
 
 // ---------- 起動 ----------
-document.addEventListener('tabchange', e => { if (e.detail === 'vVo' && !$('home').hidden) renderHome(); if (e.detail !== 'vVo') { stopTA(); if (!$('tav').hidden) taIntro(); } });
+document.addEventListener('tabchange', e => { if (e.detail === 'vVo' && !$('home').hidden) renderHome(); if (e.detail !== 'vVo') { stopListen(); if (cur && cur.mode === 'listen' && !$('study').hidden) listenStart(); stopTA(); if (!$('tav').hidden) taIntro(); } });
 if (!words.length) { $('levels').innerHTML = '<p class="muted">単語データを読み込めませんでした。ページを再読み込みしてください。</p>'; }
 renderHome();
 }
