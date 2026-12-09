@@ -45,6 +45,7 @@ function bump(f, n = 1) {
   x[f] += n; S.log[k] = x; save();
   if (!was && active(k)) { const s = streak().cur; toast(s > 1 ? `<b>${s}</b> 日連続！今日もナイス` : '今日の学習スタート！'); }
   if (!was && active(k)) {
+    appBadge();
     const s = streak().cur, m = MILES.find(x => x[0] === s);
     if (m) setTimeout(() => { toast(`${m[1]} バッジ獲得！ <b>${m[2]}</b>連続`); confetti(); se('win'); }, 2700);
   }
@@ -72,6 +73,12 @@ function addXP(n) {
   const after = lvInfo().n;
   if (after > before) { setTimeout(() => { toast(`レベルアップ！ <b>Lv.${after}</b> ${title(after)}`); confetti(); }, 400); }
   popXP(n);
+}
+// ホーム画面のアイコンに連続日数の数字を出す(ホーム画面に追加したアプリで、通知を許可したときだけ)
+function appBadge() {
+  if (!S.set.icon || !('setAppBadge' in navigator)) return;
+  const n = streak().cur;
+  (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
 }
 // 連続日数のバッジ
 const MILES = [[3, '🌱', '3日'], [7, '🔥', '1週間'], [14, '⭐', '2週間'], [30, '🏅', '1か月'], [50, '💎', '50日'], [100, '👑', '100日'], [200, '🚀', '200日'], [365, '🏆', '1年']];
@@ -176,14 +183,12 @@ function renderBand() {
   const s = streak(), t = L(today()), li = lvInfo();
   $('stN').innerHTML = s.cur + '<span>日連続</span>';
   $('tdL').textContent = t.l; $('tdA').textContent = t.a;
-  $('sOk').textContent = words.filter(known).length + ' / ' + words.length + ' 語';
+  $('sOk').textContent = '覚えた単語 ' + words.filter(known).length + ' / ' + words.length;
   const d0 = new Date();
   $('week').innerHTML = Array.from({length: 7}, (_, i) => { const d = addDays(d0, i - 6), k = dkey(d); return `<div class="day${active(k) ? ' on' : ''}${i === 6 ? ' now' : ''}"><i></i>${i === 6 ? '今日' : WD[d.getDay()]}</div>`; }).join('');
   $('lvN').textContent = `Lv.${li.n} ${title(li.n)}`;
   $('xpI').style.width = Math.round(li.rest / li.need * 100) + '%';
   $('xpT').textContent = `次まで ${li.need - li.rest} XP`;
-  const h = new Date().getHours(), hello = h >= 5 && h < 10 ? 'おはよう！' : h >= 10 && h < 17 ? 'こんにちは！' : 'こんばんは！';
-  $('msg').textContent = hello + ' ' + (s.todayDone ? (t.l >= 20 ? '今日は1ユニット分以上覚えた！この調子。' : '今日の分はクリア。もう少しやれば記録が伸びる。') : s.cur ? `今日やれば ${s.cur + 1}日連続！` : '1語からでOK。今日から連続記録を始めよう。');
 }
 // ---- 毎日ひらきたくなる仕掛け: 今日の一語・今日のことば・次のバッジ ----
 const QUOTES = [
@@ -243,31 +248,41 @@ function wordOfDay() {
   S.wod = {d: today(), i: w.i}; save();
   return w;
 }
-function renderDaily() {
+// 次のバッジ(上の帯に表示)
+function renderNB() {
+  const s = streak(), next = MILES.find(m => m[0] > s.cur), prev = [...MILES].reverse().find(m => m[0] <= s.cur);
+  if (!next) { $('nb').innerHTML = '<span class="bd">🏆</span><span class="t">すべてのバッジを獲得！</span>'; return; }
+  const a = prev ? prev[0] : 0, pct = Math.round((s.cur - a) / (next[0] - a) * 100);
+  $('nb').innerHTML = `<span class="bd">${next[1]}</span><span class="t">次のバッジ「${next[2]}連続」まで あと<b>${next[0] - s.cur}</b>日<span class="pb"><i style="width:${pct}%"></i></span></span>`;
+}
+// アプリを開いたら最初に「今日の一語」と「今日のことば」を見せる
+function intro() {
   const w = wordOfDay(), q = QUOTES[dn() % QUOTES.length], s = streak();
-  const next = MILES.find(m => m[0] > s.cur), prev = [...MILES].reverse().find(m => m[0] <= s.cur);
-  $('daily').innerHTML = `
-    <div class="dcard wod" id="wod">
-      <span class="lb">今日の一語<span>${esc(LV[w.lv].name)}</span></span>
-      <button class="say2" id="wodSay" aria-label="発音を聞く">${SPK}</button>
-      <div class="w" lang="en">${esc(w.w)}</div>
-      <p class="ipa">/${esc(w.ipa)}/</p>
-      <span class="ja ja2" id="wodJa" role="button" tabindex="0"><span class="pos">${esc(w.pos)}</span>${esc(w.m1)}<span class="sheet"></span></span>
-      <p class="ex" lang="en">${hi(w.ex)}</p><p class="exj">${esc(w.exj)}</p>
-    </div>
-    <div class="dcard quote"><span class="lb">今日のことば</span>
-      <button id="qSay" aria-label="読み上げる">${SPK}</button>
+  const h = new Date().getHours(), hello = h >= 5 && h < 10 ? 'Good morning!' : h >= 10 && h < 17 ? 'Hello!' : 'Good evening!';
+  const el = document.createElement('div');
+  el.className = 'intro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '今日の一語');
+  el.innerHTML = `<div class="in">
+    <div class="hd"><img src="logo.svg" alt=""><span><b lang="en">${hello}</b><span>${s.todayDone ? `今日も学習済み・${s.cur}日連続` : s.cur ? `今日やれば ${s.cur + 1}日連続` : '今日から連続記録を始めよう'}</span></span></div>
+    <div class="ic" id="inW"><span class="lb">今日の一語</span>
+      <button class="sp" id="inWS" aria-label="発音を聞く">${SPK}</button>
+      <div class="w" lang="en">${esc(w.w)}</div><p class="ipa">/${esc(w.ipa)}/</p>
+      <span class="ja" id="inJa" role="button" tabindex="0"><span class="pos">${esc(w.pos)}</span>${esc(w.m1)}<span class="sheet"></span></span>
+      <p class="ex" lang="en">${hi(w.ex)}</p><p class="exj">${esc(w.exj)}</p></div>
+    <div class="ic"><span class="lb">今日のことば</span>
+      <button class="sp" id="inQS" aria-label="読み上げる">${SPK}</button>
       <p class="q" lang="en">${esc(q[0])}</p><p class="qj">${esc(q[1])}</p></div>
-    ${next ? `<div class="dcard nextb2"><span class="bd">${next[1]}</span><span style="flex:1"><span class="t">次のバッジ「${next[2]}連続」まで あと${next[0] - s.cur}日<small>${s.todayDone ? '今日の分はクリア済み。明日も開こう' : '今日なにか1つ学習すると +1日'}</small></span>
-      <span class="pb" style="display:block"><i style="width:${Math.round((s.cur - (prev ? prev[0] : 0)) / (next[0] - (prev ? prev[0] : 0)) * 100)}%"></i></span></span></div>` : ''}`;
-  const reveal = () => { if (!$('wod').classList.contains('open')) { $('wod').classList.add('open'); bump('v'); } };
-  $('wodJa').onclick = reveal;
-  $('wodJa').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } };
-  $('wodSay').onclick = () => speak(w.w);
-  $('qSay').onclick = () => speak(q[0]);
+    <button class="pri go" id="inGo">はじめる</button></div>`;
+  document.body.append(el);
+  const reveal = () => { const c = $('inW'); if (!c.classList.contains('open')) { c.classList.add('open'); bump('v'); speak(w.w); } };
+  $('inJa').onclick = reveal;
+  $('inJa').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } };
+  $('inWS').onclick = () => speak(w.w);
+  $('inQS').onclick = () => speak(q[0]);
+  $('inGo').onclick = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+  $('inGo').focus();
 }
 function renderHome() {
-  renderBand(); renderDaily();
+  renderBand(); renderNB(); appBadge();
   const dw = words.filter(due);
   $('bRev').hidden = !dw.length;
   $('bRev').innerHTML = `<span>今日の復習<small>忘れかけた頃の単語を思い出そう</small></span><b>${dw.length}<span>語</span></b>`;
@@ -292,7 +307,21 @@ $('bRev').onclick = () => {
   if (ws.length) openSet({title: '今日の復習', ws, lc: '#c79400'}, 'card');
 };
 $('bLog').onclick = () => { renderLog(); showV('logv'); };
+function iconLabel() { $('bIcon').textContent = S.set.icon ? 'オン(押すとオフ)' : 'オンにする'; $('bIcon').className = S.set.icon ? '' : 'pri'; }
+$('bIcon').onclick = async () => {
+  if (S.set.icon) { S.set.icon = false; save(); iconLabel(); if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {}); return; }
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!('setAppBadge' in navigator) || !window.Notification || !standalone) { toast('ホーム画面に追加したアプリで開いてから設定してください'); return; }
+  const r = await Notification.requestPermission().catch(() => 'denied');
+  if (r !== 'granted') { toast('通知が許可されませんでした'); return; }
+  S.set.icon = true; save(); iconLabel(); appBadge(); toast('アイコンに連続日数を表示します');
+};
 $('bTA').onclick = () => { showV('tav'); taIntro(); };
+$('bSrch').onclick = () => {
+  const on = $('q').hidden;
+  $('q').hidden = !on; $('bSrch').setAttribute('aria-expanded', String(on));
+  if (on) $('q').focus(); else { $('q').value = ''; $('hits').innerHTML = ''; }
+};
 $('q').oninput = () => {
   const q = $('q').value.trim().toLowerCase();
   if (!q) { $('hits').innerHTML = ''; return; }
@@ -707,6 +736,7 @@ function renderLog() {
   const s = streak(); let A = 0, Cc = 0;
   for (const k in S.log) { A += S.log[k].a || 0; Cc += S.log[k].c || 0; }
   $('lgCur').textContent = s.cur; $('lgMax').textContent = s.max; $('lgDays').textContent = s.days; $('lgAcc').textContent = A ? Math.round(Cc / A * 100) + '%' : '–';
+  iconLabel();
   $('badges').innerHTML = MILES.map(m => `<div class="bdg${s.max >= m[0] ? ' got' : ''}"><i>${m[1]}</i><b>${m[2]}</b>${s.max >= m[0] ? '獲得' : 'あと' + (m[0] - s.cur) + '日'}</div>`).join('');
   $('lvp').innerHTML = [1, 2, 3].map(lv => {
     const ws = words.filter(w => w.lv === lv), k = ws.filter(known).length, l = ws.filter(w => P(w).s === 1).length;
@@ -746,4 +776,5 @@ $('bkR').onclick = () => { if (confirm('学習の記録をすべて消します�
 document.addEventListener('tabchange', e => { if (e.detail === 'vVo' && !$('home').hidden) renderHome(); if (e.detail !== 'vVo') { stopListen(); if (cur && cur.mode === 'listen' && !$('study').hidden) listenStart(); stopTA(); if (!$('tav').hidden) taIntro(); } });
 if (!words.length) { $('levels').innerHTML = '<p class="muted">単語データを読み込めませんでした。ページを再読み込みしてください。</p>'; }
 renderHome();
+if (words.length) intro();
 }
