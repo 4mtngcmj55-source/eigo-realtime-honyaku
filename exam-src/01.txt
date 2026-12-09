@@ -1,0 +1,100 @@
+thank|I want to ( ) everyone who helped me during the festival.|thank|blame/warn/forgive|お祭りの間に手伝ってくれたみんなに感謝したい。
+forgive|I was very angry, but I decided to ( ) him because he said sorry many times.|forgive|blame/warn/repair|とても腹が立ったが、彼が何度も謝ったので許すことにした。
+blame|Don't ( ) me for the mistake. It wasn't my fault.|blame|thank/forgive/trust|その失敗を私のせいにしないで。私のせいじゃないんだから。
+warn|The teacher ( ) us not to swim in the river after the heavy rain.|warned|thanked/forgave/allowed|先生は大雨のあとは川で泳がないようにと私たちに注意した。
+check|Please ( ) your answers again before you hand in the test.|check|search/remove/divide|テストを提出する前に、もう一度答えを確認してください。
+search|The police ( ) the whole house, but they didn't find the key.|searched|checked/repaired/exchanged|警察は家じゅうを捜索したが、鍵は見つからなかった。
+repair|My bike was broken, so I took it to a shop to get it ( ).|repaired|replaced/removed/raised|自転車が壊れたので、修理してもらうために店に持っていった。
+replace|My old phone stopped working, so I ( ) it with a new one.|replaced|repaired/remained/returned|古い電話が動かなくなったので、新しいものと取り替えた。
+remove|Please ( ) your shoes before you enter the room.|remove|replace/repair/raise|部屋に入る前に靴を脱いでください。
+add|This soup tastes a little weak. Let's ( ) some salt.|add|divide/remove/share|このスープは少し味が薄い。塩を加えよう。
+divide|The teacher ( ) the class into four groups for the discussion.|divided|connected/added/exchanged|先生は話し合いのためにクラスを4つのグループに分けた。
+separate|The two countries are ( ) by a wide river.|separated|connected/shared/exchanged|その2つの国は広い川で隔てられている。
+connect|This bridge ( ) the island to the mainland.|connects|separates/divides/removes|この橋は島と本土を結んでいる。
+exchange|We ( ) email addresses so that we could keep in touch.|exchanged|replaced/divided/separated|連絡を取り合えるように、私たちはメールアドレスを交換した。
+share|My sister and I ( ) a room, so we don't have much space.|share|divide/exchange/connect|姉と私は部屋を共有しているので、あまりスペースがない。
+raise|If you have a question, please ( ) your hand.|raise|rise/lay/lie|質問がある人は手を挙げてください。
+rise|The sun ( ) in the east and sets in the west.|rises|raises/lays/lies|太陽は東から昇り、西に沈む。
+lie|I was so tired that I ( ) down on the sofa and fell asleep.|lay|laid/raised/rose|とても疲れていたので、ソファに横になって眠ってしまった。
+lay|She carefully ( ) the baby on the bed.|laid|lay/lied/rose|彼女は赤ちゃんをそっとベッドに寝かせた。
+hold|The Olympic Games are ( ) every four years.|held|hung/laid/raised|オリンピックは4年ごとに開催される。
+hang|He ( ) his coat on the hook by the door.|hung|held/laid/rose|彼はドアのそばのフックにコートを掛けた。
+seem|You ( ) tired today. Did you sleep well last night?|seem|matter/happen/exist|今日は疲れているようだね。昨夜はよく眠れた？
+happen|I don't know what ( ) while I was out, but the room is a mess.|happened|seemed/existed/mattered|出かけている間に何が起こったのかわからないが、部屋がめちゃくちゃだ。
+occur|A good idea suddenly ( ) to me while I was taking a shower.|occurred|happened/seemed/belonged|シャワーを浴びているときに、ふといい考えが浮かんだ。
+exist|Do you think that life ( ) on other planets?|exists|happens/matters/counts|ほかの惑星に生命は存在すると思いますか。
+grow|My grandmother ( ) tomatoes and cucumbers in her garden.|grows|raises/rises/produces|祖母は庭でトマトとキュウリを育てている。
+change|The town has ( ) a lot since I was a child. There are many new shops now.|changed|remained/existed/seemed|子どものころから町はずいぶん変わった。今は新しい店がたくさんある。
+mean|What does this word ( )? I can't find it in my dictionary.|mean|matter/count/seem|この単語はどういう意味ですか。辞書に載っていません。
+matter|It doesn't ( ) what other people say. Just do your best.|matter|mean/count/seem|他人が何と言おうと関係ない。ただ全力を尽くしなさい。
+count|The little boy can ( ) from one to a hundred in English.|count|guess/follow/lead|その小さな男の子は英語で1から100まで数えられる。
+lead|Too much stress can ( ) to health problems.|lead|follow/belong/count|ストレスが多すぎると、健康問題につながることがある。
+follow|Please ( ) me. I'll show you to your room.|follow|lead/guess/wonder|ついて来てください。お部屋にご案内します。
+guess|Can you ( ) how old my grandmother is? She is ninety!|guess|wonder/doubt/believe|祖母が何歳か当ててみて。90歳なんだ！
+wonder|I ( ) why she didn't come to school today.|wonder|guess/believe/doubt|彼女はどうして今日学校に来なかったのだろう。
+doubt|I ( ) that he will come on time. He is always late.|doubt|believe/wonder/guess|彼が時間どおりに来るとは思えない。いつも遅刻するから。
+believe|I can't ( ) that you finished all that work in one day!|believe|doubt/wonder/guess|その仕事を全部1日で終えたなんて信じられない！
+ability|She has the ( ) to speak four languages.|ability|advice/attention/effect|彼女は4か国語を話す能力がある。
+advice|My teacher gave me some good ( ) about how to study for the exam.|advice|ability/attention/effect|先生が試験勉強のしかたについてよい助言をくれた。
+attention|Please pay ( ) to the next part. It will be on the test.|attention|advice/ability/effort|次のところに注意してください。テストに出ます。
+chance|This is a great ( ) to make new friends. Let's join the event.|chance|choice/reason/purpose|これは新しい友だちを作るいい機会だ。イベントに参加しよう。
+choice|You have no ( ). You must finish your homework before you play games.|choice|chance/purpose/result|ほかに選択の余地はない。ゲームをする前に宿題を終えなければならない。
+experience|Working at the hotel was a great ( ) for me.|experience|effort/purpose/effect|ホテルで働いたことは、私にとってすばらしい経験だった。
+effort|She made a great ( ) to learn English, and now she speaks it well.|effort|experience/purpose/effect|彼女は英語を身につけるために大変な努力をし、今では上手に話す。
+purpose|What is the ( ) of your visit? Business or sightseeing?|purpose|reason/result/effort|訪問の目的は何ですか。仕事ですか、観光ですか。
+reason|Tell me the ( ) why you were late this morning.|reason|purpose/result/effect|今朝遅刻した理由を教えてください。
+result|The ( ) of the test was better than I expected.|result|reason/purpose/effort|テストの結果は思っていたよりよかった。
+effect|This medicine has almost no side ( ).|effects|results/reasons/purposes|この薬には副作用がほとんどない。
+influence|My older brother had a big ( ) on my choice of job.|influence|ability/advice/attention|兄は私の仕事選びに大きな影響を与えた。
+problem|We have a big ( ). The bus has already left.|problem|situation/condition/purpose|大問題だ。バスがもう行ってしまった。
+situation|I don't know what to do in this ( ). Can you help me?|situation|condition/problem/environment|この状況でどうすればいいかわからない。助けてくれる？
+condition|The old car is still in good ( ), so it runs well.|condition|situation/environment/nature|その古い車はまだ状態がよいので、よく走る。
+environment|We should use less plastic to protect the ( ).|environment|condition/situation/society|環境を守るため、プラスチックを使う量を減らすべきだ。
+nature|We enjoyed the beautiful ( ) of the mountains during our trip.|nature|culture/society/custom|旅行中、私たちは山の美しい自然を楽しんだ。
+society|In modern ( ), many people work at home using computers.|society|nature/custom/habit|現代社会では、多くの人がコンピューターを使って家で働いている。
+culture|I'm interested in Japanese ( ), especially traditional music and food.|culture|nature/habit/industry|私は日本の文化、特に伝統的な音楽と食べ物に興味がある。
+tradition|It is a ( ) in our family to eat this soup on New Year's Day.|tradition|habit/nature/industry|元日にこのスープを食べるのが、わが家の伝統だ。
+custom|In Japan, it is a ( ) to take off your shoes before entering a house.|custom|habit/nature/condition|日本では、家に入る前に靴を脱ぐのが習慣だ。
+habit|Biting your nails is a bad ( ). You should stop it.|habit|custom/tradition/culture|爪をかむのは悪い癖だ。やめたほうがいい。
+government|The ( ) has decided to raise the tax next year.|government|economy/industry/society|政府は来年、税金を上げることを決めた。
+economy|Tourism is very important for the local ( ).|economy|government/industry/technology|観光は地域の経済にとってとても重要だ。
+industry|The car ( ) employs many people in this city.|industry|economy/government/science|この市では自動車産業が多くの人を雇っている。
+technology|Thanks to modern ( ), we can talk with people all over the world.|technology|industry/economy/science|現代の科学技術のおかげで、世界中の人と話すことができる。
+science|My favorite subject is ( ) because I love doing experiments.|science|technology/industry/culture|実験をするのが大好きなので、好きな教科は理科だ。
+research|The professor is doing ( ) on how sleep affects memory.|research|science/information/knowledge|その教授は睡眠が記憶にどう影響するかを研究している。
+information|You can find more ( ) about the event on our website.|information|knowledge/education/research|イベントについての詳しい情報は私たちのウェブサイトで見られます。
+knowledge|He has a deep ( ) of history. He can answer almost any question about it.|knowledge|information/education/research|彼は歴史について深い知識がある。歴史のことならほとんどどんな質問にも答えられる。
+education|Every child has the right to receive a good ( ).|education|knowledge/information/language|すべての子どもには、よい教育を受ける権利がある。
+language|English is spoken as a first ( ) in many countries.|language|culture/opinion/education|英語は多くの国で第一言語として話されている。
+opinion|In my ( ), we should start the meeting earlier.|opinion|idea/fact/truth|私の意見では、会議をもっと早く始めるべきだ。
+idea|That's a great ( )! Let's go to the beach this weekend.|idea|opinion/fact/truth|それはいい考えだ！今週末は海に行こう。
+fact|It is a ( ) that the earth goes around the sun.|fact|opinion/idea/event|地球が太陽の周りを回っているのは事実だ。
+truth|Please tell me the ( ). I won't be angry.|truth|fact/idea/event|本当のことを話して。怒らないから。
+event|The school festival is the biggest ( ) of the year.|event|accident/disaster/danger|学園祭は1年でいちばん大きな行事だ。
+accident|He broke his leg in a car ( ) last year.|accident|event/disaster/danger|彼は去年、交通事故で脚を骨折した。
+disaster|The earthquake was a terrible ( ) for the whole country.|disaster|accident/event/risk|その地震は国全体にとってひどい災害だった。
+danger|The sign says "( ): Do not swim here."|Danger|Accident/Disaster/Health|看板には「危険：ここで泳ぐな」と書いてある。
+risk|If you don't save your file, there is a ( ) that you will lose your work.|risk|danger/accident/disaster|ファイルを保存しないと、作業が消えてしまう危険がある。
+health|Smoking is bad for your ( ).|health|disease/medicine/patient|喫煙は健康に悪い。
+disease|Doctors are still looking for a way to cure this ( ).|disease|health/medicine/patient|医師たちはまだこの病気を治す方法を探している。
+medicine|Take this ( ) three times a day after meals.|medicine|disease/patient/health|この薬を1日3回、食後に飲んでください。
+patient|The doctor sees more than fifty ( ) a day.|patients|diseases/medicines/customers|その医師は1日に50人以上の患者を診る。
+death|His sudden ( ) was a great shock to all of us.|death|disease/health/danger|彼の突然の死は私たち全員にとって大きなショックだった。
+population|The ( ) of this town is getting smaller because young people are leaving.|population|generation/community/society|若者が出ていくので、この町の人口は減ってきている。
+generation|The younger ( ) uses smartphones more than books.|generation|population/community/relationship|若い世代は本よりもスマートフォンを多く使う。
+community|Everyone in the local ( ) helped to clean the park.|community|generation/population/relationship|地域の人みんなが公園の掃除を手伝った。
+relationship|She has a good ( ) with her coworkers.|relationship|community/generation/population|彼女は同僚とよい関係を築いている。
+neighbor|Our ( ) brought us some apples from her garden.|neighbor|stranger/passenger/customer|お隣さんが庭でとれたリンゴを持ってきてくれた。
+stranger|Children are told not to talk to ( ) on the street.|strangers|neighbors/customers/patients|子どもたちは道で知らない人と話さないように言われている。
+customer|The shop gives a free gift to every ( ) this week.|customer|passenger/patient/audience|その店は今週、すべての客に無料のプレゼントを渡している。
+passenger|All ( ) must wear seat belts during the flight.|passengers|customers/patients/audiences|乗客は全員、飛行中シートベルトを着用しなければならない。
+audience|The ( ) clapped loudly at the end of the concert.|audience|crowd/customer/passenger|コンサートの最後に、聴衆は大きな拍手を送った。
+crowd|There was a large ( ) of people in front of the station.|crowd|audience/company/community|駅前に大勢の人だかりができていた。
+company|My father works for a computer ( ) in Tokyo.|company|career/salary/industry|父は東京のコンピューター会社に勤めている。
+career|She started her ( ) as a teacher at the age of twenty-two.|career|company/salary/price|彼女は22歳で教師として職業生活を始めた。
+salary|He gets a good ( ), but he works very long hours.|salary|price/fee/cost|彼はいい給料をもらっているが、労働時間がとても長い。
+price|The ( ) of vegetables went up because of the bad weather.|price|salary/fee/amount|悪天候のせいで野菜の値段が上がった。
+cost|The ( ) of living in big cities is very high.|cost|salary/fee/number|大都市の生活費はとても高い。
+fee|The entrance ( ) for the museum is 500 yen.|fee|cost/salary/amount|その博物館の入場料は500円だ。
+amount|You should drink a large ( ) of water on hot days.|amount|number/price/fee|暑い日は大量の水を飲むべきだ。
+number|A large ( ) of students joined the volunteer activity.|number|amount/price/cost|多くの生徒がボランティア活動に参加した。

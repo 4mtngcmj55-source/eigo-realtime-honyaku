@@ -1,0 +1,100 @@
+approach|As the typhoon ( ) the coast, the wind became stronger and stronger.|approached|attracted/attempted/assumed|台風が海岸に近づくにつれて、風はどんどん強くなった。
+assume|I ( ) that you already know each other, so I won't introduce you.|assume|attempt/approach/adopt|もうお互い知り合いだと思うので、紹介はしませんね。
+attempt|He ( ) to climb the mountain alone, but he had to give up because of the snow.|attempted|assumed/approached/admitted|彼はひとりでその山に登ろうと試みたが、雪のためにあきらめなければならなかった。
+attract|The beautiful flowers ( ) many bees and butterflies.|attract|adapt/adopt/approach|美しい花は多くのハチやチョウを引きつける。
+adapt|It took me a few months to ( ) to life in a foreign country.|adapt|adopt/admit/attract|外国での生活に慣れるのに数か月かかった。
+adopt|The couple decided to ( ) a child because they couldn't have one of their own.|adopt|adapt/admit/attract|その夫婦は自分たちの子どもができなかったので、養子をとることにした。
+admit|He finally ( ) that he had broken the window.|admitted|denied/insisted/rejected|彼はついに自分が窓を割ったことを認めた。
+deny|The politician ( ) taking the money, but the evidence showed he was lying.|denied|admitted/persuaded/convinced|その政治家はお金を受け取ったことを否定したが、証拠は彼がうそをついていることを示していた。
+insist|My mother always ( ) on paying when we eat out together.|insists|persuades/convinces/opposes|一緒に外食すると、母はいつも自分が払うと言って聞かない。
+persuade|I finally ( ) my father to buy me a new bike.|persuaded|insisted/opposed/proposed|ついに父を説得して新しい自転車を買ってもらった。
+convince|The lawyer ( ) the judge that her client was innocent.|convinced|insisted/proposed/opposed|弁護士は依頼人が無実であることを裁判官に納得させた。
+reject|The company ( ) my plan because it would cost too much.|rejected|recommended/proposed/predicted|費用がかかりすぎるという理由で、会社は私の計画を却下した。
+oppose|Many people living near the airport ( ) the plan to build a new runway.|opposed|proposed/recommended/persuaded|空港の近くに住む多くの人が、新しい滑走路を造る計画に反対した。
+propose|He ( ) to her on the beach at sunset, and she said yes.|proposed|opposed/insisted/persuaded|彼は夕暮れの海辺で彼女にプロポーズし、彼女は承諾した。
+recommend|Can you ( ) a good restaurant near here? We're new in town.|recommend|predict/reject/oppose|この近くのよいレストランを勧めてもらえますか。町に来たばかりなんです。
+predict|Nobody can ( ) exactly when the next big earthquake will happen.|predict|measure/calculate/recommend|次の大地震がいつ起こるか、正確に予測できる人はいない。
+estimate|Experts ( ) that the repair will cost about one million yen.|estimate|measure/examine/observe|専門家は修理に約100万円かかると見積もっている。
+calculate|Use this app to ( ) how many calories you eat in a day.|calculate|recommend/reject/oppose|1日に何カロリーとっているかを計算するには、このアプリを使ってください。
+measure|The nurse ( ) my height and weight.|measured|estimated/predicted/analyzed|看護師が私の身長と体重を測った。
+examine|The doctor ( ) the boy carefully but found nothing wrong.|examined|estimated/predicted/recommended|医者は少年を注意深く診察したが、悪いところは見つからなかった。
+investigate|The police are ( ) the cause of the fire.|investigating|estimating/predicting/recommending|警察は火事の原因を調査している。
+observe|Scientists ( ) the behavior of the birds for three years.|observed|predicted/estimated/calculated|科学者たちは3年間その鳥の行動を観察した。
+analyze|The computer ( ) the data and showed the results in a graph.|analyzed|observed/identified/defined|コンピューターはデータを分析し、結果をグラフで示した。
+identify|The police used DNA to ( ) the criminal.|identify|define/indicate/estimate|警察はDNAを使って犯人を特定した。
+determine|Your effort, not your talent, will ( ) your success.|determine|define/indicate/reflect|あなたの成功を決めるのは、才能ではなく努力だ。
+define|It is difficult to ( ) the word "happiness" because it means different things to different people.|define|determine/identify/indicate|「幸福」という言葉は人によって意味が違うので、定義するのは難しい。
+indicate|The red light ( ) that the battery is low.|indicates|reveals/represents/reflects|赤いランプは電池が残り少ないことを示している。
+reveal|The singer finally ( ) the name of her new album on TV.|revealed|reflected/represented/recalled|その歌手はついにテレビで新しいアルバムの名前を明らかにした。
+represent|The five rings on the Olympic flag ( ) the five continents.|represent|reflect/reveal/recall|オリンピックの旗の5つの輪は5つの大陸を表している。
+reflect|The calm lake ( ) the mountains like a mirror.|reflected|represented/revealed/recalled|穏やかな湖は鏡のように山々を映していた。
+recall|I can't ( ) where I put my keys. I've looked everywhere.|recall|reveal/remind/reflect|鍵をどこに置いたか思い出せない。あちこち探したのに。
+involve|The job ( ) a lot of traveling, so I'm away from home most of the month.|involves|concerns/relates/refers|その仕事は出張が多いので、私は月の大半を家を離れて過ごしている。
+concern|The rising price of food ( ) many families.|concerns|involves/relates/focuses|食料品の値上がりは多くの家庭を心配させている。
+relate|Many of his stories ( ) to his childhood in the countryside.|relate|refer/concern/involve|彼の話の多くは田舎での子ども時代に関係している。
+refer|Please ( ) to the map on page 12 if you get lost.|refer|relate/concern/involve|道に迷ったら、12ページの地図を参照してください。
+focus|Turn off the TV and ( ) on your homework.|focus|concern/relate/involve|テレビを消して宿題に集中しなさい。
+concentrate|I can't ( ) with all this noise around me.|concentrate|tend/intend/attend|周りがこんなにうるさくては集中できない。
+tend|People ( ) to eat more when they are stressed.|tend|intend/seek/pursue|人はストレスを感じると、たくさん食べる傾向がある。
+intend|I ( ) to study abroad after I graduate.|intend|tend/seek/attend|卒業したら留学するつもりだ。
+seek|Many young people move to big cities to ( ) work.|seek|tend/intend/recall|多くの若者が仕事を求めて大都市に移り住む。
+pursue|She left her job to ( ) her dream of becoming an actor.|pursue|obtain/gain/tend|彼女は俳優になるという夢を追うために仕事を辞めた。
+obtain|You need to ( ) permission from your parents to join the trip.|obtain|pursue/intend/acquire|その旅行に参加するには、親の許可を得る必要がある。
+acquire|Children ( ) their first language without studying grammar.|acquire|obtain/gain/seek|子どもは文法を勉強しなくても第一言語を習得する。
+gain|I ( ) three kilograms during the winter vacation.|gained|acquired/obtained/sought|冬休みの間に体重が3キロ増えた。
+lack|The plants died because of a ( ) of water.|lack|supply/demand/value|水不足のせいで植物が枯れた。
+shortage|There is a ( ) of nurses, so the nurses who work there are always very busy.|shortage|supply/demand/value|看護師が不足しているので、そこで働く看護師はいつもとても忙しい。
+supply|The city has a good ( ) of clean water.|supply|demand/shortage/lack|その市にはきれいな水が十分に供給されている。
+demand|There is a growing ( ) for electric cars.|demand|supply/shortage/lack|電気自動車の需要が高まっている。
+consume|Large cars ( ) more gas than small ones.|consume|conserve/preserve/recycle|大きな車は小さな車よりも多くのガソリンを消費する。
+recycle|Plastic bottles can be ( ) to make clothes.|recycled|consumed/conserved/preserved|ペットボトルは再利用して服を作ることができる。
+preserve|The town is trying to ( ) its old buildings for future generations.|preserve|consume/conserve/sustain|その町は古い建物を将来の世代のために保存しようとしている。
+conserve|Please turn off the lights to ( ) electricity.|conserve|consume/preserve/sustain|電気を節約するため、明かりを消してください。
+maintain|It is important to ( ) a healthy weight.|maintain|establish/found/expand|健康的な体重を維持することは大切だ。
+sustain|The small island cannot ( ) a large population because it has little water.|sustain|establish/extend/found|その小さな島は水が少ないので、多くの人口を支えることができない。
+establish|The school was ( ) in 1920.|established|maintained/sustained/extended|その学校は1920年に設立された。
+found|My grandfather ( ) this company fifty years ago.|founded|found/bound/fined|祖父は50年前にこの会社を創立した。
+expand|The company plans to ( ) its business into Asia.|expand|decline/adjust/attach|その会社はアジアに事業を拡大する計画だ。
+extend|We ( ) our stay at the hotel for two more nights.|extended|expanded/spread/ranged|私たちはホテルの滞在をあと2泊延長した。
+spread|The news ( ) quickly through the school.|spread|extended/expanded/ranged|その知らせはあっという間に学校中に広まった。
+decline|She politely ( ) his invitation to dinner.|declined|decreased/differed/varied|彼女は彼からの夕食の誘いを丁寧に断った。
+decrease|The number of children in Japan continues to ( ).|decrease|vary/differ/range|日本の子どもの数は減り続けている。
+vary|Prices ( ) from store to store, so compare them before you buy.|vary|decrease/adjust/convert|値段は店によって異なるので、買う前に比べなさい。
+differ|My opinion ( ) from yours, but let's respect each other.|differs|varies/ranges/decreases|私の意見はあなたの意見と違うが、お互いを尊重しよう。
+range|Prices of the rooms ( ) from 5,000 to 20,000 yen.|range|differ/decrease/adjust|部屋の値段は5000円から2万円までの幅がある。
+transform|The new park ( ) the old factory area into a beautiful place.|transformed|adjusted/modified/attached|新しい公園が古い工場地帯を美しい場所に一変させた。
+convert|This machine ( ) sunlight into electricity.|converts|adjusts/modifies/attaches|この機械は太陽光を電気に変換する。
+adjust|You can ( ) the height of this chair.|adjust|convert/combine/attach|このいすは高さを調整できる。
+modify|The plan was ( ) after the meeting.|modified|combined/attached/linked|その計画は会議のあとで修正された。
+combine|If you ( ) blue and yellow, you get green.|combine|attach/link/adjust|青と黄色を混ぜ合わせると緑になる。
+attach|Please ( ) a photo to your application form.|attach|combine/adjust/contribute|申込用紙に写真を添付してください。
+link|Studies have ( ) smoking to many diseases.|linked|attached/combined/adjusted|研究によって喫煙は多くの病気と関連づけられている。
+contribute|Everyone in the team ( ) to the victory.|contributed|participated/cooperated/competed|チームの全員が勝利に貢献した。
+participate|More than 100 students ( ) in the speech contest.|participated|contributed/cooperated/competed|100人以上の生徒がスピーチコンテストに参加した。
+cooperate|The two countries agreed to ( ) to solve the problem.|cooperate|compete/participate/contribute|2つの国はその問題を解決するために協力することで合意した。
+compete|Thirty teams will ( ) for the championship this weekend.|compete|cooperate/participate/contribute|今週末、30チームが優勝を目指して競い合う。
+struggle|He ( ) to stay awake during the long meeting.|struggled|overcame/coped/resisted|彼は長い会議の間、起きているのに必死だった。
+overcome|She ( ) her fear of water and learned to swim.|overcame|struggled/coped/resisted|彼女は水への恐怖を克服して泳げるようになった。
+cope|It's hard to ( ) with stress when you have too much work.|cope|rely/resist/tolerate|仕事が多すぎると、ストレスにうまく対処するのは難しい。
+resist|I couldn't ( ) eating the last piece of cake.|resist|tolerate/bear/endure|最後のケーキをどうしても食べずにいられなかった。
+tolerate|The teacher won't ( ) cheating on tests.|tolerate|resist/rely/satisfy|その先生はテストでの不正を許さない。
+bear|I can't ( ) this noise any longer. Please stop it.|bear|rely/resist/satisfy|この騒音にはもう耐えられない。やめてください。
+endure|The people of the village ( ) a long, cold winter without enough food.|endured|relied/inspired/satisfied|村の人々は十分な食料のないまま、長く寒い冬に耐えた。
+rely|You can ( ) on him. He always keeps his promises.|rely|insist/focus/refer|彼は頼りになる。いつも約束を守るから。
+satisfy|It is impossible to ( ) everyone, so do what you think is right.|satisfy|disappoint/inspire/rely|全員を満足させることは不可能なので、正しいと思うことをしなさい。
+disappoint|I studied very hard because I didn't want to ( ) my parents.|disappoint|satisfy/impress/inspire|両親をがっかりさせたくなかったので、一生懸命勉強した。
+impress|Her beautiful singing ( ) everyone in the hall.|impressed|disappointed/motivated/emphasized|彼女の美しい歌声はホールにいた全員に感銘を与えた。
+inspire|The story of his life ( ) many young people to become doctors.|inspired|impressed/emphasized/stressed|彼の人生の物語は、多くの若者が医者を目指すきっかけになった。
+motivate|A good coach knows how to ( ) players to work harder.|motivate|impress/emphasize/stress|よいコーチは選手にもっと努力するやる気を起こさせる方法を知っている。
+emphasize|The teacher ( ) the importance of reading every day.|emphasized|motivated/inspired/impressed|先生は毎日読書することの大切さを強調した。
+stress|The doctor ( ) that I should get more sleep.|stressed|motivated/inspired/impressed|医者は私がもっと睡眠をとるべきだと強調した。
+announce|The school ( ) that classes would be canceled because of the typhoon.|announced|informed/published/advertised|学校は台風のため授業を休みにすると発表した。
+inform|Please ( ) us if you change your address.|inform|announce/publish/broadcast|住所が変わったら私たちに知らせてください。
+publish|Her first novel was ( ) when she was only nineteen.|published|advertised/informed/permitted|彼女の最初の小説は、彼女がまだ19歳のときに出版された。
+broadcast|The soccer game will be ( ) live on TV tonight.|broadcast|published/advertised/informed|そのサッカーの試合は今夜テレビで生放送される。
+advertise|The company ( ) its new product on social media.|advertised|informed/permitted/forbade|その会社はSNSで新製品を宣伝した。
+promote|She was ( ) to manager after only two years.|promoted|advertised/permitted/forced|彼女はわずか2年で部長に昇進した。
+enable|The scholarship ( ) her to study at a university abroad.|enabled|forbade/prevented/refused|その奨学金のおかげで、彼女は海外の大学で学ぶことができた。
+force|The heavy rain ( ) us to cancel the outdoor concert.|forced|enabled/permitted/forbade|大雨のため、屋外コンサートを中止せざるを得なかった。
+permit|Smoking is not ( ) in this building. Please go outside if you want to smoke.|permitted|forced/forbidden/enabled|この建物内での喫煙は許可されていない。たばこを吸いたい人は外に出てください。
+forbid|My parents ( ) me to go out after dark, so I always come home before sunset.|forbid|permit/enable/force|両親は私が暗くなってから出かけることを禁じているので、私はいつも日が沈む前に帰宅する。

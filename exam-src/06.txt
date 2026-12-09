@@ -1,0 +1,100 @@
+citizen|Every ( ) of this country has the right to vote at eighteen.|citizen|resident/immigrant/ancestor|この国のすべての国民は18歳で投票する権利がある。
+resident|The ( ) of this apartment building are not allowed to keep dogs.|residents|citizens/ancestors/candidates|このマンションの住民は犬を飼うことが許されていない。
+immigrant|Many ( ) came to America from Europe to start a new life.|immigrants|ancestors/residents/infants|多くの移民が新しい生活を始めるためにヨーロッパからアメリカへやって来た。
+ancestor|Our ( ) lived in this village hundreds of years ago.|ancestors|immigrants/colleagues/residents|私たちの祖先は何百年も前にこの村に住んでいた。
+infant|The ( ) was sleeping in his mother's arms.|infant|adult/ancestor/candidate|赤ん坊は母親の腕の中で眠っていた。
+adult|Children under twelve must come with an ( ).|adult|infant/elderly/citizen|12歳未満の子どもは大人と一緒に来なければならない。
+elderly|My grandfather is ( ), so he needs help when he goes up the stairs.|elderly|adult/infant/ancient|祖父は高齢なので、階段を上るときに手助けが必要だ。
+colleague|I went out for dinner with some ( ) from work.|colleagues|candidates/residents/citizens|私は職場の同僚何人かと夕食に出かけた。
+candidate|There are three ( ) in the election for mayor.|candidates|colleagues/citizens/residents|市長選挙には3人の候補者がいる。
+majority|The ( ) of students in my class walk to school. Only a few take the bus.|majority|minority/proportion/category|私のクラスの大多数の生徒は歩いて通学している。バスを使うのはほんの数人だ。
+minority|Only a small ( ) of people voted against the plan.|minority|majority/proportion/category|その計画に反対票を投じたのはごく少数の人だけだった。
+gender|People should be treated equally, whatever their ( ).|gender|religion/nation/category|人は性別にかかわらず平等に扱われるべきだ。
+religion|Buddhism is a ( ) that started in India.|religion|democracy/nation/gender|仏教はインドで始まった宗教だ。
+democracy|In a ( ), people choose their leaders by voting.|democracy|religion/nation/territory|民主主義では、人々は投票で指導者を選ぶ。
+election|The next ( ) will be held in October, and many people will vote.|election|democracy/competition/survey|次の選挙は10月に行われ、多くの人が投票するだろう。
+vote|Only people over eighteen can ( ) in this election.|vote|elect/choose/select|この選挙では18歳以上の人だけが投票できる。
+nation|The whole ( ) was happy when the team won the World Cup.|nation|territory/border/religion|チームがワールドカップで優勝したとき、国中が喜んだ。
+border|You need a passport to cross the ( ) between the two countries.|border|territory/edge/landscape|2つの国の国境を越えるにはパスポートが必要だ。
+territory|The cat fights with other cats that enter its ( ).|territory|border/boundary/landscape|その猫は自分の縄張りに入ってくる他の猫とけんかする。
+landscape|The ( ) changed a lot after the new road was built through the forest.|landscape|atmosphere/sight/vision|森を通る新しい道路が造られた後、景観は大きく変わった。
+scenery|We enjoyed the beautiful mountain ( ) from the train window.|scenery|landscapes/atmosphere/sights|私たちは電車の窓から美しい山の景色を楽しんだ。
+atmosphere|The restaurant has a warm and friendly ( ), so I often go there.|atmosphere|scenery/landscape/mood|そのレストランは温かく親しみやすい雰囲気なので、よく行く。
+species|Many ( ) of birds live on this island.|species|genes/cells/organs|この島には多くの種類の鳥が住んでいる。
+extinction|The panda was once in danger of ( ), but now there are more of them.|extinction|evolution/emission/instinct|パンダはかつて絶滅の危機にあったが、今は数が増えている。
+evolution|Darwin is famous for his theory of ( ).|evolution|extinction/emission/nutrition|ダーウィンは進化論で有名だ。
+gene|You may have your father's eye color because of your ( ).|genes|cells/organs/species|遺伝子のせいで、あなたは父親と同じ目の色をしているのかもしれない。
+cell|The human body is made of millions of ( ).|cells|genes/organs/species|人間の体は何百万もの細胞でできている。
+organ|The heart is an ( ) that sends blood around the body.|organ|cell/gene/element|心臓は体中に血液を送る器官だ。
+nutrition|Good ( ) is important for growing children.|nutrition|diet/treatment/symptom|成長期の子どもには十分な栄養が大切だ。
+diet|My doctor told me to go on a ( ) because I have gained too much weight.|diet|nutrition/treatment/surgery|体重が増えすぎたので、医者に食事制限をするように言われた。
+symptom|A high fever is a common ( ) of the flu.|symptom|treatment/surgery/diet|高熱はインフルエンザのよくある症状だ。
+treatment|He is getting ( ) for his back pain at the hospital.|treatment|symptom/surgery/nutrition|彼は病院で腰痛の治療を受けている。
+surgery|She had ( ) on her knee and could not walk for a month.|surgery|treatment/symptom/diet|彼女はひざの手術を受け、1か月歩けなかった。
+mood|My father is in a good ( ) today because his team won.|mood|atmosphere/anxiety/desire|応援しているチームが勝ったので、父は今日機嫌がいい。
+anxiety|She felt a lot of ( ) before the big exam.|anxiety|curiosity/sympathy/ambition|大事な試験の前、彼女はとても不安を感じた。
+sympathy|I feel deep ( ) for the people who lost their homes in the flood.|sympathy|anxiety/curiosity/ambition|洪水で家を失った人たちに深く同情する。
+curiosity|Children are full of ( ). They always ask "Why?"|curiosity|anxiety/sympathy/wisdom|子どもは好奇心でいっぱいだ。いつも「なぜ？」と聞く。
+instinct|Birds build nests by ( ). Nobody teaches them how.|instinct|intelligence/wisdom/intention|鳥は本能で巣を作る。誰も作り方を教えない。
+intelligence|Dolphins are famous for their high ( ).|intelligence|instinct/wisdom/intention|イルカは知能の高さで有名だ。
+wisdom|My grandmother has a lot of ( ) because she has lived a long life.|wisdom|intelligence/ambition/curiosity|祖母は長い人生を生きてきたので、多くの知恵を持っている。
+intention|I had no ( ) of hurting you. I'm sorry.|intention|desire/ambition/instinct|あなたを傷つけるつもりはなかった。ごめんなさい。
+desire|She has a strong ( ) to see the world, so she is saving money for a long trip.|desire|intention/instinct/mood|彼女は世界を見たいという強い願望があり、長い旅行のためにお金をためている。
+ambition|His ( ) is to become a famous movie director.|ambition|intention/instinct/curiosity|彼の大望は有名な映画監督になることだ。
+reputation|That hospital has a good ( ), so many people go there.|reputation|fame/honor/reward|その病院は評判がよいので、多くの人が行く。
+fame|The singer won ( ) and money, but he was not happy.|fame|honor/reward/reputation|その歌手は名声とお金を得たが、幸せではなかった。
+honor|It is a great ( ) to meet you, sir.|honor|fame/reward/prize|お会いできて大変光栄です。
+reward|The police offered a ( ) of 100,000 yen for information about the crime.|reward|award/prize/honor|警察はその犯罪に関する情報に10万円の報奨金を出した。
+award|She received an ( ) for her excellent work as a teacher.|award|reward/honor/instance|彼女は教師としての優れた働きにより賞を受けた。
+prize|He won first ( ) in the speech contest.|prize|award/reward/honor|彼はスピーチコンテストで1等賞をとった。
+competition|There is strong ( ) between the two companies to sell the cheapest phones.|competition|conflict/election/opportunity|2つの会社の間には最も安い電話を売るための激しい競争がある。
+opportunity|Studying abroad was a great ( ) for me to learn English.|opportunity|option/alternative/solution|留学は私にとって英語を学ぶすばらしい機会だった。
+option|You have two ( ): take the bus or walk.|options|opportunities/solutions/consequences|選択肢は2つある。バスに乗るか、歩くかだ。
+alternative|If the train stops, is there an ( ) way to get to the airport?|alternative|optional/opposite/original|電車が止まったら、空港へ行く代わりの方法はありますか。
+solution|We need to find a ( ) to this problem quickly.|solution|consequence/outcome/option|この問題の解決策を早く見つける必要がある。
+consequence|If you don't study, you will have to accept the ( ).|consequences|solutions/options/origins|勉強しないなら、その結果を受け入れなければならない。
+outcome|Nobody knows the ( ) of the game yet. It is still close.|outcome|impact/origin/trend|試合の結果はまだ誰にもわからない。まだ接戦だ。
+impact|Smartphones have had a big ( ) on our lives.|impact|trend/tendency/outcome|スマートフォンは私たちの生活に大きな影響を与えてきた。
+trend|Wearing big jackets is the latest ( ) among young people.|trend|tendency/impact/proportion|大きなジャケットを着るのが若者の間で最新の流行だ。
+tendency|He has a ( ) to talk too much when he is nervous.|tendency|trend/intention/desire|彼は緊張するとしゃべりすぎる傾向がある。
+proportion|A large ( ) of the money is spent on food.|proportion|majority/statistics/capacity|お金の大部分は食べ物に使われている。
+percentage|What ( ) of students passed the test? About eighty percent.|percentage|majority/minority/statistics|何パーセントの生徒がテストに合格しましたか。約80パーセントです。
+survey|According to a ( ), most people want to work at home two days a week.|survey|analysis/graph/chart|ある調査によると、ほとんどの人が週2日在宅勤務をしたいと思っている。
+analysis|The scientists did a careful ( ) of the data.|analysis|survey/statistics/category|科学者たちはデータを注意深く分析した。
+statistics|According to the ( ), the population of Japan is getting smaller.|statistics|graphs/categories/instances|統計によると、日本の人口は減少している。
+graph|This ( ) shows how temperatures changed over the year.|graph|statistics/survey/category|このグラフは1年間で気温がどのように変化したかを示している。
+chart|The captain looked at the ( ) to find the way across the sea.|chart|graph/survey/statistics|船長は海を渡る航路を見つけるために海図を見た。
+category|Books in this library are divided into ten ( ).|categories|instances/contexts/proportions|この図書館の本は10の部類に分けられている。
+instance|There are many ways to save energy. For ( ), you can turn off lights.|instance|context/category/origin|エネルギーを節約する方法はたくさんある。たとえば、電気を消すことができる。
+context|You can often guess the meaning of a new word from the ( ).|context|background/origin/basis|新しい単語の意味は文脈から推測できることがよくある。
+background|She has a ( ) in science, so she understands the report well.|background|context/origin/foundation|彼女には科学の経歴があるので、その報告書をよく理解している。
+origin|Nobody knows the ( ) of this old song. It is very old.|origin|source/basis/background|この古い歌の起源は誰も知らない。とても古いのだ。
+source|Fish is a good ( ) of protein.|source|origin/basis/category|魚はたんぱく質のよい供給源だ。
+basis|His idea has no scientific ( ), so nobody believes it.|basis|foundation/source/origin|彼の考えには科学的根拠がないので、誰も信じない。
+foundation|The ( ) of the house was damaged by the earthquake.|foundation|basis/origin/facility|その家の土台は地震で損傷した。
+capacity|This stadium has a ( ) of 50,000 people.|capacity|volume/facility/proportion|このスタジアムの収容人数は5万人だ。
+facility|The city built a new sports ( ) with a pool and a gym.|facility|equipment/instrument/capacity|市はプールとジムのある新しいスポーツ施設を建てた。
+equipment|We need a lot of ( ) to go camping, such as tents and lights.|equipment|facility/instrument/architecture|キャンプに行くには、テントやライトなど多くの道具が必要だ。
+instrument|Can you play any musical ( )?|instruments|facilities/fossils/chemicals|何か楽器を演奏できますか。
+architecture|We studied the ( ) of old churches in Europe.|architecture|construction/agriculture/structure|私たちはヨーロッパの古い教会の建築様式を学んだ。
+construction|The new bridge is still under ( ). It will open next year.|construction|architecture/structure/foundation|新しい橋はまだ建設中だ。来年開通する予定だ。
+agriculture|Most people in this area work in ( ). They grow rice and vegetables.|agriculture|architecture/construction/labor|この地域のほとんどの人は農業に従事している。米や野菜を育てている。
+crop|Rice is the main ( ) in this area.|crop|grain/soil/fuel|米がこの地域の主要な作物だ。
+grain|There is not a single ( ) of rice left in the bowl.|grain|crop/soil/chemical|茶わんには米一粒も残っていない。
+soil|This ( ) is good for growing vegetables.|soil|crop/grain/fuel|この土は野菜を育てるのに適している。
+fuel|Cars need ( ) such as gasoline to run.|fuel|emission/oxygen/fossil|車は走るのにガソリンなどの燃料が必要だ。
+emission|We must reduce ( ) of CO2 from cars and factories.|emissions|fuels/fossils/chemicals|車や工場からのCO2排出を減らさなければならない。
+fossil|They found the ( ) of a dinosaur in the rock.|fossil|fuel/emission/gene|彼らは岩の中に恐竜の化石を見つけた。
+oxygen|Plants produce ( ) that we need to breathe.|oxygen|fuel/emission/chemical|植物は私たちが呼吸するのに必要な酸素を作る。
+chemical|This cleaner contains dangerous ( ), so keep it away from children.|chemicals|fossils/fuels/grains|この洗剤には危険な化学物質が含まれているので、子どもから遠ざけておきなさい。
+substance|Water is a ( ) that can be a liquid, a solid, or a gas.|substance|liquid/chemical/element|水は液体にも固体にも気体にもなりうる物質だ。
+liquid|At room temperature, water is a ( ).|liquid|substance/chemical/fuel|室温では、水は液体である。
+volume|Could you turn down the ( )? The music is too loud.|volume|weight/height/capacity|音量を下げてもらえますか。音楽がうるさすぎます。
+weight|I want to lose ( ), so I walk for an hour every day.|weight|height/volume/distance|体重を減らしたいので、毎日1時間歩いている。
+height|He is the same ( ) as his father, about 180 centimeters.|height|weight/volume/distance|彼は父親と同じ身長で、約180センチだ。
+distance|The ( ) from my house to the station is about two kilometers.|distance|direction/height/edge|家から駅までの距離は約2キロだ。
+direction|Excuse me, which ( ) is the station?|direction|distance/edge/border|すみません、駅はどちらの方向ですか。
+edge|Don't stand near the ( ) of the cliff. It's dangerous.|edge|boundary/border/direction|がけの端の近くに立ってはいけない。危ないよ。
+boundary|The river forms the ( ) between the two towns.|boundary|edge/territory/direction|その川が2つの町の境界になっている。
+sight|My ( ) is getting worse, so I need new glasses.|sight|scene/scenery/landscape|視力が落ちてきたので、新しい眼鏡が必要だ。
+vision|The president has a clear ( ) for the future of the company.|vision|scene/scenery/landscape|社長は会社の将来について明確な展望を持っている。

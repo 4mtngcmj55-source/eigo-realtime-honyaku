@@ -1,0 +1,100 @@
+quality|These shoes are a little expensive, but their ( ) is very high, so they will last for years.|quality|quantity/amount/number|この靴は少し高いが、品質がとてもよいので何年ももつだろう。
+quantity|The restaurant serves a large ( ) of food, so one plate is enough for two people.|quantity|quality/number/price|そのレストランは料理の量が多いので、1皿で2人分に十分だ。
+area|There are many good restaurants in this ( ) of the city.|area|region/population/society|市内のこの地域には、おいしいレストランがたくさんある。
+region|This ( ) of Japan is famous for its delicious rice.|region|area/neighbor/community|日本のこの地方はおいしいお米で有名だ。
+local|We bought fresh vegetables from ( ) farmers at the market.|local|foreign/global/ancient|私たちは市場で地元の農家から新鮮な野菜を買った。
+foreign|Learning a ( ) language helps you understand other cultures.|foreign|local/ancient/usual|外国語を学ぶと、ほかの文化を理解する助けになる。
+global|Climate change is a ( ) problem, so every country must work together.|global|local/private/personal|気候変動は地球規模の問題なので、すべての国が協力しなければならない。
+modern|The old town has many ( ) buildings now, but it still keeps its traditional streets.|modern|ancient/familiar/usual|その古い町には今では現代的な建物が多いが、伝統的な通りもまだ残っている。
+ancient|The museum shows tools that were used in ( ) Egypt about 4,000 years ago.|ancient|modern/recent/current|その博物館では約4000年前の古代エジプトで使われていた道具を展示している。
+common|"Sato" is one of the most ( ) family names in Japan.|common|strange/foreign/certain|「佐藤」は日本で最もよくある名字の一つだ。
+usual|He came home later than ( ) because the train was delayed.|usual|common/similar/regular|電車が遅れたので、彼はいつもより遅く帰宅した。
+similar|My sister and I have ( ) tastes in music. We both love rock.|similar|different/equal/strange|姉と私は音楽の好みが似ている。2人ともロックが大好きだ。
+different|The twins look the same, but they have very ( ) personalities.|different|similar/equal/common|その双子は見た目は同じだが、性格はまったく違う。
+necessary|It is ( ) to bring your passport when you travel abroad.|necessary|possible/available/convenient|海外旅行をするときはパスポートを持っていく必要がある。
+possible|Is it ( ) to finish this work by tomorrow? It looks like a lot.|possible|necessary/available/comfortable|これを明日までに終えることは可能ですか。量が多そうですが。
+important|Sleep is very ( ) for your health, so don't stay up too late.|important|available/convenient/possible|睡眠は健康にとってとても重要なので、夜ふかししすぎないように。
+available|Are there any rooms ( ) for tonight? We need a room for two.|available|necessary/important/comfortable|今夜空いている部屋はありますか。2人部屋が必要です。
+convenient|Living near the station is very ( ) because I can get to work quickly.|convenient|comfortable/available/necessary|駅の近くに住むのはとても便利だ。すぐに職場に行けるから。
+comfortable|This sofa is so ( ) that I always fall asleep on it.|comfortable|convenient/available/necessary|このソファはとても座り心地がいいので、いつもその上で寝てしまう。
+popular|This song is very ( ) among young people. Everyone is singing it.|popular|famous/familiar/common|この歌は若者の間でとても人気がある。みんなが歌っている。
+famous|Kyoto is ( ) for its old temples and beautiful gardens.|famous|popular/familiar/common|京都は古い寺と美しい庭園で有名だ。
+serious|Don't worry. It's not a ( ) injury. You will get better in a few days.|serious|strange/certain/familiar|心配しないで。重いけがではありません。数日でよくなりますよ。
+strange|I heard a ( ) noise outside my window last night. What was it?|strange|familiar/common/usual|昨夜、窓の外で奇妙な音がした。何だったのだろう。
+familiar|Her face looks ( ). I think I have met her before.|familiar|strange/similar/common|彼女の顔には見覚えがある。前に会ったことがあると思う。
+natural|It's ( ) to feel nervous before a big game.|natural|physical/mental/human|大事な試合の前に緊張するのは当然のことだ。
+physical|Swimming is good ( ) exercise for people of all ages.|physical|mental/social/natural|水泳はあらゆる年齢の人によい体の運動だ。
+mental|Talking with friends is good for your ( ) health when you feel stressed.|mental|physical/public/basic|ストレスを感じるとき、友だちと話すことは心の健康によい。
+social|He is very ( ) and loves going to parties and meeting new people.|social|public/private/personal|彼はとても社交的で、パーティーに行って新しい人に会うのが大好きだ。
+public|You can't smoke in ( ) places like stations and hospitals.|public|private/personal/social|駅や病院のような公共の場所ではたばこを吸えない。
+private|This is a ( ) beach, so only hotel guests can use it.|private|public/social/global|ここはプライベートビーチなので、ホテルの宿泊客しか使えない。
+personal|Please don't ask about my ( ) life. I'd like to keep it to myself.|personal|public/social/human|私生活について聞かないでください。自分だけのことにしておきたいので。
+human|Robots can do many jobs, but they can't take the place of ( ) beings in every way.|human|natural/basic/physical|ロボットは多くの仕事ができるが、あらゆる点で人間の代わりになれるわけではない。
+basic|You need to learn ( ) grammar before you can write long sentences.|basic|simple/certain/exact|長い文を書けるようになるには、基本的な文法を学ぶ必要がある。
+simple|The question was so ( ) that everyone in the class could answer it.|simple|difficult/serious/certain|その問題はとても簡単だったので、クラスの全員が答えられた。
+difficult|This book is too ( ) for me. I can't understand half of it.|difficult|simple/basic/clear|この本は私には難しすぎる。半分も理解できない。
+certain|I'm ( ) that I locked the door. I checked it twice.|certain|proud/likely/able|ドアに鍵をかけたのは確かだ。2回確認したから。
+sure|Are you ( ) that this is the right bus? It doesn't say "City Hall."|sure|clear/exact/correct|これが正しいバスだって本当に確か？「市役所」と書いてないよ。
+clear|Her explanation was very ( ), so everyone understood it easily.|clear|exact/sure/certain|彼女の説明はとてもわかりやすかったので、みんなすぐに理解した。
+exact|Do you know the ( ) time? My watch has stopped.|exact|correct/clear/perfect|正確な時間はわかりますか。私の時計は止まってしまいました。
+correct|Choose the ( ) answer from the four choices.|correct|exact/clear/certain|4つの選択肢から正しい答えを選びなさい。
+perfect|She got a ( ) score on the test. She didn't make a single mistake.|perfect|excellent/correct/exact|彼女はテストで満点を取った。一つも間違えなかった。
+excellent|The food at that restaurant was ( ). I want to go there again.|excellent|terrible/serious/strange|あのレストランの料理はすばらしかった。また行きたい。
+terrible|We had ( ) weather on our trip. It rained every day.|terrible|excellent/perfect/comfortable|旅行中はひどい天気だった。毎日雨が降った。
+huge|An elephant is a ( ) animal. It can weigh more than 5,000 kilograms.|huge|tiny/narrow/empty|ゾウは巨大な動物だ。体重が5000キロを超えることもある。
+tiny|The baby's hands are so ( ). They are smaller than my thumb.|tiny|huge/wide/heavy|赤ちゃんの手はとても小さい。私の親指より小さい。
+wide|The river is too ( ) to swim across.|wide|narrow/tiny/empty|その川は広すぎて泳いで渡れない。
+narrow|The street is so ( ) that two cars cannot pass each other.|narrow|wide/huge/deep|その通りはとても狭いので、車が2台すれ違うことができない。
+deep|Be careful. The lake is very ( ) in the middle.|deep|heavy/wide/empty|気をつけて。湖の真ん中はとても深いよ。
+heavy|The traffic was ( ) this morning, so I was late for work.|heavy|deep/huge/wide|今朝は交通量が多かったので、仕事に遅れた。
+empty|The refrigerator is ( ). We need to go shopping.|empty|quiet/calm/narrow|冷蔵庫が空っぽだ。買い物に行かなきゃ。
+quiet|Please be ( ) in the library. Other people are studying.|quiet|calm/empty/brave|図書館では静かにしてください。ほかの人が勉強しています。
+calm|Even when everyone else was panicking, she stayed ( ) and called for help.|calm|quiet/brave/honest|ほかのみんながパニックになっているときも、彼女は落ち着いて助けを呼んだ。
+brave|The ( ) firefighter ran into the burning house to save a child.|brave|calm/polite/honest|勇敢な消防士が子どもを救うために燃えている家に駆け込んだ。
+honest|He is an ( ) boy. He always tells the truth.|honest|brave/polite/kind|彼は正直な少年だ。いつも本当のことを言う。
+polite|It is ( ) to say "thank you" when someone helps you.|polite|rude/honest/brave|だれかに助けてもらったら「ありがとう」と言うのが礼儀正しい。
+kind|It was very ( ) of you to help me carry my bags.|kind|rude/brave/calm|かばんを運ぶのを手伝ってくれて、本当に親切にありがとう。
+rude|It's ( ) to look at your phone while someone is talking to you.|rude|polite/kind/honest|人が話しかけているときに電話を見るのは失礼だ。
+careful|Be ( ) when you cross the street. Cars are coming fast.|careful|afraid/proud/nervous|通りを渡るときは気をつけて。車が速く来ているよ。
+afraid|My little brother is ( ) of dogs, even small ones.|afraid|proud/careful/nervous|弟は犬が怖い。小さい犬でさえも。
+proud|My parents were very ( ) of me when I won the speech contest.|proud|afraid/nervous/anxious|私がスピーチコンテストで優勝したとき、両親はとても誇りに思ってくれた。
+nervous|I always get ( ) before I speak in front of many people.|nervous|proud/bored/satisfied|大勢の前で話す前はいつも緊張する。
+anxious|She was ( ) about her son, who hadn't come home yet.|anxious|proud/excited/satisfied|彼女はまだ帰宅していない息子のことを心配していた。
+upset|She was ( ) because her friend forgot her birthday.|upset|excited/satisfied/proud|友だちが誕生日を忘れていたので、彼女は気を悪くしていた。
+excited|The children were very ( ) about the trip to the zoo.|excited|bored/tired/upset|子どもたちは動物園への遠足にとてもわくわくしていた。
+bored|I was ( ) because the movie was long and nothing happened.|bored|excited/satisfied/proud|映画が長くて何も起こらなかったので退屈した。
+tired|I'm ( ) of eating the same food every day. Let's try something new.|tired|excited/satisfied/proud|毎日同じものを食べるのには飽きた。何か新しいものを食べてみよう。
+satisfied|The customer was ( ) with the service and left a big tip.|satisfied|disappointed/embarrassed/bored|その客はサービスに満足して、たくさんのチップを置いていった。
+disappointed|I was ( ) that the concert was canceled. I had been looking forward to it.|disappointed|satisfied/excited/proud|コンサートが中止になってがっかりした。楽しみにしていたのに。
+embarrassed|I was so ( ) when I fell down in front of the whole class.|embarrassed|satisfied/excited/bored|クラス全員の前で転んで、とても恥ずかしかった。
+lonely|After her friends moved away, she felt ( ) for a while.|lonely|lovely/excited/satisfied|友だちが引っ越してしまったあと、彼女はしばらく寂しく感じた。
+able|After a lot of practice, she was ( ) to swim 100 meters.|able|likely/willing/certain|たくさん練習して、彼女は100メートル泳げるようになった。
+likely|Look at those dark clouds. It is ( ) to rain soon.|likely|able/willing/sure|あの黒い雲を見て。すぐに雨が降りそうだ。
+willing|He is always ( ) to help others, even when he is busy.|willing|likely/able/responsible|彼は忙しいときでも、いつも進んで人を助ける。
+responsible|Who is ( ) for this mess? Please clean it up.|responsible|independent/willing/able|この散らかりはだれのせいですか。片づけてください。
+independent|After he got a job, he became ( ) and moved out of his parents' house.|independent|responsible/regular/equal|仕事に就いてから、彼は自立して実家を出た。
+equal|Men and women should get ( ) pay for the same work.|equal|fair/regular/strict|男性と女性は同じ仕事に対して等しい賃金を受け取るべきだ。
+fair|It's not ( ) that only my brother gets a new bike.|fair|equal/strict/regular|弟だけ新しい自転車をもらえるなんて不公平だ。
+strict|Our teacher is very ( ). She never lets us talk during class.|strict|fair/equal/regular|私たちの先生はとても厳しい。授業中に話すのを決して許さない。
+regular|( ) exercise and a good diet will keep you healthy.|Regular|Recent/Current/Strict|規則正しい運動とよい食事が健康を保つ。
+recent|In ( ) years, more people have started working from home.|recent|current/regular/modern|近年、在宅勤務を始める人が増えている。
+current|Who is the ( ) president of the student council?|current|recent/regular/past|生徒会の現在の会長はだれですか。
+past|Don't worry about your mistakes in the ( ). Think about what you can do now.|past|future/history/century|過去の失敗を気にしないで。今できることを考えよう。
+future|In the ( ), I want to work at a hospital and help sick people.|future|past/history/period|将来、私は病院で働いて病気の人を助けたい。
+history|This castle has a long ( ). It was built about 400 years ago.|history|future/century/memory|この城には長い歴史がある。約400年前に建てられた。
+century|This temple was built in the 8th ( ).|century|period/history/moment|この寺は8世紀に建てられた。
+period|During the summer vacation ( ), the library is closed on Mondays.|period|moment/century/memory|夏休みの期間中、図書館は月曜日が休館だ。
+moment|Please wait a ( ). I'll call the manager.|moment|period/century/memory|少々お待ちください。責任者を呼んできます。
+memory|Our trip to Okinawa is one of my best ( ).|memories|moments/feelings/minds|沖縄旅行は私のいちばんの思い出の一つだ。
+mind|I changed my ( ). I'll have tea instead of coffee.|mind|memory/feeling/attitude|気が変わった。コーヒーのかわりに紅茶にするよ。
+feeling|I have a ( ) that something good will happen today.|feeling|memory/emotion/mind|今日は何かいいことが起こりそうな気がする。
+emotion|She cried when she heard the news. She couldn't control her ( ).|emotions|memories/minds/characters|その知らせを聞いて彼女は泣いた。感情を抑えられなかった。
+fear|Many people have a ( ) of high places.|fear|pain/pleasure/courage|多くの人が高い所に恐怖を感じる。
+pain|I have a terrible ( ) in my back. I can't stand up.|pain|fear/pleasure/feeling|背中がひどく痛む。立ち上がれない。
+pleasure|"Thank you for your help." "It was my ( )."|pleasure|pain/fear/courage|「手伝ってくれてありがとう」「どういたしまして（喜んでしたことです）」
+courage|It took a lot of ( ) for her to tell the truth.|courage|confidence/pleasure/fear|彼女が本当のことを言うには大きな勇気が必要だった。
+confidence|After winning the first game, the team gained ( ).|confidence|courage/character/attitude|最初の試合に勝って、チームは自信をつけた。
+character|The main ( ) of the story is a girl who can talk to animals.|character|personality/attitude/behavior|その物語の主人公は動物と話せる少女だ。
+personality|She has a cheerful ( ), so everyone likes her.|personality|character/attitude/behavior|彼女は明るい人柄なので、みんなに好かれている。
+attitude|If you change your ( ), you can enjoy even boring work.|attitude|behavior/character/personality|考え方を変えれば、退屈な仕事でも楽しめる。
+behavior|The teacher praised the students for their good ( ) on the school trip.|behavior|attitude/personality/character|先生は修学旅行での生徒たちの行儀のよさをほめた。

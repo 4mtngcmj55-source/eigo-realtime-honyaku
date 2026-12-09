@@ -91,6 +91,36 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 .empty ol{text-align:left;display:inline-block;margin:14px 0 0;padding-left:1.3em;font-size:15px;line-height:1.9}
 #log:has(.row) .empty{display:none}
 
+/* ---- 和英 ---- */
+.wabox{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 0}
+.wastyle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.wastyle button{min-height:40px;padding:0 2px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--bandink)}
+.wastyle button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#12201f}
+#waIn{width:100%;min-height:110px;resize:vertical;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:14px 16px;font:17px/1.6 var(--ja)}
+.waact{display:flex;gap:8px;margin-top:10px}
+.waact button{min-height:52px;border-radius:16px}
+.waact .pri{flex:1;font-size:17px}
+#waMic{width:56px;padding:0}#waMic svg{width:22px;height:22px;margin:0}
+#waMic.on{background:var(--coral);border-color:var(--coral);color:#fff;animation:pulse 1.2s infinite}
+#waOut{max-width:760px;margin:0 auto;padding:6px max(4vw,16px) 24px}
+.wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0;animation:rise .3s ease-out}
+.waja{font-size:14px;color:var(--sub);line-height:1.6}
+.waen{font:600 23px/1.45 var(--serif);margin:6px 0 4px;overflow-wrap:anywhere}
+.waback{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.6}
+.walb{font-weight:900;font-size:12px;color:var(--mint);margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.walb button{min-height:30px;font-size:12px;border-radius:99px;padding:0 12px}
+.waalt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.waalt .wasay{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px}
+.waalt .wasay svg{width:18px;height:18px;margin:0}
+.waalt b{display:block;font:600 17px/1.45 var(--serif)}
+.waalt small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.wapt{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.waold{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0;min-height:0}
+.waold span{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.waold b{display:block;font:600 15px/1.4 var(--serif);color:var(--ink)}
+.waerr{background:#fde8e4;color:#8a2a1a;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px}
+.wanone{text-align:center;color:var(--sub);font-size:14px;line-height:1.8;margin:24px 0}
+
 /* ---- 英会話 ---- */
 #vCo{display:flex;flex-direction:column;height:calc(100dvh - var(--tabh) - env(safe-area-inset-bottom))}
 #vCo .band{padding-bottom:16px}
@@ -153,8 +183,33 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 .nb{display:flex;align-items:center;gap:10px;margin-top:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:8px 12px;font-size:13px}
 .nb .bd{font-size:24px;line-height:1}.nb .t{flex:1}.nb .t b{color:var(--yel)}
 .nb .pb{display:block;height:6px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:5px}.nb .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),var(--coral))}
-.acts1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}.acts1 button{min-height:42px;font-size:14px;border-radius:99px}
+.acts1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 6px}.acts1 button{min-height:42px;font-size:14px;border-radius:99px}
 .acts1 button[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* トレーニング・受験 */
+.tmenu{display:grid;gap:10px}
+.tmenu button{text-align:left;min-height:84px;padding:14px 18px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-weight:500}
+.tmenu b{font-size:19px}.tmenu span{font-size:13px;color:var(--sub)}
+.qs{font:20px/1.75 var(--serif);margin:10px 0 18px;overflow-wrap:anywhere}
+.gap{display:inline-block;min-width:5em;border-bottom:2px solid var(--coral);margin:0 4px}
+.ch .no{font:600 14px var(--num);color:var(--sub);margin-right:10px}
+.opts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px}
+.opts li{display:flex;gap:12px;align-items:baseline;font-size:14px;padding:6px 10px;border-radius:10px;background:var(--bg)}
+.opts li b{font:600 17px var(--serif);min-width:7em}.opts li.a{background:var(--mintsoft)}
+.badge.go{background:var(--yel);color:#12201f}
+.tabs button{flex:1 0 auto}
+/* 設定 */
+.sh{font-size:13px;font-weight:900;color:var(--coral);letter-spacing:.08em;margin:20px 0 4px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow b{display:block;font-size:15px}.srow small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.sw{flex:none;width:52px;min-height:32px;height:32px;padding:0;border-radius:99px;background:var(--line);border:0;position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--mint)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.sw:active:not(:disabled){transform:none}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.seg button{min-height:40px;padding:0 4px;font-size:13px;border-radius:12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lsinfo{font-size:13px;color:var(--sub);margin:0 0 6px}.lsinfo b{color:var(--ink)}
+.lnk{min-height:30px;border-radius:99px;font-size:12px;padding:0 12px;margin-left:6px}
 /* 起動時の「今日の一語」 */
 .intro{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#0f3d3e,#0b2526);color:#eaf4f2;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) max(6vw,20px) calc(24px + env(safe-area-inset-bottom));animation:fade .3s}
 .intro.out{opacity:0;transform:scale(1.02);transition:opacity .3s,transform .3s}
@@ -388,6 +443,24 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 </section>
 
 <!-- ================= 英会話 ================= -->
+<section id="vWa" class="view" hidden>
+  <header class="band">
+    <div class="in">
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>AIで日本語→英語</small></h1><button class="chip" id="waKeyB">APIキー</button></div>
+      <div class="wastyle" id="waStyle" role="group" aria-label="英語の雰囲気"><button data-s="normal">ふつう</button><button data-s="casual">くだけた</button><button data-s="polite">ていねい</button><button data-s="exam">英作文</button></div>
+    </div>
+  </header>
+  <div class="wabox">
+    <textarea id="waIn" placeholder="英語にしたい日本語を入力(マイクで話してもOK)" aria-label="日本語"></textarea>
+    <div class="waact">
+      <button id="waMic" aria-label="日本語で話して入力"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button>
+      <button id="waClear">消す</button>
+      <button class="pri" id="waGo">英語にする</button>
+    </div>
+  </div>
+  <div id="waOut" aria-live="polite"></div>
+</section>
+
 <section id="vCo" class="view" hidden>
   <header class="band">
     <div class="in">
@@ -435,7 +508,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
         <button class="pri" id="bNext">続きから学習</button>
         <button class="hot" id="bTA">タイムアタック</button>
       </div>
-      <div class="acts1"><button id="bWeak">苦手を復習</button><button id="bLog">記録</button><button id="bSrch" aria-expanded="false">検索</button></div>
+      <div class="acts1"><button id="bWeak">苦手を復習</button><button id="bLog">記録</button><button id="bSrch" aria-expanded="false">検索</button><button id="bSet">⚙ 設定</button></div>
       <input class="srch" id="q" hidden type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="単語・意味で検索">
       <ul class="hits" id="hits"></ul>
       <div id="levels"></div>
@@ -443,9 +516,8 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
     </section>
 
     <section id="study" hidden>
-      <div class="head"><button class="back" id="bBack">← 一覧</button><strong id="stTitle"></strong></div>
-      <div class="tabs" id="tabs" role="group" aria-label="学習方法"><button data-m="card">カード</button><button data-m="quiz">4択</button><button data-m="spell">つづり</button><button data-m="listen">通し聞き</button><button data-m="test">確認テスト</button></div>
-      <div class="aud"><button id="aAuto" aria-pressed="false">自動で読み上げ</button><button id="aSlow" aria-pressed="false">ゆっくり</button><button id="aSe" aria-pressed="true">効果音</button></div>
+      <div class="head"><button class="back" id="bBack">← 一覧</button><strong id="stTitle"></strong><button class="back" id="bSet2">⚙ 設定</button></div>
+      <div class="tabs" id="tabs" role="group" aria-label="学習方法"><button data-m="card">カード</button><button data-m="listen">通し聞き</button><button data-m="train">トレーニング</button><button data-m="exam">受験</button></div>
       <div id="sBody"></div>
     </section>
 
@@ -464,9 +536,6 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
       </div>
       <div class="rh">連続記録バッジ</div>
       <div class="badges" id="badges"></div>
-      <div class="rh">アイコンに連続日数を表示</div>
-      <div class="bk"><p class="muted">ホーム画面のアプリのアイコンに、連続日数を赤い数字で表示します(iPhoneはiOS 16.4以降・ホーム画面に追加したアプリのみ)。表示するには「通知」の許可が必要ですが、通知は送りません。数字はアプリを開いたときに更新されます。</p>
-        <div class="row" style="margin-top:10px"><button id="bIcon"></button></div></div>
       <div class="rh">レベル別の達成度</div>
       <div class="lvp" id="lvp"></div>
       <div class="rh">この16週間</div>
@@ -488,6 +557,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
   <button role="tab" id="tTr" aria-selected="false" data-v="vTr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>翻訳</button>
   <button role="tab" id="tVo" aria-selected="false" data-v="vVo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M9 7h7M9 11h5"/></svg>単語</button>
   <button role="tab" id="tCo" aria-selected="false" data-v="vCo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>英会話</button>
+  <button role="tab" id="tWa" aria-selected="false" data-v="vWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>和英</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -496,7 +566,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 'use strict';
 {
 // ---------- タブの切り替え ----------
-const views = ['vTr', 'vVo', 'vCo'];
+const views = ['vTr', 'vVo', 'vCo', 'vWa'];
 function showTab(v) {
   for (const id of views) document.getElementById(id).hidden = id !== v;
   document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
@@ -831,7 +901,9 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.se
 }
 </script>
 <script src="words.js"></script>
+<script src="exam.js"></script>
 <script src="vocab.js"></script>
 <script src="chat.js"></script>
+<script src="wae.js"></script>
 </body>
 </html>

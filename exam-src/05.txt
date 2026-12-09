@@ -1,0 +1,100 @@
+prohibit|The law ( ) people from driving after drinking alcohol.|prohibits|permits/allows/enables|法律は人々が飲酒後に運転することを禁じている。
+ban|The city decided to ( ) plastic bags, so shoppers now bring their own bags.|ban|punish/arrest/accuse|市はレジ袋を禁止することに決めたので、買い物客は今では自分の袋を持ってくる。
+punish|The teacher did not ( ) the boy for breaking the window because it was an accident.|punish|praise/admire/reward|それは事故だったので、先生は窓を割ったことで少年を罰しなかった。
+arrest|The police ( ) the man who had stolen the bike.|arrested|accused/rescued/admired|警察は自転車を盗んだ男を逮捕した。
+accuse|She ( ) him of telling lies, but he said he had told the truth.|accused|blamed/criticized/punished|彼女は彼がうそをついたと責めたが、彼は本当のことを言ったと言った。
+criticize|Many people ( ) the new plan because it would cost too much money.|criticized|praised/appreciated/admired|お金がかかりすぎるので、多くの人がその新しい計画を批判した。
+praise|The coach ( ) the players for their hard work after the game.|praised|punished/accused/criticized|試合の後、コーチは選手たちの努力をほめた。
+admire|I really ( ) my grandmother. She raised five children and still found time to help others.|admire|deserve/owe/regard|私は祖母を本当に尊敬している。5人の子どもを育てながら、他人を助ける時間も見つけていた。
+appreciate|I really ( ) your help. I could not have finished the work without you.|appreciate|deserve/regard/prove|手伝ってくれて本当に感謝しています。あなたがいなければ仕事を終えられませんでした。
+deserve|You worked very hard this year, so you ( ) a long vacation.|deserve|owe/regard/admire|今年はとても頑張ったので、あなたは長い休暇をとるに値する。
+owe|I ( ) my success to my parents. They always supported me.|owe|deserve/regard/appreciate|私の成功は両親のおかげだ。彼らはいつも私を支えてくれた。
+regard|Many people ( ) him as the best player on the team.|regard|admire/deserve/praise|多くの人が彼をチームで一番の選手とみなしている。
+interpret|People ( ) her silence in different ways. Some thought she was angry, and others thought she was tired.|interpreted|translated/illustrated/demonstrated|人々は彼女の沈黙をさまざまに解釈した。怒っていると思う人もいれば、疲れていると思う人もいた。
+translate|Could you ( ) this letter from Spanish into Japanese?|translate|interpret/illustrate/explain|この手紙をスペイン語から日本語に翻訳してもらえますか。
+illustrate|The teacher used a simple example to ( ) the difficult idea.|illustrate|interpret/translate/confirm|先生は難しい考えを説明するのに簡単な例を使った。
+demonstrate|The salesperson ( ) how to use the new machine in front of the customers.|demonstrated|interpreted/confirmed/regarded|店員は客の前で新しい機械の使い方を実演した。
+prove|The test results ( ) that he was right, so everyone said sorry to him.|proved|confirmed/assumed/regarded|テストの結果で彼が正しかったことが証明されたので、皆が彼に謝った。
+confirm|Please call the hotel to ( ) your reservation before you leave.|confirm|prove/demonstrate/register|出発前にホテルに電話して予約を確認してください。
+assist|Nurses ( ) the doctor during the operation.|assist|rescue/cure/heal|手術の間、看護師が医師を手伝う。
+rescue|The firefighters ( ) a little girl from the burning house.|rescued|assisted/escaped/arrested|消防士は燃えている家から小さな女の子を救出した。
+cure|This medicine cannot ( ) the disease, but it can reduce the pain.|cure|rescue/injure/assist|この薬は病気を治すことはできないが、痛みを和らげることはできる。
+heal|The cut on my finger ( ) in a few days without any medicine.|healed|cured/rescued/treated|指の切り傷は薬を使わずに数日で治った。
+injure|Two people were ( ) in the accident, but nobody was killed.|injured|rescued/cured/arrested|その事故で2人がけがをしたが、死者はいなかった。
+breathe|It was hard to ( ) at the top of the high mountain.|breathe|swallow/float/flow|高い山の頂上では呼吸するのが難しかった。
+swallow|The pill was so big that the child could not ( ) it.|swallow|breathe/pour/shake|錠剤がとても大きかったので、その子は飲み込めなかった。
+shake|( ) the bottle well before you drink the juice.|Shake|Bend/Fold/Pour|ジュースを飲む前にびんをよく振ってください。
+bend|He ( ) down to pick up the coin on the floor.|bent|shook/folded/stretched|彼は床の硬貨を拾うためにかがんだ。
+float|Wood ( ) on water, but stone sinks.|floats|flows/melts/pours|木は水に浮くが、石は沈む。
+flow|This river ( ) through the center of the city into the sea.|flows|floats/pours/wanders|この川は市の中心を通って海に流れ込む。
+burn|Be careful not to ( ) the toast.|burn|melt/freeze/pour|トーストを焦がさないように気をつけて。
+melt|The snow began to ( ) when the sun came out.|melt|freeze/burn/float|太陽が出てくると雪が溶け始めた。
+freeze|Water ( ) at zero degrees.|freezes|melts/burns/flows|水は0度で凍る。
+pour|She ( ) hot coffee into my cup.|poured|swallowed/wrapped/loaded|彼女は私のカップに熱いコーヒーを注いだ。
+wrap|She ( ) the present in pretty paper.|wrapped|folded/packed/tore|彼女はきれいな紙でプレゼントを包んだ。
+tear|He was so angry that he ( ) the letter into pieces.|tore|folded/bent/wrapped|彼はとても怒っていたので、手紙をびりびりに破った。
+fold|Please ( ) your clothes and put them in the drawer.|fold|tear/stretch/shake|服をたたんで引き出しにしまってください。
+stretch|Before running, you should ( ) your legs for a few minutes.|stretch|bend/fold/shake|走る前に数分間脚を伸ばしたほうがよい。
+pack|I have to ( ) my suitcase tonight because I leave early tomorrow.|pack|load/wrap/fold|明日早く出発するので、今夜スーツケースに荷物を詰めなければならない。
+load|The workers ( ) the boxes onto the truck.|loaded|packed/wrapped/poured|作業員たちは箱をトラックに積み込んだ。
+transport|Large ships ( ) cars from Japan to other countries.|transport|travel/wander/load|大きな船が日本から他の国へ車を輸送している。
+travel|Light ( ) faster than sound, so we see lightning before we hear thunder.|travels|transports/wanders/rushes|光は音より速く伝わるので、雷が聞こえる前に稲妻が見える。
+wander|We ( ) around the old town for hours without a map.|wandered|hurried/rushed/chased|私たちは地図を持たずに何時間も古い町を歩き回った。
+hurry|You don't have to ( ). The train leaves in thirty minutes.|hurry|wander/escape/chase|急ぐ必要はないよ。電車は30分後に出るから。
+rush|When he heard the news, he ( ) to the hospital.|rushed|wandered/chased/escaped|知らせを聞くと、彼は病院へ急いで行った。
+chase|The dog ( ) the cat around the garden.|chased|escaped/rescued/wandered|犬は猫を追いかけて庭を走り回った。
+escape|The bird ( ) from its cage when I opened the door.|escaped|chased/abandoned/retired|ドアを開けたら鳥がかごから逃げた。
+abandon|Because of the heavy rain, they had to ( ) their plan to climb the mountain.|abandon|retire/escape/fire|大雨のため、彼らは山に登る計画を断念しなければならなかった。
+quit|My father ( ) smoking ten years ago and feels much healthier now.|quit|retired/abandoned/fired|父は10年前にたばこをやめ、今はずっと健康だと感じている。
+retire|My grandfather ( ) at sixty-five and now enjoys fishing every day.|retired|quit/fired/hired|祖父は65歳で退職して、今は毎日釣りを楽しんでいる。
+hire|The restaurant is going to ( ) two more cooks because it is very busy.|hire|fire/retire/quit|そのレストランはとても忙しいので、料理人をもう2人雇う予定だ。
+employ|The factory ( ) about three hundred workers.|employs|retires/fires/quits|その工場は約300人の労働者を雇っている。
+fire|He was ( ) because he was late for work almost every day.|fired|hired/employed/retired|彼はほぼ毎日仕事に遅刻したので解雇された。
+work|I tried a new way to study, and it really ( ). My test score went up a lot.|worked|ran/operated/charged|新しい勉強法を試したら本当にうまくいった。テストの点数がずいぶん上がった。
+run|My aunt ( ) a small coffee shop near the station.|runs|works/employs/charges|おばは駅の近くで小さな喫茶店を経営している。
+operate|Only trained people are allowed to ( ) this machine.|operate|employ/invest/charge|訓練を受けた人だけがこの機械を操作することを許されている。
+invest|She ( ) a lot of time in learning English, and now she works abroad.|invested|charged/reserved/operated|彼女は英語の学習に多くの時間を注ぎ、今では海外で働いている。
+charge|The hotel ( ) us ten dollars for breakfast.|charged|invested/reserved/owed|ホテルは朝食代として私たちに10ドル請求した。
+reserve|I ( ) a table for four at the restaurant for seven o'clock.|reserved|registered/arranged/confirmed|私はそのレストランに7時に4人用のテーブルを予約した。
+cancel|The game was ( ) because of the heavy rain, and it will not be played again.|canceled|delayed/postponed/reserved|大雨のため試合は中止になり、再試合は行われない。
+delay|The train was ( ) by the snow, so I was late for school.|delayed|canceled/reserved/arranged|雪で電車が遅れたので、私は学校に遅刻した。
+postpone|We decided to ( ) the picnic until next Sunday because it was raining.|postpone|cancel/arrange/reserve|雨が降っていたので、ピクニックを次の日曜日まで延期することにした。
+arrange|My mother ( ) the flowers in a beautiful vase.|arranged|registered/reserved/submitted|母は花を美しい花びんに生けた。
+register|You need to ( ) for the class by Friday.|register|submit/reserve/arrange|金曜日までにその授業に登録する必要がある。
+submit|All students must ( ) their reports by next Monday.|submit|register/arrange/reserve|全学生は来週の月曜日までにレポートを提出しなければならない。
+accomplish|We ( ) a lot in just one week.|accomplished|succeeded/fulfilled/operated|私たちはたった1週間で多くのことを成し遂げた。
+succeed|If you keep trying, you will ( ) in the end.|succeed|accomplish/fulfill/achieve|挑戦し続ければ、最後には成功するだろう。
+fulfill|He finally ( ) his dream of becoming a pilot.|fulfilled|succeeded/operated/proved|彼はついにパイロットになるという夢を実現した。
+aspect|We need to think about every ( ) of the problem before we decide.|aspect|factor/element/concept|決める前に、その問題のあらゆる側面を考える必要がある。
+factor|Price is an important ( ) when people choose a new phone.|factor|aspect/feature/concept|人々が新しい電話を選ぶとき、価格は重要な要因だ。
+element|Hydrogen is the lightest ( ).|element|factor/aspect/feature|水素は最も軽い元素だ。
+feature|One ( ) of this car is that it uses very little gas.|feature|factor/element/concept|この車の特徴の一つは、ガソリンをほとんど使わないことだ。
+concept|The ( ) of time is hard to explain to small children.|concept|feature/element/structure|時間という概念は小さな子どもに説明するのが難しい。
+principle|He never tells lies. It is one of his ( ).|principles|procedures/strategies/policies|彼は決してうそをつかない。それは彼の主義の一つだ。
+structure|The ( ) of this building is strong enough to survive a big earthquake.|structure|process/procedure/principle|この建物の構造は大きな地震にも耐えられるほど強い。
+process|Learning a language is a slow ( ). You cannot do it in a week.|process|procedure/structure/principle|言語を学ぶのはゆっくりとした過程だ。1週間ではできない。
+procedure|Please follow the safety ( ) if there is a fire.|procedures|strategies/principles/structures|火事のときは安全手順に従ってください。
+strategy|Our team needs a new ( ) to win the next game.|strategy|budget/policy/procedure|次の試合に勝つため、私たちのチームには新しい戦略が必要だ。
+policy|The government's new ( ) on education will start next year.|policy|strategy/budget/procedure|教育に関する政府の新しい政策は来年から始まる。
+budget|Our ( ) for the trip is 50,000 yen, so we can't stay at an expensive hotel.|budget|income/profit/wage|旅行の予算は5万円なので、高いホテルには泊まれない。
+income|Her ( ) went up after she changed jobs, so she bought a new car.|income|budget/debt/tax|転職して収入が増えたので、彼女は新しい車を買った。
+profit|The shop made a big ( ) by selling cold drinks on the hot day.|profit|debt/wealth/budget|その店は暑い日に冷たい飲み物を売って大きな利益を得た。
+wealth|Health is more important than ( ). Money cannot buy a long life.|wealth|poverty/income/profit|健康は富より大切だ。お金で長生きは買えない。
+poverty|Many children in the world live in ( ) and can't go to school.|poverty|wealth/debt/crisis|世界の多くの子どもが貧困の中で暮らし、学校に行けない。
+debt|He borrowed a lot of money and is still paying back his ( ).|debt|tax/profit/income|彼は多額のお金を借りて、今も借金を返している。
+tax|The price of this book is 1,000 yen plus ( ).|tax|debt/wage/profit|この本の価格は1,000円に税金が加わる。
+labor|Robots can reduce the need for human ( ) in factories.|labor|wage/income/contract|ロボットは工場での人間の労働力の必要を減らすことができる。
+wage|The workers asked for higher ( ) because prices had gone up.|wages|labors/debts/profits|物価が上がったので、労働者たちは賃上げを求めた。
+contract|Before you sign the ( ), read it carefully.|contract|conflict/crisis/threat|契約書に署名する前に、注意深く読みなさい。
+agreement|After a long talk, the two countries finally reached an ( ).|agreement|contract/conflict/element|長い話し合いの後、2国はついに合意に達した。
+conflict|There is a ( ) between the two groups over the land.|conflict|agreement/crisis/threat|その土地をめぐって2つのグループの間に対立がある。
+crisis|The country is facing an energy ( ). There is not enough oil.|crisis|conflict/threat/violence|その国はエネルギー危機に直面している。石油が足りない。
+threat|Rising sea levels are a serious ( ) to small islands.|threat|crisis/conflict/victim|海面の上昇は小さな島々にとって深刻な脅威だ。
+violence|There is too much ( ) in that movie. It is not good for children.|violence|crime/threat/conflict|その映画には暴力が多すぎる。子どもにはよくない。
+crime|Stealing is a ( ).|crime|violence/victim/threat|盗みは犯罪だ。
+victim|The ( ) of the accident were taken to the hospital.|victims|witnesses/experts/authorities|事故の被害者たちは病院に運ばれた。
+witness|A ( ) saw the man run out of the bank.|witness|victim/expert/individual|目撃者がその男が銀行から走り出るのを見た。
+authority|The teacher has the ( ) to decide the rules for the class.|authority|expert/policy/principle|先生にはクラスのルールを決める権限がある。
+expert|He is an ( ) on Japanese history, so ask him.|expert|individual/authority/witness|彼は日本史の専門家だから、彼に聞いて。
+professional|She is a ( ) singer. She sings for money.|professional|individual/personal/general|彼女はプロの歌手だ。お金をもらって歌っている。
+individual|Each ( ) has different ideas.|individual|expert/witness/victim|個人それぞれが違う考えを持っている。

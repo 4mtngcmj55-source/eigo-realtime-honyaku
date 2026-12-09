@@ -1,0 +1,100 @@
+perspective|Try to see the problem from a different ( ). Then you may find an answer.|perspective|ceremony/heritage/etiquette|違う観点からその問題を見てごらん。そうすれば答えが見つかるかもしれない。
+manner|It is bad ( ) to talk with your mouth full.|manners|etiquettes/ceremonies/festivals|口に食べ物を入れたまま話すのは行儀が悪い。
+etiquette|In Japan, it is good ( ) to take off your shoes before entering a house.|etiquette|ceremony/heritage/philosophy|日本では、家に入る前に靴を脱ぐのが礼儀作法だ。
+ceremony|The wedding ( ) was held in a small church.|ceremony|festival/anniversary/heritage|結婚式は小さな教会で行われた。
+festival|The town has a summer ( ) with fireworks and dancing every year.|festival|ceremony/anniversary/etiquette|その町では毎年、花火や踊りのある夏祭りがある。
+anniversary|Today is my parents' twentieth wedding ( ), so we will have dinner together.|anniversary|ceremony/festival/heritage|今日は両親の結婚20周年の記念日なので、一緒に夕食を食べる。
+heritage|This old temple is part of our cultural ( ), so we must protect it.|heritage|civilization/ceremony/etiquette|この古い寺は私たちの文化遺産の一部なので、守らなければならない。
+civilization|Ancient Egyptian ( ) lasted for about 3,000 years.|civilization|heritage/philosophy/festival|古代エジプト文明は約3,000年続いた。
+philosophy|My ( ) of life is simple: enjoy every day.|philosophy|psychology/biology/heritage|私の人生観は単純だ。毎日を楽しむことだ。
+psychology|She studies ( ) because she wants to understand how people think and feel.|psychology|philosophy/biology/physics|人がどう考えどう感じるかを理解したいので、彼女は心理学を勉強している。
+biology|In ( ) class, we looked at plant cells under a microscope.|biology|physics/economics/psychology|生物学の授業で、顕微鏡で植物の細胞を見た。
+economics|He studied ( ) at university and now works at a bank.|economics|physics/biology/philosophy|彼は大学で経済学を学び、今は銀行で働いている。
+physics|Newton's laws are an important part of ( ).|physics|biology/psychology/economics|ニュートンの法則は物理学の重要な一部だ。
+medical|She wants to go to ( ) school and become a doctor.|medical|academic/scientific/physical|彼女は医学部に行って医者になりたいと思っている。
+academic|His ( ) record is excellent. He always gets top grades.|academic|medical/economic/political|彼の学業成績は優秀だ。いつも最高の成績をとっている。
+scientific|There is no ( ) evidence that this drink makes you smarter.|scientific|cultural/political/traditional|この飲み物で頭がよくなるという科学的な証拠はない。
+economic|The country is having ( ) problems. Many people have lost their jobs.|economic|economical/environmental/cultural|その国は経済問題を抱えている。多くの人が職を失った。
+political|The two ( ) parties have very different ideas about taxes.|political|economic/cultural/medical|その2つの政党は税金についてまったく異なる考えを持っている。
+cultural|There are many ( ) differences between Japan and America, such as how people greet each other.|cultural|political/medical/environmental|あいさつの仕方など、日本とアメリカには多くの文化的な違いがある。
+environmental|Plastic in the ocean is a serious ( ) problem.|environmental|traditional/cultural/academic|海のプラスチックは深刻な環境問題だ。
+traditional|She wore a ( ) kimono at the New Year party.|traditional|digital/virtual/artificial|彼女は新年会で伝統的な着物を着ていた。
+artificial|These flowers are ( ). They are made of plastic.|artificial|traditional/genuine/natural|この花は人工のものだ。プラスチックでできている。
+digital|I take pictures with a ( ) camera, so I don't need film.|digital|virtual/artificial/traditional|私はデジタルカメラで写真を撮るので、フィルムはいらない。
+virtual|With this headset, you can walk around a ( ) city that does not really exist.|virtual|digital/artificial/remote|このヘッドセットを使えば、実在しない仮想の街を歩き回れる。
+domestic|This airline flies only ( ) routes, such as Tokyo to Osaka.|domestic|international/remote/rural|この航空会社は東京から大阪のような国内線だけを飛ばしている。
+international|English is used as an ( ) language all over the world.|international|domestic/urban/rural|英語は世界中で国際語として使われている。
+urban|More and more people are moving from the countryside to ( ) areas.|urban|rural/remote/domestic|田舎から都市部へ引っ越す人がますます増えている。
+rural|Life in ( ) areas is quiet, but there are few stores.|rural|urban/international/digital|田舎の生活は静かだが、店が少ない。
+remote|He lives in a ( ) village in the mountains. The nearest town is two hours away.|remote|nearby/urban/domestic|彼は山奥の離れた村に住んでいる。一番近い町は2時間かかる。
+nearby|We had lunch at a ( ) restaurant because we didn't have much time.|nearby|remote/rural/entire|あまり時間がなかったので、近くのレストランで昼食をとった。
+entire|The ( ) class was surprised when the shy boy won the speech contest.|entire|total/major/main|内気な男の子がスピーチコンテストで優勝して、クラス全体が驚いた。
+whole|She ate the ( ) cake by herself!|whole|total/main/major|彼女はケーキを丸ごと一人で食べた！
+total|The ( ) cost of the trip was 80,000 yen.|total|whole/entire/main|旅行の総費用は8万円だった。
+major|Traffic jams are a ( ) problem in this city.|major|minor/total/whole|交通渋滞はこの市の大きな問題だ。
+minor|Don't worry. It's only a ( ) mistake, and it is easy to fix.|minor|major/main/primary|心配しないで。ちょっとした間違いだから、簡単に直せるよ。
+main|The ( ) reason I came to Tokyo was to find a job.|main|minor/whole/entire|私が東京に来た主な理由は仕事を見つけることだった。
+primary|Children go to ( ) school from the age of six.|primary|main/major/basic|子どもたちは6歳から小学校に通う。
+essential|Water is ( ) for all living things. Without it, they die.|essential|efficient/positive/obvious|水はすべての生き物に不可欠だ。水がなければ死んでしまう。
+crucial|This game is ( ). If we lose it, we can't go to the finals.|crucial|minor/temporary/passive|この試合は極めて重要だ。負けたら決勝に行けない。
+vital|Sleep is ( ) for your health.|vital|minor/rare/passive|睡眠は健康にとって極めて重要だ。
+significant|There has been a ( ) increase in the number of tourists this year.|significant|minor/temporary/previous|今年は観光客の数がかなり増えた。
+efficient|This new car is very ( ). It uses less gas than the old one.|efficient|effective/sufficient/positive|この新しい車はとても効率的だ。古い車より使うガソリンが少ない。
+effective|This medicine is very ( ) against headaches. The pain goes away in ten minutes.|effective|efficient/sufficient/sensitive|この薬は頭痛にとても効く。10分で痛みが消える。
+positive|Try to keep a ( ) attitude, even when things are difficult.|positive|negative/passive/pessimistic|物事が難しいときでも前向きな態度を保つようにしなさい。
+negative|The new road had a ( ) effect on the forest. Many trees were cut down.|negative|positive/active/genuine|新しい道路は森に悪い影響を与えた。多くの木が切り倒された。
+active|My grandmother is still very ( ). She swims every morning.|active|passive/negative/sensitive|祖母はまだとても活動的だ。毎朝泳いでいる。
+passive|He is too ( ). He never says what he wants and just waits for others to decide.|passive|active/aggressive/optimistic|彼は消極的すぎる。自分の望みを決して言わず、他の人が決めるのを待つだけだ。
+complex|The human brain is a very ( ) system that scientists still don't fully understand.|complex|obvious/simple/specific|人間の脳はとても複雑な仕組みで、科学者たちもまだ完全には理解していない。
+complicated|The rules of this game are too ( ). I can't remember them.|complicated|obvious/apparent/typical|このゲームのルールは複雑すぎる。覚えられない。
+obvious|It was ( ) that she was angry. Her face was red and she didn't speak to anyone.|obvious|complicated/specific/typical|彼女が怒っているのは明らかだった。顔が赤く、誰とも話さなかった。
+apparent|For no ( ) reason, he suddenly started laughing.|apparent|previous/final/constant|これといった理由もなく、彼は突然笑い出した。
+specific|Can you give me a ( ) example? Your explanation is too general.|specific|general/typical/various|具体的な例を挙げてもらえますか。あなたの説明は一般的すぎます。
+particular|My son is very ( ) about food. He won't eat anything green.|particular|specific/general/typical|息子は食べ物にとても好みがうるさい。緑色のものは何も食べない。
+general|This book gives a ( ) idea of Japanese history. It doesn't go into details.|general|specific/particular/precise|この本は日本史の大まかな概要を示している。詳細には踏み込まない。
+typical|This is a ( ) Japanese breakfast: rice, miso soup, and fish.|typical|unique/rare/particular|これは典型的な日本の朝食だ。ご飯、みそ汁、魚である。
+unique|Each person's fingerprints are ( ). No two people have the same ones.|unique|typical/general/various|指紋は一人一人独特だ。同じ指紋を持つ人は2人といない。
+rare|It is ( ) to see snow in this city. It snows only once every few years.|rare|common/typical/constant|この市で雪を見るのは珍しい。数年に一度しか降らない。
+various|The shop sells ( ) kinds of bread, from French bread to sweet buns.|various|unique/rare/specific|その店はフランスパンから甘いパンまでさまざまな種類のパンを売っている。
+diverse|New York has a very ( ) population. People from all over the world live there.|diverse|typical/unique/rare|ニューヨークは非常に多様な人口構成だ。世界中から来た人々が住んでいる。
+constant|The baby needs ( ) care, day and night.|constant|temporary/previous/former|赤ちゃんには昼も夜も絶え間ない世話が必要だ。
+permanent|After working part-time for two years, she finally got a ( ) job.|permanent|temporary/previous/initial|2年間パートで働いた後、彼女はついに正社員の仕事を得た。
+temporary|This is just a ( ) office. We will move to a new building next month.|temporary|permanent/constant/ultimate|これは一時的な事務所にすぎない。来月新しいビルに移る。
+previous|I had met him on a ( ) visit to London, so I knew his face.|previous|final/ultimate/potential|以前ロンドンを訪れたときに彼に会っていたので、顔を知っていた。
+former|The ( ) president of the company still comes to the office sometimes.|former|final/initial/ultimate|その会社の元社長は今でも時々会社に来る。
+initial|My ( ) idea was to go by bus, but I changed my mind and took a taxi.|initial|final/potential/permanent|最初の考えはバスで行くことだったが、気が変わってタクシーに乗った。
+final|This is the ( ) game of the season. After this, we'll have a long break.|final|initial/previous/former|これがシーズン最後の試合だ。この後、長い休みがある。
+ultimate|Our ( ) goal is to win the national championship.|ultimate|previous/former/initial|私たちの最終的な目標は全国大会で優勝することだ。
+potential|This small company has the ( ) to grow very big in the future.|potential|capable/possible/flexible|この小さな会社は将来大きく成長する可能性を持っている。
+capable|She is ( ) of running a marathon. She trains every day.|capable|able/possible/potential|彼女はマラソンを走る能力がある。毎日トレーニングしている。
+flexible|My working hours are ( ), so I can pick up my children from school.|flexible|stable/steady/constant|私の勤務時間は融通がきくので、子どもを学校に迎えに行ける。
+sensitive|My teeth are ( ) to cold drinks.|sensitive|sensible/reasonable/reliable|私の歯は冷たい飲み物にしみる。
+sensible|It was ( ) of you to bring an umbrella. It's going to rain.|sensible|sensitive/curious/aggressive|傘を持ってきたのは賢明だったね。雨が降りそうだ。
+reasonable|The food at this restaurant is good, and the prices are ( ).|reasonable|reliable/sensible/accurate|このレストランの料理はおいしく、値段も手ごろだ。
+reliable|He is a ( ) friend. He always keeps his promises.|reliable|reasonable/sensible/sensitive|彼は信頼できる友人だ。いつも約束を守る。
+accurate|This watch is very ( ). It never loses even a second.|accurate|adequate/appropriate/sufficient|この時計はとても正確だ。1秒も遅れない。
+precise|The doctor gave ( ) instructions: take one pill at exactly eight o'clock.|precise|adequate/sufficient/enormous|医者は正確な指示を出した。ちょうど8時に1錠飲むように。
+appropriate|Jeans are not ( ) for a job interview. You should wear a suit.|appropriate|accurate/adequate/precise|ジーンズは就職の面接にふさわしくない。スーツを着るべきだ。
+proper|You need ( ) shoes for climbing. These sandals won't do.|proper|accurate/precise/sincere|登山にはちゃんとした靴が必要だ。このサンダルではだめだ。
+adequate|The room is small, but it is ( ) for one person.|adequate|accurate/precise/enormous|部屋は狭いが、一人には十分だ。
+sufficient|We don't have ( ) money to buy a new car this year.|sufficient|accurate/precise/appropriate|今年は新しい車を買うのに十分なお金がない。
+enormous|The new shopping mall is ( ). You can't see all the shops in one day.|enormous|extreme/severe/rapid|新しいショッピングモールは巨大だ。1日ですべての店を見ることはできない。
+vast|The Sahara is a ( ) desert that covers much of northern Africa.|vast|severe/rapid/extreme|サハラはアフリカ北部の大部分を覆う広大な砂漠だ。
+extreme|People can't live in the ( ) cold of the South Pole without special equipment.|extreme|rapid/gradual/steady|特別な装備なしでは、南極の極度の寒さの中で人は生きられない。
+severe|The town was hit by a ( ) storm, and many houses were damaged.|severe|vast/rapid/steady|町は激しい嵐に襲われ、多くの家が被害を受けた。
+rapid|The country has seen ( ) growth. The economy doubled in five years.|rapid|gradual/steady/stable|その国は急速な成長を遂げた。経済が5年で2倍になった。
+gradual|There has been a ( ) change in the weather. It is getting warmer little by little.|gradual|rapid/sudden/severe|天気が徐々に変化している。少しずつ暖かくなってきている。
+steady|He has made ( ) progress in English. His score goes up a little every month.|steady|rapid/sudden/extreme|彼は英語で着実な進歩を遂げた。毎月少しずつ点数が上がっている。
+stable|The patient's condition is now ( ), so the family can go home and rest.|stable|rapid/severe/extreme|患者の状態は今は安定しているので、家族は帰って休める。
+mutual|We have a ( ) friend. That's how we met.|mutual|sincere/genuine/reliable|私たちには共通の友人がいる。それで知り合ったのだ。
+sincere|Please accept my ( ) apology. I'm truly sorry.|sincere|mutual/innocent/curious|心からのおわびを受け入れてください。本当に申し訳ありません。
+genuine|Is this bag made of ( ) leather or plastic?|genuine|sincere/mutual/artificial|このバッグは本物の革製ですか、それともプラスチック製ですか。
+innocent|The police found out that he was ( ). Someone else had stolen the money.|innocent|guilty/grateful/curious|警察は彼が無実だとわかった。別の人がお金を盗んでいたのだ。
+guilty|I felt ( ) because I forgot my best friend's birthday.|guilty|innocent/grateful/curious|親友の誕生日を忘れていたので、私は罪悪感を覚えた。
+grateful|I am very ( ) to you for helping me move.|grateful|guilty/curious/sincere|引っ越しを手伝ってくれて本当に感謝しています。
+curious|Children are ( ) about everything around them.|curious|grateful/guilty/sensible|子どもたちは身の回りのあらゆることに好奇心を持っている。
+aggressive|That dog is ( ). It barks at and tries to bite everyone.|aggressive|passive/optimistic/sensitive|あの犬は攻撃的だ。誰にでもほえてかみつこうとする。
+optimistic|She is ( ) about the future. She believes things will get better.|optimistic|pessimistic/aggressive/passive|彼女は将来について楽観的だ。物事はよくなると信じている。
+pessimistic|He is always ( ). He thinks everything will go wrong.|pessimistic|optimistic/positive/active|彼はいつも悲観的だ。何もかもうまくいかないと思っている。
+eventually|We waited for two hours, and the bus ( ) came.|eventually|instead/already/still|私たちは2時間待ち、ついにバスが来た。
+instead|I didn't have coffee, so I drank tea ( ).|instead|eventually/already/either|コーヒーがなかったので、代わりに紅茶を飲んだ。

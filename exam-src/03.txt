@@ -1,0 +1,100 @@
+action|We need to take ( ) now. If we wait, the problem will get worse.|action|activity/skill/progress|今すぐ行動を起こす必要がある。待っていたら問題は悪化するだろう。
+activity|Volunteer ( ) such as cleaning the beach are popular among students.|activities|actions/skills/talents|海岸の清掃のようなボランティア活動は学生の間で人気がある。
+skill|Cooking is a useful ( ) that everyone should learn.|skill|talent/goal/action|料理はだれもが身につけるべき役に立つ技能だ。
+talent|She has a natural ( ) for music. She could play the piano at the age of three.|talent|skill/goal/success|彼女には生まれつき音楽の才能がある。3歳でピアノを弾けた。
+goal|My ( ) this year is to read fifty books.|goal|dream/success/progress|今年の私の目標は本を50冊読むことだ。
+dream|Her ( ) of becoming a pilot finally came true.|dream|goal/success/challenge|パイロットになるという彼女の夢がついにかなった。
+success|Hard work is the key to ( ).|success|failure/mistake/trouble|努力が成功のかぎだ。
+failure|Don't be afraid of ( ). You can learn a lot from it.|failure|success/progress/challenge|失敗を恐れないで。失敗から多くを学べるのだから。
+mistake|I made a ( ) and took the wrong train.|mistake|trouble/failure/challenge|私は間違えて違う電車に乗ってしまった。
+trouble|I had ( ) finding the hotel because it was dark.|trouble|mistake/failure/challenge|暗かったので、ホテルを見つけるのに苦労した。
+challenge|Running a full marathon was a big ( ) for me, but I finished it.|challenge|trouble/failure/progress|フルマラソンを走ることは私にとって大きな挑戦だったが、完走した。
+progress|You have made great ( ) in English this year.|progress|success/challenge/method|今年、あなたの英語は大きく進歩した。
+method|This is a new ( ) of teaching math that uses games.|method|system/rule/role|これはゲームを使った新しい数学の教え方だ。
+way|Is this the right ( ) to the station?|way|method/system/position|駅へはこの道で合っていますか。
+system|Japan's train ( ) is famous for being on time.|system|method/rule/level|日本の鉄道システムは時間に正確なことで有名だ。
+rule|It's a school ( ) that students must not use phones in class.|rule|law/right/duty|生徒は授業中に電話を使ってはいけないというのが校則だ。
+law|Driving without a license is against the ( ).|law|rule/right/role|免許なしで運転するのは法律に違反している。
+right|Everyone has the ( ) to express their opinion freely.|right|duty/role/law|だれもが自由に意見を述べる権利を持っている。
+duty|It is a parent's ( ) to take care of their children.|duty|right/role/rule|子どもの世話をするのは親の義務だ。
+role|Parents play an important ( ) in a child's education.|role|duty/rule/position|親は子どもの教育で重要な役割を果たす。
+position|She got a high ( ) in the company after working there for ten years.|position|level/degree/role|彼女はその会社で10年働いたあと、高い地位を得た。
+level|This class is for students at the beginner ( ).|level|degree/position/rate|このクラスは初級レベルの生徒向けだ。
+degree|The temperature dropped to five ( ) last night.|degrees|levels/rates/figures|昨夜、気温は5度まで下がった。
+average|The ( ) age of the students in this class is sixteen.|average|figure/rate/level|このクラスの生徒の平均年齢は16歳だ。
+rate|The birth ( ) in Japan is getting lower every year.|rate|average/figure/degree|日本の出生率は年々下がっている。
+figure|Sales ( ) for this year are better than last year.|figures|degrees/averages/rates|今年の売り上げの数字は去年よりよい。
+detail|Please tell me more ( ) about the plan.|details|examples/points/subjects|その計画についてもっと詳しく教えてください。
+example|Can you give me an ( )? I don't understand what you mean.|example|issue/image/article|例を挙げてもらえますか。言っていることがわからないので。
+point|I see your ( ), but I still think we should wait.|point|subject/topic/example|言いたいことはわかるが、やはり待つべきだと思う。
+subject|Math is my favorite ( ) at school.|subject|topic/issue/point|学校では数学がいちばん好きな科目だ。
+topic|The ( ) of today's discussion is school uniforms.|topic|subject/point/case|今日の話し合いの話題は学校の制服だ。
+issue|Climate change is one of the most important ( ) of our time.|issues|cases/points/examples|気候変動は現代の最も重要な問題の一つだ。
+case|In ( ) of fire, do not use the elevator.|case|point/example/issue|火事の場合は、エレベーターを使わないでください。
+benefit|One ( ) of living in the country is the fresh air.|benefit|value/interest/image|田舎に住む利点の一つは新鮮な空気だ。
+advantage|Being tall is an ( ) in basketball.|advantage|interest/image/value|背が高いことはバスケットボールでは有利だ。
+value|This old coin has little ( ). It's worth only ten yen.|value|benefit/advantage/interest|この古い硬貨にはほとんど価値がない。10円の値打ちしかない。
+interest|He has a strong ( ) in space and wants to be an astronaut.|interest|image/value/benefit|彼は宇宙に強い興味があり、宇宙飛行士になりたいと思っている。
+image|The town has an ( ) of being safe and friendly.|image|interest/message/article|その町は安全で親しみやすいというイメージがある。
+message|She's not here now. Can I take a ( )?|message|article/novel/image|彼女は今いません。伝言をお預かりしましょうか。
+article|I read an interesting ( ) about sleep in the newspaper.|article|author/novel/message|新聞で睡眠についての興味深い記事を読んだ。
+author|The ( ) of this book is a high school student.|author|novel/article/audience|この本の著者は高校生だ。
+novel|I stayed up late reading a mystery ( ).|novel|author/article/literature|推理小説を読んで夜ふかしした。
+literature|She studies English ( ) at university, especially Shakespeare.|literature|novel/article/author|彼女は大学で英文学、特にシェイクスピアを研究している。
+art|Picasso is one of the most famous artists in modern ( ).|art|literature/science/history|ピカソは近代美術で最も有名な画家の一人だ。
+journey|They went on a long ( ) across Africa by car.|journey|traffic/flight/weather|彼らは車でアフリカを横断する長い旅に出た。
+trip|We went on a day ( ) to the beach last Sunday.|trip|journey/flight/traffic|先週の日曜日、私たちは海へ日帰り旅行に行った。
+traffic|There is always heavy ( ) on this road in the morning.|traffic|vehicle/journey/flight|この道路は朝いつも交通量が多い。
+vehicle|Only emergency ( ) can use this road.|vehicles|traffics/flights/journeys|この道路を使えるのは緊急車両だけだ。
+flight|Our ( ) to Hawaii was delayed for two hours because of the storm.|flight|trip/vehicle/traffic|ハワイ行きの私たちの便は嵐のため2時間遅れた。
+weather|The ( ) was so nice that we had lunch outside.|weather|climate/temperature/nature|とても天気がよかったので、外で昼食をとった。
+climate|Okinawa has a warm ( ), so it rarely snows there.|climate|weather/temperature/energy|沖縄は温暖な気候なので、雪はめったに降らない。
+temperature|The nurse took my ( ). I had a slight fever.|temperature|climate/weather/energy|看護師が私の体温を測った。微熱があった。
+energy|Solar ( ) is clean and will never run out.|energy|electricity/resource/pollution|太陽エネルギーはクリーンで、決してなくならない。
+electricity|The storm cut off the ( ), so we used candles.|electricity|energy/resource/material|嵐で停電したので、ろうそくを使った。
+resource|Water is a precious natural ( ), so we shouldn't waste it.|resource|material/product/surface|水は貴重な天然資源なので、無駄にすべきではない。
+pollution|Air ( ) in the city is caused mainly by cars and factories.|pollution|garbage/resource/population|その都市の大気汚染は主に車と工場によって引き起こされている。
+garbage|Please take out the ( ) on Tuesday and Friday mornings.|garbage|pollution/material/product|火曜日と金曜日の朝にごみを出してください。
+planet|Mars is the fourth ( ) from the sun.|planet|space/universe/surface|火星は太陽から4番目の惑星だ。
+space|There isn't enough ( ) in my room for a piano.|space|surface/planet/universe|私の部屋にはピアノを置く十分なスペースがない。
+universe|Scientists believe that the ( ) began about 14 billion years ago.|universe|planet/surface/material|科学者たちは宇宙が約140億年前に始まったと考えている。
+surface|About 70 percent of the earth's ( ) is covered with water.|surface|space/universe/material|地球の表面の約70パーセントは水で覆われている。
+material|This bag is made of a light, strong ( ).|material|product/resource/surface|このかばんは軽くて丈夫な素材でできている。
+product|This company sells its ( ) all over the world.|products|materials/resources/devices|この会社は世界中で製品を売っている。
+machine|You can buy drinks from the ( ) in the hallway.|machine|tool/device/vehicle|廊下の機械（自販機）で飲み物を買える。
+tool|A hammer is a ( ) for hitting nails.|tool|machine/vehicle/product|ハンマーはくぎを打つための道具だ。
+device|Smartphones and tablets are popular electronic ( ).|devices|tools/machines/products|スマートフォンやタブレットは人気の電子機器だ。
+service|The food was good, but the ( ) was slow. We waited an hour.|service|market/trade/business|料理はおいしかったが、サービスが遅かった。1時間待った。
+market|My mother buys fresh fish at the ( ) every morning.|market|trade/business/office|母は毎朝市場で新鮮な魚を買う。
+trade|( ) between the two countries has increased a lot.|Trade|Business/Market/Service|2国間の貿易は大きく増えた。
+business|My uncle started his own ( ) selling used cars.|business|trade/market/office|おじは中古車を売る自分の事業を始めた。
+office|My father goes to the ( ) by train every day.|office|staff/business/market|父は毎日電車で職場に通っている。
+staff|All the hotel ( ) were very kind to us.|staff|office/business/customers|ホテルの従業員はみんな私たちにとても親切だった。
+project|Our class is working on a ( ) to make a map of the town.|project|plan/schedule/appointment|私たちのクラスは町の地図を作る企画に取り組んでいる。
+plan|Do you have any ( ) for the weekend?|plans|projects/schedules/appointments|週末に何か予定はありますか。
+schedule|My ( ) is full this week. How about next Monday?|schedule|appointment/reservation/meeting|今週は予定がいっぱいです。来週の月曜日はどうですか。
+appointment|I have a dentist's ( ) at three o'clock.|appointment|reservation/schedule/meeting|3時に歯医者の予約がある。
+reservation|I'd like to make a ( ) for two people at seven tonight.|reservation|appointment/schedule/meeting|今夜7時に2名で予約をしたいのですが。
+meeting|The ( ) was long. We talked for three hours.|meeting|conversation/discussion/speech|会議は長かった。3時間話し合った。
+conversation|I had a nice ( ) with my neighbor this morning.|conversation|discussion/speech/statement|今朝、隣の人と楽しくおしゃべりをした。
+discussion|After a long ( ), we decided to have the party on Saturday.|discussion|conversation/speech/statement|長い話し合いの末、パーティーは土曜日に開くことにした。
+speech|The principal gave a short ( ) at the opening ceremony.|speech|statement/report/discussion|校長先生は始業式で短いスピーチをした。
+statement|The company made an official ( ) about the accident.|statement|speech/discussion/news|その会社は事故について公式声明を出した。
+report|I have to write a ( ) on the experiment by Friday.|report|news/statement/speech|金曜日までにその実験の報告書を書かなければならない。
+news|Have you heard the ( )? Our team won the championship!|news|report/data/statement|知らせを聞いた？うちのチームが優勝したよ！
+data|We collected ( ) from more than 1,000 people for the survey.|data|evidence/theory/news|その調査のために1000人以上からデータを集めた。
+evidence|There is no ( ) that he stole the money.|evidence|data/theory/experiment|彼がお金を盗んだという証拠はない。
+theory|Einstein's ( ) changed the way we think about time and space.|theory|experiment/evidence/data|アインシュタインの理論は時間と空間についての考え方を変えた。
+experiment|In science class, we did an ( ) with water and salt.|experiment|theory/evidence/data|理科の授業で、水と塩を使って実験をした。
+store|Squirrels ( ) nuts for the winter.|store|fix/cover/fill|リスは冬に備えて木の実を蓄える。
+fix|Can you ( ) my computer? It won't turn on.|fix|fill/store/cover|私のコンピューターを直してもらえますか。電源が入らないんです。
+cover|Snow ( ) the whole town this morning.|covered|filled/stored/fixed|今朝、雪が町全体を覆った。
+fill|Please ( ) the glass with water.|fill|cover/store/hide|グラスに水を満たしてください。
+miss|Hurry up, or we'll ( ) the last train.|miss|fail/pass/hurt|急がないと終電に乗り遅れるよ。
+fail|He studied hard, so he didn't ( ) the exam.|fail|miss/pass/hurt|彼は一生懸命勉強したので、試験に落ちなかった。
+hurt|I fell off my bike and ( ) my knee.|hurt|hid/missed/failed|自転車から落ちてひざをけがした。
+hide|The cat likes to ( ) under the bed when strangers visit.|hide|hurt/miss/fail|知らない人が来ると、その猫はベッドの下に隠れたがる。
+marry|She ( ) a man she met at university.|married|earned/afforded/passed|彼女は大学で出会った男性と結婚した。
+earn|He ( ) money by working at a convenience store after school.|earns|affords/marries/passes|彼は放課後コンビニで働いてお金を稼いでいる。
+afford|I can't ( ) to buy a new car. It's too expensive.|afford|earn/marry/pass|新しい車を買う余裕はない。高すぎる。
+pass|Could you ( ) me the salt, please?|pass|miss/fail/hide|塩を取ってもらえますか。

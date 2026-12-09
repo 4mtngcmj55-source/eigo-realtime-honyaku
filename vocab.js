@@ -153,8 +153,11 @@ const plain = ex => ex.replace(/\*/g, '');
 const target = w => (w.ex.match(/\*(.+?)\*/) || [, w.w])[1];
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 const stars = n => `<span class="stars" aria-label="星${n}">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
-const starOf = u => { const b = S.best[u.n] || 0; return b >= 100 ? 3 : b >= 80 ? 2 : b >= 60 ? 1 : 0; };
-const passed = u => (S.best[u.n] || 0) >= 80;
+// 合格・星は「受験」の点数で決める
+const exBest = u => (S.ex && S.ex[u.n]) || 0;
+const starOf = u => { const b = exBest(u); return b >= 100 ? 3 : b >= 80 ? 2 : b >= 60 ? 1 : 0; };
+const passed = u => exBest(u) >= 80;
+const ready = u => u.ws.every(known);
 const drange = u => { const a = u.ws[0].d, b = u.ws[u.ws.length - 1].d; return a === b ? '難度 ' + a : '難度 ' + a + '–' + b; };
 // 紛らわしすぎない選択肢を、同じ品詞・近い難しさから選ぶ
 function distractors(w, n, key) {
@@ -291,7 +294,7 @@ function renderHome() {
     const us = units.filter(u => u.lv === lv), V = LV[lv], cnt = us.reduce((a, u) => a + u.ws.length, 0);
     return `<h2 style="--lc:${V.c}"><span class="dot"></span>${V.name}<span class="muted">${V.desc}・${cnt}語・重要な順</span></h2><div class="units">${us.map(u => {
       const ok = u.ws.filter(known).length;
-      return `<button class="unit${passed(u) ? ' done' : ''}" style="--lc:${V.c}" data-u="${u.n - 1}"><span class="n">UNIT ${u.n}</span><span class="w">${esc(u.ws[0].w)}</span>${stars(starOf(u))}<span class="r">〜 ${esc(u.ws[u.ws.length - 1].w)}</span><span class="r num">${drange(u)}・${ok} / ${u.ws.length}</span>${passed(u) ? '<span class="badge">合格</span>' : ''}<span class="bar"><i style="width:${Math.round(ok / u.ws.length * 100)}%"></i></span></button>`;
+      return `<button class="unit${passed(u) ? ' done' : ''}" style="--lc:${V.c}" data-u="${u.n - 1}"><span class="n">UNIT ${u.n}</span><span class="w">${esc(u.ws[0].w)}</span>${stars(starOf(u))}<span class="r">〜 ${esc(u.ws[u.ws.length - 1].w)}</span><span class="r num">${drange(u)}・${ok} / ${u.ws.length}</span>${passed(u) ? '<span class="badge">合格</span>' : ready(u) ? '<span class="badge go">受験OK</span>' : ''}<span class="bar"><i style="width:${Math.round(ok / u.ws.length * 100)}%"></i></span></button>`;
     }).join('')}</div>`;
   }).join('');
   showV('home');
@@ -307,15 +310,6 @@ $('bRev').onclick = () => {
   if (ws.length) openSet({title: '今日の復習', ws, lc: '#c79400'}, 'card');
 };
 $('bLog').onclick = () => { renderLog(); showV('logv'); };
-function iconLabel() { $('bIcon').textContent = S.set.icon ? 'オン(押すとオフ)' : 'オンにする'; $('bIcon').className = S.set.icon ? '' : 'pri'; }
-$('bIcon').onclick = async () => {
-  if (S.set.icon) { S.set.icon = false; save(); iconLabel(); if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {}); return; }
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (!('setAppBadge' in navigator) || !window.Notification || !standalone) { toast('ホーム画面に追加したアプリで開いてから設定してください'); return; }
-  const r = await Notification.requestPermission().catch(() => 'denied');
-  if (r !== 'granted') { toast('通知が許可されませんでした'); return; }
-  S.set.icon = true; save(); iconLabel(); appBadge(); toast('アイコンに連続日数を表示します');
-};
 $('bTA').onclick = () => { showV('tav'); taIntro(); };
 $('bSrch').onclick = () => {
   const on = $('q').hidden;
@@ -352,7 +346,7 @@ function sheet(w) {
     if (e.target.closest('[data-sw]')) return speak(w.w);
     if (e.target.closest('[data-se]')) return speak(plain(w.ex));
     const b = e.target.closest('[data-st]');
-    if (b) { const v = +b.dataset.st; if (v === 2 && !known(w)) { bump('l'); addXP(1); } setP(w, p => { p.s = v; }); close(); }
+    if (b) { const v = +b.dataset.st; if (v === 2 && !known(w)) { bump('l'); addXP(1); } setP(w, p => { if (v === 2) learned(p); else if (v === 1) forgot(p); else { p.s = 0; delete p.k; } }); close(); }
   };
   document.addEventListener('keydown', onKey);
   document.body.append(sc);
@@ -366,24 +360,73 @@ function openSet(set, mode) {
   cur = set;
   $('stTitle').textContent = set.title;
   $('study').style.setProperty('--lc', set.lc);
-  $('tabs').querySelector('[data-m=test]').hidden = !set.unit;
+  $('tabs').querySelector('[data-m=exam]').hidden = !set.unit;
   showV('study');
   setMode(mode);
 }
 function setMode(m) {
   cur.mode = m;
-  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  const tab = ['quiz', 'spell', 'test', 'train'].includes(m) ? 'train' : m;
+  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === tab)));
   if (window.speechSynthesis) speechSynthesis.cancel();
   stopListen();
-  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true)})[m]();
+  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true), train: trainMenu, exam: examGate})[m]();
 }
 $('tabs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); };
 $('bBack').onclick = renderHome; $('bBack2').onclick = renderHome; $('bBack3').onclick = renderHome;
-for (const [id, k] of [['aAuto', 'auto'], ['aSlow', 'slow'], ['aSe', 'se']]) {
-  const b = $(id);
-  b.setAttribute('aria-pressed', String(!!S.set[k]));
-  b.onclick = () => { S.set[k] = !S.set[k]; save(); b.setAttribute('aria-pressed', String(S.set[k])); };
+// ---------- 設定 ----------
+async function iconToggle() {
+  if (S.set.icon) { S.set.icon = false; save(); if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {}); return; }
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!('setAppBadge' in navigator) || !window.Notification || !standalone) { toast('ホーム画面に追加したアプリで開いてから設定してください'); return; }
+  const r = await Notification.requestPermission().catch(() => 'denied');
+  if (r !== 'granted') { toast('通知が許可されませんでした'); return; }
+  S.set.icon = true; save(); appBadge(); toast('アイコンに連続日数を表示します');
 }
+function openSettings() {
+  const sc = document.createElement('div');
+  sc.className = 'scrim';
+  const tg = (k, t, d) => `<div class="srow"><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><button class="sw" data-k="${k}" role="switch"></button></div>`;
+  sc.innerHTML = `<div class="bs" role="dialog" aria-modal="true" aria-label="設定">
+    <div class="row" style="justify-content:space-between"><strong style="font-size:20px">設定</strong><button class="back" data-x>閉じる</button></div>
+    <div class="sh">読み上げ・音</div>
+    ${tg('auto', '自動で読み上げ', 'カードや問題で単語を自動で発音する')}
+    ${tg('slow', 'ゆっくり発音', '英語をゆっくり読む。通し聞きでは日本語訳の前に3秒あける')}
+    ${tg('se', '効果音', '覚えた・正解のときにベルの音')}
+    <div class="sh">通し聞き</div>
+    <div class="srow"><span><b>読む速さ</b></span></div>
+    <div class="seg" id="setRate">${RATES.map(r => `<button data-r="${r[0]}">${r[1]}</button>`).join('')}</div>
+    ${tg('ls.word', '単語も読む')}${tg('ls.ja', '日本語訳も読む')}${tg('ls.twice', '英文を2回読む')}${tg('ls.loop', '最後まで行ったらくり返す')}${tg('ls.showEn', '英文を表示', 'オフにすると英文をぼかして聞き取りに集中')}${tg('ls.showJa', '訳を表示')}
+    <div class="sh">ホーム画面のアイコン</div>
+    ${tg('icon', 'アイコンに連続日数を表示', 'ホーム画面に追加したアプリのアイコンに赤い数字で表示(iOS 16.4以降・通知の許可が必要、通知は送りません)')}
+  </div>`;
+  const get = k => k.startsWith('ls.') ? !!lsSet()[k.slice(3)] : !!S.set[k];
+  const paint = () => {
+    sc.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-checked', String(get(b.dataset.k))));
+    sc.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.r) === lsSet().rate)));
+    if (LS && $('lsn')) lsView();
+  };
+  const close = () => { sc.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  sc.onclick = async e => {
+    if (e.target === sc || e.target.closest('[data-x]')) return close();
+    const r = e.target.closest('[data-r]');
+    if (r) { S.set.ls = Object.assign(lsSet(), {rate: Number(r.dataset.r)}); save(); return paint(); }
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === 'icon') await iconToggle();
+    else if (k.startsWith('ls.')) S.set.ls = Object.assign(lsSet(), {[k.slice(3)]: !lsSet()[k.slice(3)]});
+    else S.set[k] = !S.set[k];
+    save(); paint();
+    if (k === 'se' && S.set.se) se('ok');
+    if (k === 'slow') speak('This is how fast I will read.');
+  };
+  document.addEventListener('keydown', onKey);
+  document.body.append(sc);
+  paint();
+  sc.querySelector('[data-x]').focus();
+}
+$('bSet').onclick = openSettings; $('bSet2').onclick = openSettings;
 
 // ---- 例文の通し聞き ----
 // 単語 → 例文(英) → 訳(日) の順に、ユニットの全例文を続けて読み上げる
@@ -391,6 +434,10 @@ let jaVoice = null;
 function pickJa() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; jaVoice = vs.find(v => /^ja[-_]JP/i.test(v.lang)) || null; }
 if (window.speechSynthesis) { pickJa(); speechSynthesis.addEventListener('voiceschanged', pickJa); }
 const LS_DEF = {word: true, ja: true, twice: false, loop: false, showEn: true, showJa: true, rate: 0.9};
+const RATES = [[0.55, 'とてもゆっくり'], [0.7, 'ゆっくり'], [0.9, 'ふつう'], [1.05, '速め']];
+// 設定の「ゆっくり発音」がオンなら、通し聞きもゆっくりにする
+const lsRate = () => S.set.slow ? Math.min(lsSet().rate, 0.7) : lsSet().rate;
+const slowNow = () => lsRate() <= 0.7;
 let LS = null;
 const lsSet = () => Object.assign({}, LS_DEF, S.set.ls);
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
@@ -411,26 +458,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 function listenStart() {
   if (!window.speechSynthesis) { $('sBody').innerHTML = '<div class="qbox res"><p>この端末は読み上げに対応していません。</p></div>'; return; }
   LS = {ws: cur.ws, i: 0, playing: false, gen: 0};
-  const o = lsSet();
-  const opt = (k, label) => `<button data-o="${k}" aria-pressed="${!!o[k]}">${label}</button>`;
   $('sBody').innerHTML = `<div class="lsn" id="lsn">
     <div class="lsnow" aria-live="polite"><div class="n num" id="lsN"></div><div class="w" id="lsW" lang="en"></div><p class="ex" id="lsE" lang="en"></p><p class="exj" id="lsJ"></p></div>
     <div class="lsctl"><button id="lsPrev" aria-label="前の例文"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
       <button class="pri" id="lsPlay"></button>
       <button id="lsNext" aria-label="次の例文"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button></div>
     <div class="lsbar"><i id="lsBar"></i></div>
-    <div class="lsopt">${opt('word', '単語も読む')}${opt('ja', '日本語訳も読む')}${opt('twice', '英文を2回')}${opt('loop', 'くり返し')}${opt('showEn', '英文を表示')}${opt('showJa', '訳を表示')}
-      <select id="lsRate" aria-label="読む速さ" style="min-height:36px;border-radius:99px;font-size:13px"><option value="0.55">とてもゆっくり</option><option value="0.7">ゆっくり</option><option value="0.9">ふつう</option><option value="1.05">速め</option></select></div>
+    <p class="lsinfo" id="lsInfo"></p>
     <ol class="lslist" id="lsL">${LS.ws.map((w, i) => `<li><button data-i="${i}"><span class="k">${i + 1}</span><span class="e" lang="en">${hi(w.ex)}</span><span class="j">${esc(w.exj)}</span></button></li>`).join('')}</ol>
   </div>`;
-  $('lsRate').value = String(o.rate);
-  if (!$('lsRate').value) $('lsRate').value = '0.9';
-  $('lsRate').onchange = () => { S.set.ls = Object.assign(lsSet(), {rate: Number($('lsRate').value)}); save(); };
-  $('lsn').querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
-    const k = b.dataset.o, v = !lsSet()[k];
-    S.set.ls = Object.assign(lsSet(), {[k]: v}); save();
-    b.setAttribute('aria-pressed', String(v)); lsView();
-  });
   $('lsPlay').onclick = () => LS.playing ? lsPause() : lsPlay();
   $('lsPrev').onclick = () => lsJump(Math.max(0, LS.i - 1));
   $('lsNext').onclick = () => lsJump(Math.min(LS.ws.length - 1, LS.i + 1));
@@ -440,6 +476,9 @@ function listenStart() {
 function lsView() {
   const o = lsSet(), el = $('lsn'); if (!el) return;
   el.classList.toggle('noen', !o.showEn); el.classList.toggle('noja', !o.showJa);
+  const sp = RATES.find(r => r[0] === lsRate()) || RATES[2];
+  $('lsInfo').innerHTML = `速さ:<b>${sp[1]}</b>${o.word ? ' ・ 単語' : ''} ・ 英文${o.twice ? '×2' : ''}${o.ja ? ' ・ 日本語訳' + (slowNow() ? '(3秒あけて)' : '') : ''}${o.loop ? ' ・ くり返し' : ''} <button class="lnk" id="lsSet">変える</button>`;
+  $('lsSet').onclick = openSettings;
   $('lsPlay').innerHTML = LS.playing ? PAUSE + '一時停止' : PLAY + (LS.i || LS.done ? '再生' : '通しで聞く');
 }
 function lsShow(scroll) {
@@ -457,12 +496,12 @@ async function lsPlay() {
   while (alive()) {
     const w = LS.ws[LS.i], o = lsSet();
     lsShow(true); bump('v');
-    // 上の「ゆっくり」もここで効かせる(英語だけ遅くし、日本語訳はふつうの速さ)
-    const er = o.rate * (S.set.slow ? 0.75 : 1);
+    // ゆっくりのときは英語をゆっくり読み、日本語訳の前に3秒の間をあける
+    const er = lsRate(), slow = slowNow();
     if (o.word) { await utter(w.w, 'en-US', er); if (!alive()) return; await wait(450); }
     for (let k = 0; k < (o.twice ? 2 : 1) && alive(); k++) { await utter(plain(w.ex), 'en-US', er); if (alive()) await wait(600); }
     if (!alive()) return;
-    if (o.ja) { await utter(w.exj, 'ja-JP', 1); if (!alive()) return; }
+    if (o.ja) { if (slow) { await wait(2400); if (!alive()) return; } await utter(w.exj, 'ja-JP', 1); if (!alive()) return; }
     await wait(900);
     if (!alive()) return;
     if (LS.i < LS.ws.length - 1) LS.i++;
@@ -538,12 +577,117 @@ function cardDone() {
     <div class="sc num">${okN}<small> / ${C.ws.length}</small></div>
     <p>覚えた ${okN}語 ・ まだ ${ng.length}語</p>
     ${ng.length ? `<ul class="miss">${ng.map(w => `<li><button data-w="${esc(w.w)}"><b>${esc(w.w)}</b><span>${esc(w.m1)}</span></button></li>`).join('')}</ul>` : '<p class="stamp">全部覚えた！</p>'}
-    <div class="rbtn">${ng.length ? '<button class="pri" id="rNg">「まだ」だけもう一度</button>' : ''}<button class="${ng.length ? '' : 'pri'}" id="rQuiz">4択で確認する</button><button id="rAll">最初からもう一度</button></div></div>`;
+    ${cur.unit && ready(cur.unit) ? '<p style="font-weight:900;margin:14px 0 0">このユニットの20語を全部覚えました！</p>' : ''}
+    <div class="rbtn">${cur.unit && ready(cur.unit) ? '<button class="hot" id="rExam">受験しますか？</button>' : ''}${ng.length ? '<button class="pri" id="rNg">「まだ」だけもう一度</button>' : ''}<button id="rQuiz">トレーニングする</button><button id="rAll">最初からもう一度</button></div></div>`;
   if (!ng.length) { se('win'); confetti(); }
   bindMiss();
   if ($('rNg')) $('rNg').onclick = () => cardStart(ng);
-  $('rQuiz').onclick = () => setMode('quiz');
+  $('rQuiz').onclick = () => setMode('train');
+  if ($('rExam')) $('rExam').onclick = () => setMode('exam');
   $('rAll').onclick = () => cardStart();
+}
+// ---- トレーニング(4択・つづり・確認テスト) ----
+function trainMenu() {
+  $('sBody').innerHTML = `<div class="tmenu">
+    <button data-t="quiz"><b>4択</b><span>単語の意味を4つから選ぶ。英→日・日→英を切り替えられる</span></button>
+    <button data-t="spell"><b>つづり</b><span>意味と例文を見て、英単語を書く</span></button>
+    ${cur.unit ? '<button data-t="test"><b>確認テスト</b><span>ユニットの20語の意味を確かめるミニテスト</span></button>' : ''}
+  </div>`;
+  $('sBody').querySelector('.tmenu').onclick = e => { const b = e.target.closest('[data-t]'); if (b) setMode(b.dataset.t); };
+}
+
+// ---- 受験(入試レベルの空所補充) ----
+// 選択肢の語形(decided など)から、もとの単語を探す
+function lemma(f) {
+  f = f.toLowerCase();
+  const c = [f, f.replace(/s$/, ''), f.replace(/es$/, ''), f.replace(/ies$/, 'y'), f.replace(/ied$/, 'y'), f.replace(/ed$/, ''), f.replace(/d$/, ''),
+    f.replace(/ing$/, ''), f.replace(/ing$/, 'e'), f.replace(/([^aeiou])\1(ed|ing)$/, '$1'), f.replace(/ier$/, 'y'), f.replace(/er$/, ''), f.replace(/ly$/, '')];
+  for (const x of c) if (byW.has(x)) return byW.get(x);
+  return null;
+}
+const EX = window.EXAM || [];
+const examOf = w => EX[w.i];
+function examGate() {
+  const u = cur.unit;
+  if (!u) {
+    $('sBody').innerHTML = `<div class="qbox res"><p class="muted">受験</p>
+      <p style="text-align:left;line-height:1.8">ここにある${cur.ws.filter(examOf).length}語で、英文の( )に入る単語を選ぶ<b>入試レベルの問題</b>を解きます。</p>
+      <div class="rbtn"><button class="hot" id="gGo">受験する</button></div></div>`;
+    $('gGo').onclick = () => examStart(cur.ws);
+    return;
+  }
+  const left = u.ws.filter(w => !known(w));
+  if (left.length) {
+    $('sBody').innerHTML = `<div class="qbox res"><p class="muted">受験</p>
+      <div class="sc num">${20 - left.length}<small> / 20</small></div>
+      <p>このユニットの20語を全部「覚えた」にすると、<b>入試レベルの問題</b>を受験できます。</p>
+      <p class="muted">あと${left.length}語:${left.slice(0, 8).map(w => esc(w.w)).join(', ')}${left.length > 8 ? ' …' : ''}</p>
+      <div class="rbtn"><button class="pri" id="gCard">カードで覚える</button></div></div>`;
+    $('gCard').onclick = () => { setMode('card'); if (left.length < 20) cardStart(left); };
+    return;
+  }
+  const b = exBest(u);
+  $('sBody').innerHTML = `<div class="qbox res"><p class="muted">UNIT ${u.n} 受験</p>
+    <p class="stamp" style="transform:rotate(-3deg)">受験しますか？</p>
+    <p style="text-align:left;line-height:1.8">英文の( )に入る単語を4つから選ぶ、<b>入試レベルの問題</b>が20問出ます。<br>選択肢はどれも同じ品詞・同じ形なので、<b>文の意味を考えないと解けません</b>。80点以上で合格です。</p>
+    ${b ? `<p>${stars(starOf(u))}　自己ベスト ${b}点</p>` : ''}
+    <div class="rbtn"><button class="hot" id="gGo">受験する</button></div></div>`;
+  $('gGo').onclick = () => examStart(u.ws);
+}
+let E = null;
+function examStart(ws) {
+  const items = shuffle(ws.filter(examOf));
+  E = {items, k: 0, ok: 0, miss: []};
+  if (!items.length) { $('sBody').innerHTML = '<div class="qbox res"><p>この単語にはまだ受験問題がありません。</p></div>'; return; }
+  $('sBody').innerHTML = '<div class="qbox" id="qbox"></div>';
+  examShow();
+}
+const blankify = t => esc(t).replace('( )', '<span class="gap">　　　　</span>');
+function examShow() {
+  const w = E.items[E.k], [sen, ans, ds] = examOf(w);
+  const opts = shuffle([ans, ...ds]);
+  $('qbox').innerHTML = `<div class="qtop"><span class="muted num">第${E.k + 1}問 / ${E.items.length}</span><span class="muted num">正解 ${E.ok}</span></div>
+    <p class="qs" lang="en">${blankify(sen)}</p>
+    <div class="ch en-opt" id="ch">${opts.map((o, k) => `<button data-o="${esc(o)}" lang="en"><span class="no">${'①②③④'[k]}</span>${esc(o)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>`;
+  $('ch').onclick = e => { const b = e.target.closest('[data-o]'); if (b && !$('ch').dataset.done) examAnswer(b); };
+}
+function examAnswer(b) {
+  const w = E.items[E.k], [sen, ans, ds, ja] = examOf(w), ok = b.dataset.o === ans;
+  $('ch').dataset.done = '1';
+  $('ch').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.o === ans) x.classList.add('right'); });
+  bump('a');
+  if (ok) { E.ok++; bump('c'); se('ok'); addXP(3); setP(w, p => { p.c++; }); }
+  else { E.miss.push(w); b.classList.add('wrong'); se('ng'); setP(w, p => { p.m++; }); }
+  const mean = f => { const x = lemma(f); return x ? esc(x.m1) : ''; };
+  $('fb').innerHTML = `<p style="margin:0;font-weight:900;color:${ok ? 'var(--mint)' : 'var(--coral)'}">${ok ? '正解！' : '正解は ' + esc(ans)}</p>
+    <p class="ex" lang="en">${esc(sen).replace('( )', '<mark>' + esc(ans) + '</mark>')}</p><p class="exj">${esc(ja)}</p>
+    <ul class="opts">${[ans, ...ds].map(o => `<li class="${o === ans ? 'a' : ''}"><b lang="en">${esc(o)}</b><span>${mean(o)}</span></li>`).join('')}</ul>
+    <button class="nextb ${ok ? '' : 'pri'}" id="bNx">${E.k < E.items.length - 1 ? '次の問題' : '結果を見る'}</button>`;
+  $('bNx').onclick = () => { if (++E.k < E.items.length) examShow(); else examDone(); };
+  $('bNx').focus({preventScroll: true});
+  if (S.set.auto) speak(sen.replace('( )', ans));
+}
+function examDone() {
+  const u = cur.unit, pct = Math.round(E.ok / E.items.length * 100);
+  S.ex = S.ex || {};
+  const before = u ? exBest(u) : 0, wasPassed = !u || before >= 80;
+  if (u) { S.ex[u.n] = Math.max(before, pct); save(); }
+  const best = u ? S.ex[u.n] : pct;
+  const pass = pct >= 80;
+  if (pass) { se('win'); confetti(); if (!wasPassed) addXP(30); }
+  $('sBody').innerHTML = `<div class="qbox res">
+    <p class="muted">${u ? 'UNIT ' + u.n + ' ' : ''}受験の結果</p>
+    <div class="sc num">${pct}<small>点</small></div>
+    ${pass ? '<p class="stamp">合格</p>' : '<p style="font-weight:900;color:var(--coral)">不合格(80点で合格)</p>'}
+    <p>${stars(pct >= 100 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0)}${u ? '　自己ベスト ' + best + '点' : ''}</p>
+    ${E.miss.length ? `<p class="muted" style="margin-top:14px">間違えた単語(タップで詳しく)</p><ul class="miss">${E.miss.map(w => `<li><button data-w="${esc(w.w)}"><b>${esc(w.w)}</b><span>${esc(w.m1)}</span></button></li>`).join('')}</ul>` : '<p>全問正解！</p>'}
+    <div class="rbtn">${E.miss.length ? '<button class="pri" id="rMiss">間違えた問題だけ解き直す</button>' : ''}<button id="rAgain">もう一度受験する</button><button id="rHome">一覧へ戻る</button></div></div>`;
+  bindMiss();
+  const miss = E.miss.slice();
+  if ($('rMiss')) $('rMiss').onclick = () => examStart(miss);
+  $('rAgain').onclick = () => examStart(u ? u.ws : cur.ws);
+  $('rHome').onclick = renderHome;
 }
 function bindMiss() { $('sBody').querySelectorAll('.miss').forEach(m => m.onclick = e => { const b = e.target.closest('[data-w]'); if (b) sheet(byW.get(b.dataset.w)); }); }
 document.addEventListener('keydown', e => {
@@ -596,7 +740,7 @@ function quizDone() {
     const u = cur.unit, before = S.best[u.n] || 0, wasPassed = before >= 80;
     S.best[u.n] = Math.max(before, pct); save();
     if (pct >= 80) { extra = `<p class="stamp">合格</p>`; se('win'); confetti(); if (!wasPassed) addXP(30); }
-    if (pct === 100) Q.ws.forEach(w => setP(w, p => { p.s = 2; }));
+    if (pct === 100) Q.ws.forEach(w => setP(w, p => { if (p.s !== 2) learned(p); }));
     extra += `<p>${stars(pct >= 100 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0)}　自己ベスト ${S.best[u.n]}点</p>`;
   } else if (pct === 100) { se('win'); confetti(); }
   $('sBody').innerHTML = `<div class="qbox res">
@@ -607,7 +751,7 @@ function quizDone() {
     <div class="rbtn">${Q.miss.length ? '<button class="pri" id="rMiss">間違えた単語をもう一度</button>' : ''}<button id="rAgain">${Q.test ? 'もう一度テスト' : 'もう一度'}</button>${!Q.test && cur.unit ? '<button id="rTest">確認テストに挑戦</button>' : ''}<button id="rHome">一覧へ戻る</button></div></div>`;
   bindMiss();
   const miss = Q.miss.slice(), test = Q.test;
-  if ($('rMiss')) $('rMiss').onclick = () => { cur.mode = 'quiz'; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === 'quiz'))); quizStart(false, miss); };
+  if ($('rMiss')) $('rMiss').onclick = () => { cur.mode = 'quiz'; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === 'train'))); quizStart(false, miss); };
   $('rAgain').onclick = () => quizStart(test);
   if ($('rTest')) $('rTest').onclick = () => setMode('test');
   $('rHome').onclick = renderHome;
@@ -736,7 +880,6 @@ function renderLog() {
   const s = streak(); let A = 0, Cc = 0;
   for (const k in S.log) { A += S.log[k].a || 0; Cc += S.log[k].c || 0; }
   $('lgCur').textContent = s.cur; $('lgMax').textContent = s.max; $('lgDays').textContent = s.days; $('lgAcc').textContent = A ? Math.round(Cc / A * 100) + '%' : '–';
-  iconLabel();
   $('badges').innerHTML = MILES.map(m => `<div class="bdg${s.max >= m[0] ? ' got' : ''}"><i>${m[1]}</i><b>${m[2]}</b>${s.max >= m[0] ? '獲得' : 'あと' + (m[0] - s.cur) + '日'}</div>`).join('');
   $('lvp').innerHTML = [1, 2, 3].map(lv => {
     const ws = words.filter(w => w.lv === lv), k = ws.filter(known).length, l = ws.filter(w => P(w).s === 1).length;

@@ -1,0 +1,100 @@
+decide|Mia thought about it for a week, and finally she ( ) which university to apply to.|decided|pretended/complained/belonged|ミアは1週間考えて、ついにどの大学に出願するかを決めた。
+consider|Before you buy a new phone, you should ( ) how much you will really use it.|consider|deliver/borrow/belong|新しい電話を買う前に、本当にどれくらい使うかをよく考えるべきだ。
+develop|Scientists are trying to ( ) a new medicine for the disease.|develop|remind/waste/borrow|科学者たちはその病気の新しい薬を開発しようとしている。
+provide|The hotel ( ) free breakfast for all guests.|provides|prevents/receives/requires|そのホテルは宿泊客全員に無料の朝食を提供している。
+require|This job ( ) a lot of patience, so it is not for everyone.|requires|provides/prevents/reduces|この仕事はかなりの忍耐を必要とするので、だれにでも向いているわけではない。
+allow|My parents don't ( ) me to use my phone after ten at night.|allow|avoid/remind/refuse|両親は夜10時以降に私が電話を使うことを許してくれない。
+suggest|The teacher ( ) that we read the book again before the test.|suggested|complained/apologized/pretended|先生はテストの前にもう一度その本を読むよう提案した。
+include|The price ( ) tax, so you don't have to pay anything extra.|includes|increases/requires/produces|その値段は税込みなので、追加で払う必要はない。
+increase|The number of tourists has ( ) a lot, so the streets are always crowded now.|increased|reduced/remained/belonged|観光客の数が大きく増えたので、今では通りがいつも混んでいる。
+reduce|Turning off the lights when you leave a room can ( ) your electricity bill.|reduce|increase/include/require|部屋を出るときに電気を消すと、電気代を減らすことができる。
+improve|If you practice speaking every day, your English will ( ) quickly.|improve|remain/reduce/belong|毎日話す練習をすれば、あなたの英語はすぐに上達するだろう。
+explain|Could you ( ) how this machine works? I don't understand it at all.|explain|express/complain/pretend|この機械がどう動くのか説明してもらえますか。まったくわかりません。
+describe|The police asked the woman to ( ) the man she saw: his face, his clothes, and his height.|describe|deliver/decide/remind|警察はその女性に、見た男の顔・服装・身長を説明するよう求めた。
+express|It is sometimes hard to ( ) your feelings in a foreign language.|express|expect/explore/prevent|外国語で自分の気持ちを表現するのは、ときに難しい。
+compare|If you ( ) the two pictures carefully, you will find five differences.|compare|complete/collect/prepare|2枚の絵を注意深く比べると、5つの違いが見つかるだろう。
+prefer|I ( ) tea to coffee because coffee keeps me awake at night.|prefer|compare/prepare/protect|コーヒーを飲むと夜眠れなくなるので、私はコーヒーより紅茶が好きだ。
+continue|Even after the rain started, the players ( ) the game until the end.|continued|stopped/avoided/forgot|雨が降り始めたあとも、選手たちは最後まで試合を続けた。
+remain|Please ( ) seated until the plane comes to a complete stop.|remain|return/reach/belong|飛行機が完全に止まるまで、座ったままでいてください。
+appear|A beautiful rainbow ( ) in the sky after the rain stopped.|appeared|belonged/survived/behaved|雨がやんだあと、空に美しい虹が現れた。
+realize|I didn't ( ) that I had left my wallet at home until I got to the store.|realize|remind/receive/remain|店に着くまで、財布を家に忘れてきたことに気づかなかった。
+recognize|I hadn't seen her for ten years, but I ( ) her at once.|recognized|realized/reminded/received|彼女とは10年会っていなかったが、すぐに彼女だとわかった。
+notice|Did you ( ) anything strange about him today? He looked very tired.|notice|solve/prevent/deliver|今日、彼について何かおかしなことに気づいた？とても疲れているように見えたよ。
+mention|She didn't ( ) her plan to anyone, so nobody knew about it.|mention|notice/protect/recover|彼女はだれにも計画のことを言わなかったので、だれもそれを知らなかった。
+discuss|We need to ( ) the problem with everyone before we make a decision.|discuss|apologize/complain/agree|決定を下す前に、その問題について全員で話し合う必要がある。
+argue|My brothers often ( ) about which TV program to watch.|argue|discuss/accept/belong|兄弟はどのテレビ番組を見るかでよく言い争う。
+claim|The man ( ) that he had seen a UFO, but nobody believed him.|claimed|refused/avoided/behaved|その男はUFOを見たと主張したが、だれも信じなかった。
+agree|I ( ) with you. Your idea is better than mine.|agree|argue/compare/belong|あなたに賛成です。あなたの考えのほうが私のよりいい。
+accept|She ( ) the job offer because the salary was good.|accepted|refused/avoided/apologized|給料がよかったので、彼女はその仕事の申し出を受け入れた。
+refuse|He ( ) to answer the question and left the room without a word.|refused|promised/managed/agreed|彼は質問に答えるのを拒み、一言も言わずに部屋を出ていった。
+avoid|You should ( ) eating too much sugar if you want to stay healthy.|avoid|continue/consider/imagine|健康でいたいなら、砂糖をとりすぎるのは避けるべきだ。
+prevent|Washing your hands often can ( ) you from catching a cold.|prevent|provide/require/remind|手をよく洗うと、かぜをひくのを防ぐことができる。
+protect|Sunglasses ( ) your eyes from strong sunlight.|protect|prevent/provide/produce|サングラスは強い日光から目を守る。
+support|Many people ( ) the plan, so it was easily accepted.|supported|suffered/survived/surprised|多くの人がその計画を支持したので、それはすんなり受け入れられた。
+depend|Whether we go hiking tomorrow ( ) on the weather.|depends|belongs/remains/complains|明日ハイキングに行くかどうかは天気次第だ。
+belong|This bag doesn't ( ) to me. Whose is it?|belong|depend/agree/relax|このかばんは私のものではありません。だれのですか。
+contain|This box ( ) old letters and photos from my grandmother.|contains|consists/continues/remains|この箱には祖母からの古い手紙と写真が入っている。
+produce|This factory ( ) about 500 cars a day.|produces|reduces/protects/requires|この工場は1日に約500台の車を生産している。
+create|The artist ( ) this picture by herself using only black ink.|created|received/borrowed/reached|その画家は黒いインクだけを使って、ひとりでこの絵を生み出した。
+cause|Heavy snow ( ) a lot of traffic accidents last night.|caused|prevented/protected/reduced|昨夜、大雪が多くの交通事故を引き起こした。
+affect|Lack of sleep can ( ) your ability to study.|affect|improve/provide/protect|睡眠不足は勉強する力に影響を与えることがある。
+achieve|She worked very hard and finally ( ) her goal of becoming a doctor.|achieved|avoided/received/refused|彼女はとても努力し、ついに医者になるという目標を達成した。
+manage|The test was difficult, but I ( ) to finish it on time.|managed|refused/pretended/hesitated|テストは難しかったが、なんとか時間内に終えることができた。
+handle|She is very good at ( ) difficult customers calmly.|handling|inviting/borrowing/surprising|彼女は扱いにくい客に落ち着いて対応するのがとても上手だ。
+deal|The government must ( ) with the problem of the aging society.|deal|agree/belong/compare|政府は高齢化社会の問題に対処しなければならない。
+treat|Please don't ( ) me like a child. I'm already eighteen.|treat|behave/belong/remind|子ども扱いしないでください。もう18歳です。
+serve|This restaurant ( ) the best curry in town.|serves|saves/solves/survives|このレストランは町でいちばんおいしいカレーを出す。
+offer|A kind man ( ) to carry my heavy bag.|offered|avoided/complained/pretended|親切な男性が私の重いかばんを運ぼうと申し出てくれた。
+apply|Many students ( ) for the scholarship, but only five got it.|applied|arrived/belonged/depended|多くの学生がその奨学金に応募したが、もらえたのは5人だけだった。
+attend|More than 200 people ( ) the meeting last Friday.|attended|arrived/achieved/admitted|先週の金曜日、200人以上がその会議に出席した。
+join|Would you like to ( ) our tennis club? We practice every Saturday.|join|belong/agree/arrive|私たちのテニス部に入りませんか。毎週土曜日に練習しています。
+communicate|Smartphones make it easy to ( ) with friends who live far away.|communicate|compare/complain/continue|スマートフォンのおかげで、遠くに住む友だちと簡単に連絡を取り合える。
+encourage|My coach always ( ) me to keep trying even when I fail.|encourages|avoids/refuses/belongs|コーチは、私が失敗したときでも挑戦し続けるようにいつも励ましてくれる。
+expect|We ( ) about 100 guests at the party, but more than 150 came.|expected|expressed/explored/explained|パーティーには約100人の客を予想していたが、150人以上来た。
+imagine|Can you ( ) life without electricity? It must be very hard.|imagine|invent/introduce/include|電気のない生活を想像できますか。とても大変にちがいない。
+suppose|I ( ) he is still sleeping, because his room is very quiet.|suppose|suggest/support/surprise|部屋がとても静かなので、彼はまだ寝ているのだと思う。
+judge|You shouldn't ( ) people by their appearance.|judge|respect/invite/promise|人を見た目で判断すべきではない。
+solve|It took me an hour to ( ) the last math problem.|solve|save/serve/suffer|最後の数学の問題を解くのに1時間かかった。
+prepare|Mom is in the kitchen ( ) dinner for the family.|preparing|preventing/pretending/protecting|母は台所で家族のために夕食を準備している。
+complete|You must ( ) this form and give it to the front desk.|complete|compete/compare/contain|この用紙に記入を済ませて、受付に渡してください。
+receive|I ( ) a letter from my old friend yesterday.|received|recovered/relaxed/realized|昨日、旧友から手紙を受け取った。
+deliver|The package will be ( ) to your house tomorrow morning.|delivered|discovered/destroyed/designed|その荷物は明日の朝、お宅に配達されます。
+collect|My hobby is ( ) old coins from different countries.|collecting|communicating/celebrating/complaining|私の趣味はいろいろな国の古い硬貨を集めることだ。
+gather|Dark clouds ( ) in the sky, and soon it began to rain.|gathered|belonged/behaved/agreed|空に黒い雲が集まってきて、まもなく雨が降り始めた。
+choose|There are so many cakes that it's hard to ( ) just one.|choose|solve/save/serve|ケーキがたくさんありすぎて、1つだけ選ぶのは難しい。
+select|Only ten students were ( ) for the national team.|selected|protected/collected/suggested|代表チームに選ばれたのはたった10人の生徒だった。
+reach|After walking for three hours, we finally ( ) the top of the mountain.|reached|arrived/returned/remained|3時間歩いて、私たちはついに山頂にたどり着いた。
+arrive|The train will ( ) at Tokyo Station in ten minutes.|arrive|reach/remain/belong|電車はあと10分で東京駅に到着します。
+return|Please ( ) the books to the library by Friday.|return|remain/remind/receive|金曜日までに本を図書館に返してください。
+remember|Do you ( ) the name of the hotel we stayed at last summer?|remember|remind/receive/remain|去年の夏に泊まったホテルの名前を覚えていますか。
+forget|Don't ( ) to bring your umbrella. It will rain this afternoon.|forget|remind/pretend/remain|傘を持ってくるのを忘れないで。午後は雨になるよ。
+remind|This song always ( ) me of my high school days.|reminds|remembers/realizes/recognizes|この歌を聞くといつも高校時代を思い出す。
+spend|He ( ) all his money on video games.|spent|lent/saved/borrowed|彼はお金を全部テレビゲームに使ってしまった。
+waste|Don't ( ) your time watching TV all day.|waste|save/lend/own|一日中テレビを見て時間を無駄にしてはいけない。
+save|If you ride a bike instead of taking the bus, you can ( ) money.|save|spend/waste/lend|バスに乗るかわりに自転車に乗れば、お金を節約できる。
+lend|Could you ( ) me your pen? I left mine at home.|lend|borrow/own/spend|ペンを貸してもらえますか。自分のを家に忘れてしまいました。
+borrow|May I ( ) your dictionary for a minute?|borrow|lend/own/spend|ちょっとあなたの辞書を借りてもいいですか。
+own|My uncle ( ) three cars and a large house.|owns|lends/spends/wastes|おじは車を3台と大きな家を所有している。
+explore|The children went into the forest to ( ) the area.|explore|explain/express/expect|子どもたちはそのあたりを探検しようと森に入った。
+discover|Scientists ( ) a new kind of fish deep in the ocean.|discovered|invented/designed/received|科学者たちは深海で新種の魚を発見した。
+invent|Who ( ) the telephone?|invented|discovered/explored/received|電話を発明したのはだれですか。
+design|A famous architect ( ) this museum.|designed|decided/delivered/depended|有名な建築家がこの美術館を設計した。
+organize|The students ( ) a party for their teacher's birthday.|organized|recognized/realized/apologized|生徒たちは先生の誕生日のためにパーティーを計画して開いた。
+destroy|The big earthquake ( ) many old buildings in the city.|destroyed|developed/designed/delivered|大地震は市内の多くの古い建物を破壊した。
+damage|The typhoon caused serious ( ) to the rice fields.|damage|effort/advantage/opportunity|台風は田んぼに深刻な被害をもたらした。
+survive|Only a few people ( ) the terrible plane crash.|survived|served/solved/recovered|そのひどい飛行機事故で生き残ったのはわずか数人だった。
+suffer|Many people in the area ( ) from a lack of clean water.|suffer|survive/belong/depend|その地域の多くの人が、きれいな水の不足に苦しんでいる。
+recover|It took him two months to ( ) from the injury.|recover|discover/receive/return|彼がけがから回復するのに2か月かかった。
+relax|Take a hot bath and ( ) after a long day.|relax|remain/remind/refuse|長い一日のあとは、熱いお風呂に入ってくつろいで。
+worry|Don't ( ) about the test. You studied hard, so you will do well.|worry|forget/belong/argue|テストのことは心配しないで。一生懸命勉強したから、うまくいくよ。
+surprise|The news of his sudden marriage ( ) everyone.|surprised|suggested/supported/supposed|彼の突然の結婚の知らせはみんなを驚かせた。
+celebrate|We ( ) my grandfather's 80th birthday with a big dinner.|celebrated|collected/communicated/compared|私たちは盛大な夕食会で祖父の80歳の誕生日を祝った。
+introduce|Let me ( ) myself. My name is Ken.|introduce|include/invite/invent|自己紹介させてください。ケンといいます。
+invite|Thank you for ( ) me to your wedding.|inviting|inventing/including/imagining|結婚式に招待してくれてありがとう。
+promise|He ( ) to call me every day, but he never did.|promised|refused/avoided/apologized|彼は毎日電話すると約束したが、一度もしなかった。
+pretend|She ( ) to be asleep when her mother came into the room.|pretended|promised/prepared/prevented|母親が部屋に入ってきたとき、彼女は眠っているふりをした。
+behave|The children ( ) very well at the concert. They sat quietly the whole time.|behaved|belonged/believed/argued|子どもたちはコンサートでとても行儀よくしていた。ずっと静かに座っていた。
+respect|We should ( ) other people's opinions, even if we don't agree with them.|respect|expect/receive/remind|賛成できなくても、他人の意見は尊重すべきだ。
+trust|I can't ( ) him. He has lied to me many times.|trust|treat/reach/serve|彼は信頼できない。何度も私にうそをついてきたから。
+complain|My neighbor ( ) about the noise from our party.|complained|compared/completed/contained|隣の人が私たちのパーティーの騒音について苦情を言った。
+apologize|You should ( ) to her for being late.|apologize|apply/appear/argue|遅れたことを彼女に謝るべきだ。

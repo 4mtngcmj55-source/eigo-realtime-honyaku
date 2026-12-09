@@ -1,0 +1,100 @@
+acknowledge|He finally ( ) that he had made a mistake and said sorry.|acknowledged|anticipated/assessed/advocated|彼はついに自分が間違いをしたことを認めて謝った。
+anticipate|We didn't ( ) so many people, so we ran out of food at the party.|anticipate|acknowledge/assert/advocate|そんなに多くの人が来るとは予想していなかったので、パーティーで食べ物が足りなくなった。
+assess|The insurance company sent someone to ( ) the damage to the car.|assess|assert/advocate/attribute|保険会社は車の損害を査定する人を送ってきた。
+evaluate|Teachers ( ) students not only by test scores but also by their effort.|evaluate|eliminate/elaborate/exaggerate|先生はテストの点だけでなく努力によっても生徒を評価する。
+assert|He ( ) that he was innocent, but no one believed him.|asserted|attributed/assessed/anticipated|彼は無実だと断言したが、誰も信じなかった。
+advocate|She ( ) free education for all children.|advocates|acknowledges/anticipates/attributes|彼女はすべての子どもに無償教育を、と主張している。
+attribute|He ( ) his success to hard work and good luck.|attributes|contributes/distributes/constitutes|彼は自分の成功を努力と幸運のおかげだと考えている。
+compensate|The company had to ( ) the workers for the extra hours they worked.|compensate|constitute/correspond/contribute|会社は従業員が働いた残業時間の分を埋め合わせなければならなかった。
+constitute|Women ( ) more than half of the students at this school.|constitute|compensate/correspond/contribute|この学校では女性が生徒の半数以上を占めている。
+correspond|Your story does not ( ) with what your friend told me.|correspond|compensate/constitute/compromise|あなたの話は友達が私に話したことと一致しない。
+deceive|Don't be ( ) by his kind words. He only wants your money.|deceived|derived/devoted/diminished|彼の優しい言葉にだまされないで。あなたのお金が目当てなだけだ。
+derive|Many English words ( ) from Latin.|derive|deceive/devote/dominate|多くの英単語はラテン語に由来する。
+deteriorate|His health ( ) quickly after he stopped exercising.|deteriorated|devoted/dedicated/dominated|運動をやめてから、彼の健康は急速に悪化した。
+devote|She ( ) her life to helping poor children.|devoted|deceived/derived/deteriorated|彼女は貧しい子どもたちを助けることに人生をささげた。
+diminish|The pain ( ) little by little after I took the medicine.|diminished|dominated/eliminated/emerged|薬を飲んだ後、痛みは少しずつ和らいだ。
+dominate|One big company ( ) the smartphone market in this country.|dominates|diminishes/deteriorates/emerges|この国では1つの大企業がスマートフォン市場を支配している。
+eliminate|We must ( ) mistakes from the report before we send it.|eliminate|evaluate/exaggerate/embrace|送る前に報告書から間違いを取り除かなければならない。
+embrace|The town ( ) the new idea and started recycling everything.|embraced|emerged/enhanced/exceeded|町はその新しい考えを受け入れて、すべてをリサイクルし始めた。
+emerge|The sun ( ) from behind the clouds.|emerged|embraced/exceeded/ensured|太陽が雲の陰から現れた。
+enhance|Good lighting can ( ) the beauty of a room.|enhance|ensure/exceed/expose|よい照明は部屋の美しさを高めることができる。
+ensure|Please check the door twice to ( ) that it is locked.|ensure|enhance/exceed/expose|鍵がかかっていることを確実にするため、ドアを2回確認してください。
+exaggerate|He always ( ). He said the fish was two meters long, but it was really small.|exaggerates|exceeds/exposes/exploits|彼はいつも大げさに言う。魚が2メートルあったと言ったが、本当は小さかった。
+exceed|The cost of the trip must not ( ) 50,000 yen.|exceed|exhaust/expose/exploit|旅行の費用は5万円を超えてはならない。
+exhaust|The long walk in the heat ( ) us, and we went to bed early.|exhausted|exploited/exposed/exceeded|暑い中の長い散歩で私たちは疲れ果て、早く寝た。
+exploit|The company ( ) its workers by paying them very little.|exploited|exhausted/exposed/expanded|その会社はほとんど給料を払わず従業員を搾取した。
+expose|Don't ( ) your skin to strong sunlight for too long.|expose|exploit/exhaust/exceed|強い日光に長時間肌をさらしてはいけない。
+facilitate|The new bridge will ( ) travel between the two islands.|facilitate|foster/impose/imply|新しい橋は2つの島の間の移動を容易にするだろう。
+foster|Reading to children can ( ) a love of books.|foster|impose/infer/inhabit|子どもに読み聞かせをすると、本好きを育むことができる。
+generate|This wind farm ( ) enough electricity for 10,000 homes.|generates|imposes/implies/inhabits|この風力発電所は1万世帯分の電力を生み出している。
+impose|The government ( ) a new tax on sugary drinks.|imposed|implied/inferred/inhabited|政府は砂糖入り飲料に新しい税を課した。
+imply|She didn't say no, but her face ( ) that she didn't like the idea.|implied|inferred/imposed/inherited|彼女はノーとは言わなかったが、その顔はその考えが気に入らないことをほのめかしていた。
+infer|From his smile, I ( ) that he had passed the exam.|inferred|implied/imposed/inherited|彼の笑顔から、私は彼が試験に合格したと推測した。
+inhabit|Many kinds of fish ( ) this river.|inhabit|inherit/inhibit/integrate|この川には多くの種類の魚が生息している。
+inherit|She ( ) a large house from her grandmother.|inherited|inhabited/integrated/inferred|彼女は祖母から大きな家を相続した。
+integrate|It took a while for the new student to ( ) into the class.|integrate|interfere/intervene/isolate|転校生がクラスに溶け込むのには少し時間がかかった。
+interfere|Don't let your part-time job ( ) with your studies.|interfere|intervene/integrate/isolate|アルバイトが勉強の邪魔にならないようにしなさい。
+intervene|When the two boys started fighting, the teacher ( ).|intervened|interfered/integrated/isolated|2人の男の子がけんかを始めると、先生が仲裁に入った。
+isolate|Sick patients were ( ) from others so that the disease would not spread.|isolated|integrated/intervened/inherited|病気が広がらないように、患者たちは他の人から隔離された。
+manipulate|He tries to ( ) people into doing what he wants.|manipulate|neglect/nurture/perceive|彼は人を操って自分の望むことをさせようとする。
+neglect|If you ( ) your teeth, you will have problems later.|neglect|nurture/manipulate/overwhelm|歯の手入れを怠ると、後で問題が起きる。
+nurture|Parents should ( ) their children's talents.|nurture|neglect/manipulate/overwhelm|親は子どもの才能を育むべきだ。
+overwhelm|The amount of homework ( ) me. I didn't know where to start.|overwhelmed|nurtured/neglected/perceived|宿題の量に圧倒された。どこから始めればいいかわからなかった。
+perceive|Dogs can ( ) sounds that humans can't hear.|perceive|precede/proceed/prevail|犬は人間には聞こえない音を知覚することができる。
+precede|A short speech ( ) the dinner.|preceded|proceeded/prevailed/perceived|夕食の前に短いスピーチがあった。
+prevail|This old custom still ( ) in some villages.|prevails|precedes/proceeds/perceives|この古い習慣は今も一部の村で広く行われている。
+proceed|After a short break, we ( ) with the meeting.|proceeded|preceded/prevailed/perceived|短い休憩の後、私たちは会議を続けた。
+reinforce|They ( ) the old bridge with steel so it would not fall down.|reinforced|relieved/resolved/restricted|崩れないように、彼らは古い橋を鉄で補強した。
+relieve|This medicine will ( ) your headache.|relieve|reinforce/resolve/restrict|この薬は頭痛を和らげてくれるだろう。
+resolve|The two countries ( ) their problem through talks, not war.|resolved|relieved/restored/retained|2国は戦争ではなく話し合いによって問題を解決した。
+restore|They spent three years ( ) the old castle.|restoring|retaining/restricting/reversing|彼らはその古い城の修復に3年を費やした。
+restrict|The number of visitors is ( ) to 100 per day to protect the cave.|restricted|retained/restored/reversed|洞窟を保護するため、訪問者数は1日100人に制限されている。
+retain|This cup ( ) heat well, so your coffee stays hot for a long time.|retains|restricts/restores/reverses|このカップは熱をよく保つので、コーヒーが長く温かいままだ。
+reverse|The court ( ) the earlier decision, and he was set free.|reversed|retained/restricted/restored|裁判所は以前の判決を覆し、彼は釈放された。
+speculate|People ( ) about why the singer suddenly quit, but nobody knows the real reason.|speculated|stimulated/suppressed/undergone|人々はその歌手が突然やめた理由をあれこれ推測したが、本当の理由は誰も知らない。
+stimulate|Low prices can ( ) people to buy more.|stimulate|suppress/speculate/undermine|低価格は人々がもっと買うよう刺激することがある。
+suppress|She tried to ( ) a laugh during the serious meeting.|suppress|stimulate/speculate/verify|彼女は真剣な会議の間、笑いをこらえようとした。
+undergo|My father had to ( ) an operation on his heart.|undergo|undermine/withdraw/verify|父は心臓の手術を受けなければならなかった。
+undermine|Lack of sleep can ( ) your health over time.|undermine|undergo/withdraw/yield|睡眠不足は時間とともに健康を損なうことがある。
+verify|Please ( ) your email address by clicking the link.|verify|yield/withdraw/undergo|リンクをクリックしてメールアドレスを確認してください。
+withdraw|I ( ) 30,000 yen from my bank account.|withdrew|yielded/verified/underwent|私は銀行口座から3万円を引き出した。
+yield|This field ( ) a lot of rice every year.|yields|withdraws/verifies/undergoes|この畑は毎年たくさんの米を産出する。
+accumulate|Dust ( ) quickly if you don't clean your room.|accumulates|allocates/cultivates/distributes|部屋を掃除しないとほこりがすぐにたまる。
+allocate|The city ( ) more money to schools this year.|allocated|accumulated/cultivated/encountered|市は今年、学校により多くのお金を割り当てた。
+cultivate|The farmers ( ) the land and grow vegetables.|cultivate|allocate/accumulate/dedicate|農家の人々はその土地を耕して野菜を育てている。
+dedicate|The writer ( ) her new book to her late mother.|dedicated|distributed/distinguished/allocated|その作家は新しい本を亡き母にささげた。
+distinguish|The twins look so alike that I can't ( ) one from the other.|distinguish|distribute/dedicate/dispose|その双子はとてもよく似ていて、私には見分けがつかない。
+distribute|Volunteers ( ) food to people who lost their homes.|distributed|distinguished/dedicated/disposed|ボランティアが家を失った人たちに食料を配った。
+encounter|We ( ) many problems on our trip, but we enjoyed it.|encountered|implemented/negotiated/occupied|旅行中にたくさんの問題に直面したが、楽しかった。
+implement|The school will ( ) a new rule about phones next month.|implement|encounter/negotiate/occupy|学校は来月、電話に関する新しい規則を実施する。
+negotiate|The workers ( ) with the company for higher wages.|negotiated|implemented/occupied/reconciled|労働者たちは賃上げを求めて会社と交渉した。
+occupy|The big desk ( ) half of my small room.|occupies|negotiates/implements/reconciles|大きな机が私の狭い部屋の半分を占めている。
+reconcile|After years of not talking, the two brothers were finally ( ).|reconciled|substituted/classified/occupied|何年も口をきかなかった後、2人の兄弟はついに和解した。
+substitute|You can ( ) honey for sugar in this recipe.|substitute|classify/reconcile/discard|このレシピでは砂糖の代わりにはちみつを使ってよい。
+classify|Scientists ( ) animals into groups such as mammals and birds.|classify|substitute/dispose/conceal|科学者は動物を哺乳類や鳥類のようなグループに分類する。
+dispose|Please ( ) of your trash properly.|dispose|discard/throw/remove|ごみはきちんと処分してください。
+discard|( ) any food that smells bad.|Discard|Dispose/Conceal/Disguise|嫌なにおいのする食べ物は捨てなさい。
+conceal|He tried to ( ) his true feelings, but his face showed he was sad.|conceal|disguise/distort/discard|彼は本当の気持ちを隠そうとしたが、顔には悲しみが表れていた。
+disguise|The thief ( ) himself as a police officer.|disguised|concealed/distorted/discarded|泥棒は警察官に変装した。
+distort|The newspaper ( ) the facts to make the story more exciting.|distorted|disguised/discarded/offended|その新聞は話をもっと刺激的にするために事実をゆがめた。
+mislead|The ad ( ) many people into thinking the product was free.|misled|offended/condemned/confronted|その広告は多くの人に商品が無料だと誤解させた。
+offend|I'm sorry if my words ( ) you. I didn't mean it.|offended|misled/confronted/condemned|私の言葉で気分を害したならごめんなさい。そんなつもりはなかった。
+confront|You have to ( ) your problems, not run away from them.|confront|condemn/offend/mislead|問題から逃げずに、立ち向かわなければならない。
+condemn|Many countries ( ) the attack on the city.|condemned|confronted/offended/migrated|多くの国がその都市への攻撃を非難した。
+migrate|Every winter, these birds ( ) south to warmer places.|migrate|thrive/collapse/erupt|毎年冬になると、これらの鳥は南の暖かい場所へ渡る。
+thrive|These plants ( ) in hot, wet places.|thrive|migrate/collapse/fluctuate|これらの植物は高温多湿の場所でよく育つ。
+collapse|Many old buildings ( ) in the earthquake.|collapsed|erupted/thrived/fluctuated|その地震で多くの古い建物が倒壊した。
+erupt|The volcano ( ) last year, and people had to leave the island.|erupted|collapsed/thrived/migrated|その火山は昨年噴火し、人々は島を離れなければならなかった。
+fluctuate|Vegetable prices ( ) a lot depending on the weather.|fluctuate|erupt/collapse/thrive|野菜の値段は天気によって大きく変動する。
+hypothesis|The scientist did an experiment to test her ( ).|hypothesis|phenomenon/mechanism/criterion|その科学者は自分の仮説を検証するために実験を行った。
+phenomenon|The northern lights are a beautiful natural ( ).|phenomenon|hypothesis/criterion/consensus|オーロラは美しい自然現象だ。
+mechanism|Scientists still don't fully understand the ( ) of sleep.|mechanism|consensus/controversy/paradox|科学者はまだ睡眠の仕組みを完全には理解していない。
+criterion|What is the most important ( ) for choosing a school?|criterion|consensus/controversy/hypothesis|学校を選ぶ際に最も重要な基準は何ですか。
+consensus|After a long discussion, the team reached a ( ).|consensus|controversy/paradox/bias|長い話し合いの後、チームは意見の一致に達した。
+controversy|The new law caused a lot of ( ). Some people loved it, and others hated it.|controversy|consensus/paradox/criterion|その新しい法律は大きな論争を巻き起こした。大好きな人もいれば、大嫌いな人もいた。
+paradox|It is a ( ) that the more choices we have, the harder it is to be happy.|paradox|consensus/criterion/mechanism|選択肢が多いほど幸せになりにくいというのは逆説だ。
+bias|The news program has a political ( ). It only shows one side of the story.|bias|paradox/consensus/criterion|そのニュース番組には政治的な偏りがある。話の一面しか見せない。
+prejudice|We should not have ( ) against people from other countries.|prejudice|stereotype/discrimination/inequality|他の国から来た人に対して偏見を持つべきではない。
+stereotype|"All Japanese people wear glasses" is a ( ).|stereotype|prejudice/discrimination/inequality|「日本人はみんな眼鏡をかけている」というのは固定観念だ。
+discrimination|Paying women less than men for the same work is ( ).|discrimination|stereotype/prejudice/bias|同じ仕事で女性に男性より少なく払うのは差別だ。
+inequality|There is great ( ) between the rich and the poor in this country.|inequality|discrimination/stereotype/prejudice|この国では富裕層と貧困層の間に大きな不平等がある。

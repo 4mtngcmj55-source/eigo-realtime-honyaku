@@ -1,0 +1,100 @@
+welfare|The government should spend more money on the ( ) of old people.|welfare|pension/revenue/commodity|政府は高齢者の福祉にもっとお金を使うべきだ。
+pension|My grandfather gets a ( ) every month since he retired.|pension|welfare/revenue/incentive|祖父は退職してから毎月年金を受け取っている。
+revenue|The company's ( ) went up by 20 percent this year.|revenue|pension/inflation/recession|その会社の収益は今年20パーセント増えた。
+commodity|Oil and coffee are important ( ) in world trade.|commodities|incentives/pensions/revenues|石油とコーヒーは世界貿易における重要な商品だ。
+recession|During the ( ), many companies closed and people lost their jobs.|recession|inflation/innovation/incentive|不況の間、多くの会社がつぶれ、人々は職を失った。
+inflation|Because of ( ), a cup of coffee now costs more than it did last year.|inflation|recession/revenue/innovation|物価上昇のせいで、コーヒー1杯が昨年より高くなっている。
+incentive|The company gives workers a bonus as an ( ) to work harder.|incentive|innovation/inflation/infrastructure|会社はもっと頑張る動機づけとして従業員にボーナスを出している。
+innovation|The smartphone was a great ( ) that changed our lives.|innovation|incentive/inflation/infrastructure|スマートフォンは私たちの生活を変えた大きな革新だった。
+breakthrough|Scientists have made a ( ) in cancer research.|breakthrough|drawback/famine/drought|科学者たちはがん研究で飛躍的な進歩を遂げた。
+infrastructure|The country needs better ( ), such as roads, bridges, and railways.|infrastructure|innovation/incentive/inflation|その国には道路、橋、鉄道などのよりよい社会基盤が必要だ。
+famine|Millions of people died in the ( ) because there was no food.|famine|drought/epidemic/vaccine|食べ物がなかったため、その飢饉で何百万人もの人が亡くなった。
+drought|There has been no rain for months. The ( ) is killing the crops.|drought|famine/epidemic/erosion|何か月も雨が降っていない。干ばつで作物が枯れている。
+epidemic|A flu ( ) spread across the country, and many schools were closed.|epidemic|famine/drought/vaccine|インフルエンザの流行が国中に広がり、多くの学校が休校になった。
+vaccine|This ( ) protects children from the disease.|vaccine|epidemic/organism/predator|このワクチンは子どもたちをその病気から守る。
+immune|Once you have had this disease, you are ( ) to it for life.|immune|fragile/vulnerable/susceptible|一度この病気にかかると、一生免疫ができる。
+organism|Bacteria are very small living ( ).|organisms|predators/habitats/ecosystems|細菌はとても小さな生物だ。
+predator|Lions are ( ). They hunt and eat other animals.|predators|habitats/organisms/victims|ライオンは捕食者だ。他の動物を狩って食べる。
+habitat|Cutting down forests destroys the ( ) of many animals.|habitat|predator/organism/gravity|森林を切り倒すと多くの動物の生息地が破壊される。
+ecosystem|If one kind of fish disappears, the whole ( ) of the lake can change.|ecosystem|habitat/organism/predator|ある種類の魚がいなくなると、湖の生態系全体が変わりうる。
+biodiversity|Rainforests have rich ( ). Thousands of kinds of plants and animals live there.|biodiversity|ecosystem/habitat/gravity|熱帯雨林は生物多様性に富んでいる。何千種類もの動植物が生息している。
+gravity|An apple falls to the ground because of ( ).|gravity|erosion/oxygen/pressure|リンゴが地面に落ちるのは重力のためだ。
+erosion|The wind and rain cause ( ) of the soil on the hill.|erosion|gravity/drought/emission|風と雨が丘の土壌の浸食を引き起こす。
+abundant|This area has ( ) water, so farmers can grow rice easily.|abundant|scarce/fragile/vulnerable|この地域は水が豊富なので、農家は米を簡単に育てられる。
+scarce|Water is ( ) in the desert, so people use it carefully.|scarce|abundant/renewable/sustainable|砂漠では水が乏しいので、人々は大切に使う。
+renewable|Solar power is a ( ) energy source. It will never run out.|renewable|scarce/fragile/inevitable|太陽光発電は再生可能エネルギー源だ。決して尽きることはない。
+sustainable|We need ( ) fishing so that there will still be fish in the future.|sustainable|scarce/inevitable/fragile|将来も魚がいるように、持続可能な漁業が必要だ。
+fragile|Be careful with that box. The glasses inside are ( ).|fragile|abundant/immune/renewable|その箱に気をつけて。中のグラスは壊れやすい。
+vulnerable|Old people and babies are more ( ) to the cold.|vulnerable|immune/indifferent/abundant|お年寄りと赤ちゃんは寒さにより弱い。
+susceptible|Children are more ( ) to colds than adults.|susceptible|immune/indispensable/inherent|子どもは大人より風邪をひきやすい。
+inevitable|Mistakes are ( ) when you learn something new. Don't be afraid of them.|inevitable|indispensable/indifferent/inherent|新しいことを学ぶとき、間違いは避けられない。恐れないで。
+indispensable|A smartphone has become ( ) in our daily lives. We can't live without it.|indispensable|inevitable/inherent/indifferent|スマートフォンは日常生活に不可欠になった。それなしでは生きられない。
+inherent|There are ( ) risks in climbing high mountains.|inherent|indifferent/indispensable/modest|高い山に登ることには本来つきものの危険がある。
+fundamental|There is a ( ) difference between the two ideas.|fundamental|profound/subtle/elaborate|その2つの考えには根本的な違いがある。
+profound|Her death had a ( ) effect on him. He was never the same again.|profound|subtle/vague/elaborate|彼女の死は彼に深い影響を与えた。彼は二度と元に戻らなかった。
+comprehensive|This book gives a ( ) guide to Japanese food, from sushi to sweets.|comprehensive|comprehensible/subtle/ambiguous|この本は寿司からお菓子まで、日本食の総合的な案内を提供している。
+sophisticated|This robot uses very ( ) technology.|sophisticated|vague/ambiguous/modest|このロボットは非常に高度な技術を使っている。
+elaborate|She made an ( ) cake with five layers and sugar flowers.|elaborate|explicit/evident/implicit|彼女は5段で砂糖の花がついた手の込んだケーキを作った。
+subtle|There is a ( ) difference in taste between the two teas. Most people can't tell.|subtle|profound/explicit/evident|2つのお茶には味の微妙な違いがある。ほとんどの人はわからない。
+vague|I have only a ( ) memory of my first day at school. I was very small.|vague|explicit/evident/rational|学校の初日のことはぼんやりとしか覚えていない。とても小さかったから。
+ambiguous|His answer was ( ). It could mean "yes" or "no."|ambiguous|explicit/evident/elaborate|彼の答えはあいまいだった。「はい」とも「いいえ」とも取れた。
+explicit|The teacher gave ( ) instructions, so everyone knew what to do.|explicit|implicit/vague/ambiguous|先生がはっきりした指示を出したので、みんな何をすべきかわかった。
+implicit|There was an ( ) promise between them, even though they never said it.|implicit|explicit/evident/elaborate|口に出したことはなかったが、2人の間には暗黙の約束があった。
+evident|It was ( ) from her smile that she had good news.|evident|vague/implicit/ambiguous|彼女の笑顔から、よい知らせがあることは明白だった。
+rational|Try to make a ( ) decision. Don't decide when you are angry.|rational|reluctant/hostile/spontaneous|理性的な判断をするようにしなさい。怒っているときに決めてはいけない。
+plausible|His excuse sounded ( ), so the teacher believed him.|plausible|feasible/legitimate/rational|彼の言い訳はもっともらしく聞こえたので、先生は彼を信じた。
+feasible|The plan is interesting, but is it ( )? We don't have enough money or time.|feasible|plausible/legitimate/rational|その計画は面白いが、実行可能だろうか。お金も時間も足りない。
+legitimate|He had a ( ) reason for being absent. He was in the hospital.|legitimate|feasible/reluctant/skeptical|彼には欠席の正当な理由があった。入院していたのだ。
+reluctant|She was ( ) to lend him money because he never paid her back.|reluctant|indifferent/skeptical/hostile|彼が一度もお金を返さなかったので、彼女は彼にお金を貸すのに気が進まなかった。
+indifferent|He is ( ) to fashion. He wears the same clothes every day.|indifferent|reluctant/skeptical/hostile|彼はファッションに無関心だ。毎日同じ服を着ている。
+skeptical|Many scientists are ( ) about the new theory. They want more proof.|skeptical|reluctant/indifferent/hostile|多くの科学者はその新しい理論に懐疑的だ。もっと証拠を求めている。
+hostile|The cat became ( ) when the new dog came into the house. It hissed at the dog.|hostile|modest/indifferent/reluctant|新しい犬が家に来ると、猫は敵意を見せた。犬に向かってうなった。
+modest|Although she won the prize, she was ( ) and said she was just lucky.|modest|hostile/skeptical/mature|賞をとったのに、彼女は謙虚で、ただ運がよかっただけだと言った。
+spontaneous|The audience broke into ( ) applause when the old man finished singing.|spontaneous|voluntary/simultaneous/subsequent|老人が歌い終えると、観客から自然と拍手がわき起こった。
+voluntary|Joining the club is ( ). You don't have to join if you don't want to.|voluntary|spontaneous/simultaneous/subsequent|クラブへの参加は任意だ。入りたくなければ入らなくてよい。
+simultaneous|The two explosions were almost ( ). People heard only one loud sound.|simultaneous|subsequent/voluntary/contemporary|2つの爆発はほぼ同時だった。人々には大きな音が1回しか聞こえなかった。
+subsequent|The first test was hard, but ( ) tests were easier.|subsequent|simultaneous/contemporary/spontaneous|最初のテストは難しかったが、その後のテストはもっと簡単だった。
+contemporary|I like ( ) art more than old paintings.|contemporary|subsequent/simultaneous/temporary|私は古い絵画より現代美術のほうが好きだ。
+unprecedented|The heavy rain was ( ). Nothing like it had happened in 100 years.|unprecedented|excessive/considerable/numerous|その大雨は前例のないものだった。100年間そのようなことはなかった。
+excessive|( ) drinking is bad for your health.|Excessive|Considerable/Numerous/Prominent|過度の飲酒は健康に悪い。
+considerable|It took a ( ) amount of time to finish the work: almost a year.|considerable|numerous/prominent/excessive|その仕事を終えるにはかなりの時間がかかった。ほぼ1年だ。
+numerous|I have been to Kyoto ( ) times, but I still love it.|numerous|considerable/prominent/outstanding|私は京都に何度も行ったことがあるが、今でも大好きだ。
+prominent|He is a ( ) scientist. His name is known all over the world.|prominent|numerous/excessive/inferior|彼は著名な科学者だ。彼の名前は世界中で知られている。
+outstanding|She is an ( ) student. She gets top marks in every subject.|outstanding|inferior/equivalent/excessive|彼女は傑出した生徒だ。どの教科でも最高点をとる。
+superior|This new phone is ( ) to the old one in every way.|superior|inferior/equivalent/parallel|この新しい電話はあらゆる点で古いものより優れている。
+inferior|These cheap shoes are ( ) in quality to the expensive ones.|inferior|superior/relevant/outstanding|この安い靴は高い靴より品質が劣っている。
+equivalent|One dollar is roughly ( ) to 150 yen.|equivalent|parallel/relevant/superior|1ドルはおよそ150円に相当する。
+parallel|The road runs ( ) to the river.|parallel|equivalent/relevant/superior|その道路は川と平行に走っている。
+relevant|Your question is not ( ) to today's topic. Let's talk about it later.|relevant|parallel/equivalent/deliberate|あなたの質問は今日の話題と関係がない。後で話しましょう。
+deliberate|It wasn't an accident. It was a ( ) attempt to break the window.|deliberate|conscious/relevant/anonymous|それは事故ではなかった。窓を割ろうとする意図的な試みだった。
+conscious|Was the man ( ) when the ambulance arrived?|conscious|deliberate/mature/anonymous|救急車が到着したとき、その男性は意識がありましたか。
+anonymous|The money was given by an ( ) person who didn't want anyone to know their name.|anonymous|conscious/mature/deliberate|そのお金は、誰にも名前を知られたくない匿名の人物から寄付された。
+mature|He is only fifteen, but he is very ( ) for his age.|mature|conscious/anonymous/cognitive|彼はまだ15歳だが、年の割にとても大人びている。
+linguistic|Children have great ( ) ability. They learn languages very quickly.|linguistic|empirical/anonymous/parallel|子どもには優れた言語能力がある。言語をとても速く覚える。
+cognitive|Playing games may improve ( ) skills such as memory and attention.|cognitive|linguistic/empirical/anonymous|ゲームをすることで記憶力や注意力などの認知能力が向上するかもしれない。
+empirical|There is no ( ) evidence for his idea. He has never done any experiments.|empirical|cognitive/linguistic/anonymous|彼の考えには実証的な根拠がない。一度も実験をしたことがないのだ。
+diplomacy|The two countries solved the problem through ( ), not war.|diplomacy|treaty/legislation/regulation|2国は戦争ではなく外交によって問題を解決した。
+treaty|The two countries signed a peace ( ).|treaty|diplomacy/legislation/compromise|2国は平和条約に署名した。
+legislation|The government passed new ( ) to protect children online.|legislation|diplomacy/treaty/compromise|政府はネット上で子どもを守るための新しい法律を可決した。
+regulation|Safety ( ) say that you must wear a helmet on this site.|regulations|legislations/compromises/treaties|安全規則により、この現場ではヘルメットを着用しなければならない。
+compromise|She wanted to go to the sea, and he wanted to go to the mountains. In the end, they reached a ( ).|compromise|regulation/treaty/legislation|彼女は海に、彼は山に行きたかった。最終的に2人は妥協した。
+intuition|I had no proof, but my ( ) told me he was lying.|intuition|enthusiasm/coincidence/circumstance|証拠はなかったが、直感で彼がうそをついているとわかった。
+enthusiasm|The children showed great ( ) for the new game. They played it all day.|enthusiasm|intuition/coincidence/dignity|子どもたちはその新しいゲームに大きな熱意を示した。一日中遊んでいた。
+coincidence|What a ( )! I didn't know you were coming to this concert too.|coincidence|circumstance/intuition/enthusiasm|なんて偶然だ！あなたもこのコンサートに来るとは知らなかった。
+circumstance|Under no ( ) should you open this door.|circumstances|coincidences/dimensions/components|いかなる状況でもこのドアを開けてはならない。
+dimension|Money is only one ( ) of the problem. We also need to think about time.|dimension|component/portion/scope|お金は問題の一側面にすぎない。時間についても考える必要がある。
+component|The factory makes ( ) for cars, such as engines and brakes.|components|dimensions/portions/scopes|その工場はエンジンやブレーキなどの車の部品を作っている。
+portion|The restaurant serves large ( ), so one plate is enough for two people.|portions|components/dimensions/scopes|そのレストランは盛りが多いので、1皿で2人に十分だ。
+scope|This problem is beyond the ( ) of today's meeting. Let's talk about it next week.|scope|portion/component/insight|この問題は今日の会議の範囲を超えている。来週話しましょう。
+insight|Her book gives us a deep ( ) into the life of poor families.|insight|notion/scope/virtue|彼女の本は貧しい家庭の生活について深い洞察を与えてくれる。
+notion|The ( ) that girls are bad at math is simply wrong.|notion|insight/merit/virtue|女の子は数学が苦手だという考えはまったく間違っている。
+discipline|The school is famous for its strict ( ). Students must follow many rules.|discipline|dignity/privilege/virtue|その学校は厳しい規律で有名だ。生徒は多くの規則に従わなければならない。
+virtue|Patience is a ( ).|virtue|merit/drawback/burden|忍耐は美徳である。
+merit|This plan has one big ( ): it doesn't cost much.|merit|drawback/burden/obligation|この計画には1つ大きな長所がある。お金があまりかからないことだ。
+drawback|The only ( ) of this apartment is that it is far from the station.|drawback|merit/virtue/privilege|このアパートの唯一の欠点は駅から遠いことだ。
+burden|I don't want to be a ( ) to my children when I get old.|burden|privilege/merit/dignity|年をとっても子どもたちの負担になりたくない。
+obligation|Parents have an ( ) to send their children to school.|obligation|privilege/merit/insight|親には子どもを学校に通わせる義務がある。
+privilege|It was a ( ) to work with such a great team.|privilege|burden/obligation/drawback|あのようなすばらしいチームと働けたことは光栄だった。
+dignity|Everyone should be treated with ( ), whether rich or poor.|dignity|discipline/burden/obligation|金持ちでも貧乏でも、誰もが尊厳をもって扱われるべきだ。
+nevertheless|It was raining hard. ( ), they went out to play soccer.|Nevertheless|Therefore/Moreover/Approximately|雨が激しく降っていた。それにもかかわらず、彼らはサッカーをしに出かけた。
+approximately|The trip takes ( ) three hours, so we will arrive around noon.|approximately|nevertheless/eventually/instead|旅はおよそ3時間かかるので、正午ごろに到着するだろう。

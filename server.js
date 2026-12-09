@@ -3,8 +3,10 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/words.js': ['words.js', 'text/javascript; charset=utf-8'],
+  '/exam.js': ['exam.js', 'text/javascript; charset=utf-8'],
   '/vocab.js': ['vocab.js', 'text/javascript; charset=utf-8'],
   '/chat.js': ['chat.js', 'text/javascript; charset=utf-8'],
+  '/wae.js': ['wae.js', 'text/javascript; charset=utf-8'],
   '/logo.svg': ['logo.svg', 'image/svg+xml'],
   '/manifest.json': ['manifest.json', 'application/manifest+json'],
   '/icon-180.png': ['icon-180.png', 'image/png'],
