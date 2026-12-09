@@ -162,6 +162,7 @@ function render() {
     const L = LEVELS[T.lv];
     h += `<div class="costart"><b>Let's talk!</b>AIのEmmaと、英語で自由に話せます。
       <div class="lvd"><strong>${esc(L.name)}(${esc(L.tag)})</strong>${esc(L.desc)}</div>
+      ${(() => { const tp = TOPICS[1 + Math.floor(Date.now() / 864e5) % (TOPICS.length - 1)]; return `<button id="coToday" style="width:100%;margin-bottom:10px">今日のおすすめ話題:${esc(tp[1])}</button>`; })()}
       <select id="coTopic" aria-label="話題">${TOPICS.map(t => `<option value="${t[0]}"${t[0] === T.topic ? ' selected' : ''}>${esc(t[1])}</option>`).join('')}</select>
       <button class="pri" id="coStart">会話を始める</button>
       <p class="muted">🎤を押して英語で話すか、文字で打ってください。分からないときは日本語で書けば、英語での言い方を教えてくれます。</p></div>`;
@@ -203,6 +204,7 @@ function bind() {
     setKey(k); showKey = false; err = ''; render();
   };
   if ($('coKeyClose')) $('coKeyClose').onclick = () => { showKey = false; render(); };
+  if ($('coToday')) $('coToday').onclick = () => { const tp = TOPICS[1 + Math.floor(Date.now() / 864e5) % (TOPICS.length - 1)]; $('coTopic').value = tp[0]; T.topic = tp[0]; save(); $('coStart').click(); };
   if ($('coTopic')) $('coTopic').onchange = () => { T.topic = $('coTopic').value; save(); };
   if ($('coStart')) $('coStart').onclick = () => {
     if (needKey()) return;

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <title>英語リアルタイム翻訳</title>
 <style>
 /* VOICE: 毎日ひらきたくなる、きりっと上品な英語の相棒
@@ -44,8 +44,9 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 .band{background:var(--band);color:var(--bandink);padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px) 24px}
 .band .in{max-width:760px;margin:0 auto}
 .brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.brand h1{margin:0;font:600 28px/1.1 var(--serif);letter-spacing:.005em}
-.brand h1 small{font:600 12px var(--ja);opacity:.7;margin-left:8px;letter-spacing:.08em}
+.brand h1{margin:0;font:600 28px/1.1 var(--serif);letter-spacing:.005em;display:flex;align-items:center;flex-wrap:wrap;gap:0 2px}
+.logo{width:34px;height:34px;border-radius:9px;margin-right:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.brand h1 small{font:600 12px var(--ja);opacity:.7;margin-left:8px;letter-spacing:.08em;align-self:flex-end;padding-bottom:3px}
 .chip{font:700 12px var(--ja);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -150,12 +151,37 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 #xpT{font-size:13px;opacity:.8;white-space:nowrap}
 .msg{margin:12px 0 0;font-size:14px;opacity:.9}
 .acts0{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px}.acts0 button{min-height:56px;font-size:16px}
-.msh{display:flex;justify-content:space-between;font-weight:900;font-size:15px;margin:6px 2px 8px}
-.ms{display:grid;gap:8px;margin:0 0 16px}
-.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
-.mi .t{font-weight:700;font-size:15px}.mi .pb{height:6px;border-radius:5px;background:var(--line);overflow:hidden}.mi .pb i{display:block;height:100%;background:var(--coral);transition:width .5s}
-.mi .c{grid-row:1/3;grid-column:2;font:700 14px var(--num);color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
-.mi.got{background:var(--mintsoft);border-color:transparent}.mi.got .pb i{background:var(--mint)}.mi.got .c{color:var(--mint);border-color:var(--mint)}
+.rev{grid-column:1/-1;min-height:64px!important;background:var(--yel);border-color:var(--yel);color:#12201f;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0 20px}
+.rev small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.rev b{font:700 30px var(--num)}.rev b span{font-size:14px;margin-left:2px}
+.dcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin:0 0 12px}
+.dcard .lb{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--coral)}
+.dcard .lb span{color:var(--sub);font-weight:500;letter-spacing:0;margin-left:8px}
+.wod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.wod .w{font:600 38px/1.15 var(--serif);margin-top:2px;overflow-wrap:anywhere}
+.wod .ipa{font-size:15px;margin:0}
+.wod .say2{grid-row:1/3;grid-column:2;align-self:center;min-height:48px;width:48px;padding:0;border-radius:50%}
+.wod .say2 svg{margin:0}
+.wod .ja2{grid-column:1/-1;justify-self:start;margin-top:8px;font-size:19px;cursor:pointer}
+.wod .ja2 .sheet{inset:-2px -6px}
+.wod.open .ja2 .sheet{transform:translateY(130%);opacity:0}
+.wod .ex,.wod .exj{grid-column:1/-1;display:none}
+.wod.open .ex,.wod.open .exj{display:block;animation:fade .3s}
+.wod .ja2 .sheet::after{content:"タップで意味";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.wod .ex{font-size:17px;margin-top:10px}
+.quote .q{font:italic 600 22px/1.4 var(--serif);margin:6px 0 2px;overflow-wrap:anywhere}
+.quote .qj{font-size:14px;color:var(--sub);margin:0}
+.quote button{position:absolute;top:10px;right:10px;min-height:38px;width:38px;padding:0;border-radius:50%}
+.quote button svg{margin:0;width:16px;height:16px}
+.nextb2{display:flex;align-items:center;gap:12px}
+.nextb2 .bd{font-size:30px;line-height:1}
+.nextb2 .t{font-weight:700;font-size:15px}.nextb2 .t small{display:block;font-weight:500;color:var(--sub);font-size:13px}
+.nextb2 .pb{flex:1;height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.nextb2 .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),var(--coral))}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bdg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center;font-size:12px;color:var(--sub)}
+.bdg i{display:block;font-style:normal;font-size:30px;line-height:1.2;filter:grayscale(1);opacity:.35}
+.bdg b{display:block;font:700 15px var(--num);color:var(--sub)}
+.bdg.got{background:var(--mintsoft);border-color:transparent;color:var(--ink)}.bdg.got i{filter:none;opacity:1}.bdg.got b{color:var(--ink)}
 .srch{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
 .hits{list-style:none;padding:0;margin:6px 0 0}
 .hits button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left;font-weight:500;min-height:52px}
@@ -189,6 +215,7 @@ h2 .muted{font-weight:500}
 .cno{position:absolute;top:16px;right:20px;font:500 13px var(--num);color:var(--sub);letter-spacing:.06em}
 .say{position:absolute;top:10px;left:50%;transform:translateX(-50%);min-height:40px;font-size:13px;border-radius:99px;padding:0 14px;display:flex;align-items:center;gap:6px}
 .say svg{width:16px;height:16px}
+.say:active:not(:disabled){transform:translateX(-50%) scale(.95)}
 .en{font:600 clamp(42px,12vw,68px)/1.05 var(--serif);overflow-wrap:anywhere}
 .ipa{font:400 18px "Lucida Sans Unicode","Arial Unicode MS","Hiragino Sans",sans-serif;color:var(--sub);margin-top:8px}
 .pos{display:inline-block;font-size:12px;font-weight:900;padding:1px 9px;border-radius:6px;border:1px solid var(--sub);color:var(--sub);margin-right:6px;vertical-align:2px}
@@ -315,7 +342,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <section id="vTr" class="view" hidden>
   <header class="band">
     <div class="in">
-      <div class="brand"><h1>Live 翻訳<small>英語 → 日本語</small></h1><span class="chip" id="modeChip"></span></div>
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">Live 翻訳<small>英語 → 日本語</small></h1><span class="chip" id="modeChip"></span></div>
       <div class="trctl">
         <button id="prep" class="pri">1. 準備</button>
         <button id="go" class="hot" disabled>2. 開始</button>
@@ -361,7 +388,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <section id="vCo" class="view" hidden>
   <header class="band">
     <div class="in">
-      <div class="brand"><h1>Talk<small>AIと英会話</small></h1><span class="chip" id="coLvChip"></span></div>
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">Talk<small>AIと英会話</small></h1><span class="chip" id="coLvChip"></span></div>
       <div class="lvsel" id="coLv" role="group" aria-label="レベル">
         <button data-l="0">超初級<small>中1</small></button><button data-l="1">初級<small>中学</small></button><button data-l="2">準中級<small>高1・2</small></button><button data-l="3">中級<small>共通テスト</small></button><button data-l="4">上級<small>難関大+</small></button>
       </div>
@@ -387,7 +414,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <section id="vVo" class="view" hidden>
   <header class="band" id="vband">
     <div class="in">
-      <div class="brand"><h1>Vocab 1000<small>大学受験 英単語</small></h1><span class="num" id="sOk" style="opacity:.85;font-size:14px"></span></div>
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">Vocab 1000<small>大学受験 英単語</small></h1><span class="num" id="sOk" style="opacity:.85;font-size:14px"></span></div>
       <div class="streak">
         <div class="big" id="stN">0<span>日連続</span></div>
         <div class="today">今日 <b id="tdL">0</b>語覚えた ・ <b id="tdA">0</b>問解いた</div>
@@ -401,13 +428,13 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
   <div class="wrap">
     <section id="home">
       <div class="acts0">
+        <button class="rev" id="bRev" hidden></button>
         <button class="pri" id="bNext">続きから学習</button>
         <button class="hot" id="bTA">タイムアタック</button>
         <button id="bWeak">苦手を復習</button>
         <button id="bLog">記録を見る</button>
       </div>
-      <div class="msh"><span>今日のミッション</span><span class="num" id="msN"></span></div>
-      <div class="ms" id="ms"></div>
+      <div id="daily"></div>
       <input class="srch" id="q" type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="単語・意味で検索">
       <ul class="hits" id="hits"></ul>
       <div id="levels"></div>
@@ -434,6 +461,8 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
         <div class="tile"><b id="lgDays">0</b><span>学習した日</span></div>
         <div class="tile"><b id="lgAcc">–</b><span>今までの正答率</span></div>
       </div>
+      <div class="rh">連続記録バッジ</div>
+      <div class="badges" id="badges"></div>
       <div class="rh">レベル別の達成度</div>
       <div class="lvp" id="lvp"></div>
       <div class="rh">この16週間</div>

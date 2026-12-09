@@ -1,6 +1,6 @@
 // 画面のファイルだけを保存して、すぐ開けるようにする(翻訳の通信は保存しない)
-const CACHE = 'honyaku-v6';
-const FILES = ['./', './words.js', './vocab.js', './chat.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'honyaku-v7';
+const FILES = ['./', './words.js', './vocab.js', './chat.js', './manifest.json', './logo.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -5,6 +5,7 @@ const files = {
   '/words.js': ['words.js', 'text/javascript; charset=utf-8'],
   '/vocab.js': ['vocab.js', 'text/javascript; charset=utf-8'],
   '/chat.js': ['chat.js', 'text/javascript; charset=utf-8'],
+  '/logo.svg': ['logo.svg', 'image/svg+xml'],
   '/manifest.json': ['manifest.json', 'application/manifest+json'],
   '/icon-180.png': ['icon-180.png', 'image/png'],
   '/icon-192.png': ['icon-192.png', 'image/png'],
