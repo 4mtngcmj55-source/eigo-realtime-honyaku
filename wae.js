@@ -17,9 +17,12 @@ W.forEach((r, i) => {
   const e = EX[i];
   if (e) Q.push({id: 'e' + i, i, lv, ja: e[3], en: e[0].replace('( )', e[1])});
 });
+// 文法問題(grammar.js)。0=超基礎(中学文法) 4=文法(高校・入試)
+(window.GRAM || []).forEach((g, i) => Q.push({id: 'g' + i, lv: g[0] === 0 ? 0 : 'g', pt: g[1], tip: g[2], ja: g[3], en: g[4]}));
 const byId = new Map(Q.map(q => [q.id, q]));
+const PTS = lv => [...new Set(Q.filter(q => String(q.lv) === lv && q.pt).map(q => q.pt))];
 
-const blank = () => ({lv: '1', cur: null, seen: [], n: 0, sum: 0, list: []});
+const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: []});
 let H = blank();
 try { const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if (v && typeof v === 'object') H = Object.assign(blank(), v); } catch {}
 const save = () => { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch {} };
@@ -29,8 +32,9 @@ function knownSet() {
   try { const p = (JSON.parse(localStorage.getItem('vocab1') || '{}').p) || {}; return new Set(Object.keys(p).filter(k => p[k] && p[k].s === 2)); } catch { return new Set(); }
 }
 function pool() {
-  if (H.lv === 'k') { const k = knownSet(); return Q.filter(q => k.has(W[q.i][0])); }
-  return Q.filter(q => String(q.lv) === H.lv);
+  if (H.lv === 'k') { const k = knownSet(); return Q.filter(q => q.i != null && k.has(W[q.i][0])); }
+  const pt = H.pt && H.pt[H.lv];
+  return Q.filter(q => String(q.lv) === H.lv && (!pt || q.pt === pt));
 }
 function nextQ() {
   const p = pool();
@@ -78,6 +82,7 @@ const SYSTEM = [
   'Scoring (0-10): 10 = correct and natural. 8-9 = meaning fully conveyed with one small slip (article, plural, spelling of one word, preposition). 5-7 = meaning mostly conveyed but with several grammar errors or a missing detail. 1-4 = important parts of the meaning are missing or wrong. 0 = blank, unrelated, or not English.',
   'Ignore capitalization at the start and missing final punctuation. Do not lower the score for choosing different but correct words or structures.',
   'In corrected, keep the learner\'s own words and structure and change as little as possible. Do not rewrite it into the model answer.',
+  'If a grammar point is given, the problem is grammar practice. Check carefully that the grammar point is used correctly (form, tense, word order). If the learner used a different but correct structure, do not lower the score, but mention the target structure in good.',
   'Write every explanation in simple, kind Japanese.'
 ].join('\n');
 async function grade(q, ans) {
@@ -91,7 +96,7 @@ async function grade(q, ans) {
       model: MODEL, max_tokens: 1000, thinking: {type: 'disabled'},
       output_config: {format: {type: 'json_schema', schema: SCHEMA}},
       system: SYSTEM,
-      messages: [{role: 'user', content: `Japanese: ${q.ja}\nModel answer: ${q.en}\nLearner's answer: ${ans}`}]
+      messages: [{role: 'user', content: `Japanese: ${q.ja}\nModel answer: ${q.en}\n${q.pt ? `Grammar point being practiced: ${q.pt}(${q.tip})\n` : ''}Learner's answer: ${ans}`}]
     })
   });
   const j = await res.json().catch(() => ({}));
@@ -112,7 +117,9 @@ async function grade(q, ans) {
 
 // あなたの答え → 直した答え を単語ごとに比べて、消した所と足した所に色をつける
 function diff(a, b) {
-  const x = a.split(/\s+/).filter(Boolean), y = b.split(/\s+/).filter(Boolean);
+  // 「me.I」のように句読点のあとの空白が抜けていても、別の単語として比べる
+  const tok = t => t.replace(/([.,!?;:])(?=[A-Za-z])/g, '$1 ').split(/\s+/).filter(Boolean);
+  const x = tok(a), y = tok(b);
   // 文頭の大文字・文末の記号のちがいは同じとみなす
   const nz = t => t.toLowerCase().replace(/[.,!?;:"]+$/, '');
   const eq = (i, j) => nz(x[i]) === nz(y[j]);
@@ -129,7 +136,7 @@ function diff(a, b) {
 
 // ---------- 画面 ----------
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-const LVN = {1: '基礎', 2: '標準', 3: '発展', k: '覚えた語'};
+const LVN = {0: '超基礎', 1: '基礎', 2: '標準', 3: '発展', g: '文法', k: '覚えた語'};
 let busy = false, err = '', showKey = false, hint = false, draft = '';
 // st: 書いている途中 / 'model' 模範解答だけ見た / 'graded' 採点済み
 let st = null;
@@ -150,19 +157,22 @@ function render() {
     h = `<div class="wacard"><p>${H.lv === 'k' ? 'まだ「覚えた」単語がありません。単語タブで覚えると、その単語を使う問題が出ます。' : '問題がありません。'}</p></div>`;
     $('waOut').innerHTML = h; bind(); return;
   }
-  const w = W[q.i];
+  const w = q.pt ? null : W[q.i];
   const done = st && st.mode;
+  const pts = H.lv === '0' || H.lv === 'g' ? PTS(H.lv) : null, cpt = (H.pt && H.pt[H.lv]) || '';
+  const hintHTML = q.pt ? `<span class="hw"><b>${esc(q.pt)}</b>：${esc(q.tip)}</span>` : `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>`;
   h += `<div class="wacard">
-    <div class="watop"><span>${LVN[H.lv]}・${q.id[0] === 'e' ? '入試レベル' : '例文'}</span><button class="back" id="waSkip" style="min-height:32px;font-size:12px">別の問題</button></div>
+    ${pts ? `<select id="waPt" class="wapt" aria-label="文法の項目"><option value="">すべての文法項目(${pts.length})</option>${pts.map(p => `<option${p === cpt ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
+    <div class="watop"><span>${LVN[H.lv]}・${q.pt ? esc(q.pt) : q.id[0] === 'e' ? '入試レベル' : '例文'}</span><button class="back" id="waSkip" style="min-height:32px;font-size:12px">別の問題</button></div>
     <div class="waq">${esc(q.ja)}</div>
-    <div class="wahint">${hint || done ? `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>` : '<button id="waHint">ヒント(使う単語)</button>'}</div>
+    <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     <textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>
     ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? '採点中…' : '採点する'}</button></div>`}
   </div>`;
   if (err) h += `<div class="waerr">${esc(err)}</div>`;
   if (showKey || (err && !getKey())) h += keyBox();
   if (done) {
-    h += '<div class="wacard">';
+    h += '<div class="wacard res">';
     if (st.mode === 'graded') {
       const g = st.g, [vd, c] = verdict(g.score), same = g.corrected.trim() === st.ans.trim();
       h += `<div class="wasc"><span class="num">${g.score}<small> / 10</small></span><span class="vd" style="color:${c}">${vd}</span></div>
@@ -190,7 +200,8 @@ function bind() {
   if (inp) inp.oninput = () => { draft = inp.value; };
   if ($('waHint')) $('waHint').onclick = () => { hint = true; render(); $('waIn').focus({preventScroll: true}); };
   if ($('waSkip')) $('waSkip').onclick = next;
-  if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; err = ''; render(); };
+  if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; if (st.ans) CAL.bump('s'); err = ''; render(); };
+  if ($('waPt')) $('waPt').onchange = () => { H.pt = H.pt || {}; H.pt[H.lv] = $('waPt').value; next(); };
   if ($('waGo')) $('waGo').onclick = go;
   if ($('waNext')) $('waNext').onclick = next;
   if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); $('waIn').focus(); };
@@ -215,11 +226,13 @@ async function go() {
     const g = await grade(q, ans.slice(0, 600));
     st = {mode: 'graded', ans, g};
     H.n++; H.sum += g.score;
+    CAL.bump('s');
     H.list = [{ja: q.ja, a: ans, c: g.corrected, m: q.en, s: g.score}, ...H.list].slice(0, 50);
     save();
   } catch (e) { err = e.message || String(e); }
   busy = false; render();
 }
+$('waStat').onclick = () => CAL.open();
 $('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { if (H.lv === b.dataset.l) return; H.lv = b.dataset.l; next(); });
 render();
 }

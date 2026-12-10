@@ -47,6 +47,7 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 .brand h1{margin:0;font:600 28px/1.1 var(--serif);letter-spacing:.005em;display:flex;align-items:center;flex-wrap:wrap;gap:0 2px}
 .logo{width:34px;height:34px;border-radius:9px;margin-right:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .brand h1 small{font:600 12px var(--ja);opacity:.7;margin-left:8px;letter-spacing:.08em;align-self:flex-end;padding-bottom:3px}
+button.chip{min-height:0;border:0;color:inherit;cursor:pointer}
 .chip{font:700 12px var(--ja);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -91,17 +92,75 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 .empty ol{text-align:left;display:inline-block;margin:14px 0 0;padding-left:1.3em;font-size:15px;line-height:1.9}
 #log:has(.row) .empty{display:none}
 
+/* ---- カレンダー・連続エフェクト ---- */
+#stN{border:0;background:none;color:inherit;padding:0;min-height:0;text-align:left;cursor:pointer}
+.calbs{max-height:92dvh}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:6px}
+.calh{display:flex;align-items:center;justify-content:space-between}
+.calh b{font-size:18px}
+.calh .back{min-height:38px;width:44px;padding:0;font-size:20px}
+.cals,.calst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.calst{grid-template-columns:repeat(3,1fr)}
+.cals div,.calst div{background:var(--bg);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:var(--sub)}
+.cals b,.calst b{display:block;font-size:20px;color:var(--ink);font-family:var(--num)}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0}
+.calg .wd{text-align:center;font-size:11px;color:var(--sub);padding-bottom:2px}
+.calg .su{color:var(--coral)}.calg .sa{color:#2f6fe0}
+.cd{position:relative;min-height:46px;padding:0;border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--ink)}
+.cd span{position:relative;z-index:1;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-weight:700}
+.cd.l1 span{background:color-mix(in srgb,var(--coral) 25%,var(--card))}
+.cd.l2 span{background:color-mix(in srgb,var(--coral) 50%,var(--card))}
+.cd.l3 span{background:color-mix(in srgb,var(--coral) 75%,var(--card));color:#fff}
+.cd.l4 span{background:var(--coral);color:#fff}
+.cd.jl::before,.cd.jr::after{content:'';position:absolute;top:calc(50% - 9px);height:12px;width:50%;background:color-mix(in srgb,var(--coral) 22%,transparent)}
+.cd.jl::before{left:0}.cd.jr::after{right:0}
+.cd.op span{box-shadow:inset 0 0 0 2px var(--line);}
+.cd.now span{outline:2px solid var(--ink);outline-offset:1px}
+.cd.sel span{box-shadow:0 0 0 3px var(--yel)}
+.cd.fut{opacity:.35}
+.cd i{display:flex;gap:2px;height:6px;margin-top:2px}
+em.mw,em.ms,em.mc{display:inline-block;width:6px;height:6px;border-radius:50%}
+em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
+.call{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--sub);margin:8px 0}
+.call span{display:inline-flex;align-items:center;gap:4px}
+.call i{display:inline-block;width:12px;height:12px;border-radius:50%}
+.call i.op{box-shadow:inset 0 0 0 2px var(--line)}.call i.l3{background:var(--coral)}
+.cald{background:var(--bg);border-radius:14px;padding:10px 14px;margin:8px 0}
+.cald b{font-size:15px}
+.cald .tg{margin-left:8px;font-size:11px;font-weight:900;background:var(--coral);color:#fff;border-radius:99px;padding:2px 8px}
+.cald .tg.o{background:var(--line);color:var(--ink)}
+.cald ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px}
+.cald li span{color:var(--sub);margin-right:6px}.cald li b{font-family:var(--num);font-size:16px}
+.cald p{margin:6px 0 0;font-size:13px;color:var(--sub)}
+.cal .rh,.calbs .rh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px}
+.rh small{font-size:12px;color:var(--coral);font-weight:900}
+.fxs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fxb{min-height:78px;border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px}
+.fxb i{font-style:normal;font-size:24px}
+.fxb span{font-size:10px;color:var(--sub);font-weight:500}
+.fxb:disabled{opacity:.45;filter:grayscale(1)}
+.fxb.got{border-color:var(--yel)}
+.stkb{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:46;pointer-events:none;text-align:center;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:28px;padding:18px 30px;box-shadow:0 20px 50px -14px rgba(0,0,0,.45);animation:stk .6s cubic-bezier(.2,1.6,.4,1);transition:opacity .5s,transform .5s}
+.stkb i{display:block;font-style:normal;font-size:46px;line-height:1.1}
+.stkb b{display:block;font-size:22px;font-weight:900;white-space:nowrap}
+.stkb b span{font-family:var(--num);font-size:46px;color:var(--coral);margin-right:2px}
+.stkb small{display:block;font-size:13px;color:var(--sub);margin-top:2px;white-space:nowrap}
+.stkb.out{opacity:0;transform:translate(-50%,-70%)}
+@keyframes stk{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
 /* ---- 和英 ---- */
-.wastyle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
-.wastyle button{min-height:40px;padding:0 2px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--bandink)}
+.wastyle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.wastyle button small{display:block;font-size:10px;font-weight:500;opacity:.75;line-height:1.1}
+.wastyle button{min-height:44px;line-height:1.15;padding:0 2px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--bandink)}
 .wastyle button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#12201f}
 #waOut{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 28px}
-.wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;animation:rise .3s ease-out}
+.wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
+.wacard.res{animation:rise .3s ease-out}
 .watop{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub)}
 .waq{font:600 20px/1.7 var(--ja);margin:8px 0 10px}
 .wahint{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .wahint button{min-height:34px;border-radius:99px;font-size:13px;padding:0 14px}
-.wahint .hw{font-size:14px;background:var(--mintsoft);border-radius:10px;padding:4px 10px}
+.wapt{width:100%;min-height:40px;border-radius:12px;margin-bottom:10px;font-size:14px}
+.wahint .hw{line-height:1.6;font-size:14px;background:var(--mintsoft);border-radius:10px;padding:4px 10px}
 .wahint .hw b{font:600 16px var(--serif)}
 #waIn{width:100%;min-height:110px;resize:vertical;border-radius:16px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;font:18px/1.55 var(--serif);margin-top:12px}
 #waIn:disabled{opacity:.75}
@@ -457,8 +516,8 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <section id="vWa" class="view" hidden>
   <header class="band">
     <div class="in">
-      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>日本語を英語で書く練習</small></h1><span class="chip" id="waStat"></span></div>
-      <div class="wastyle" id="waLv" role="group" aria-label="出題の範囲"><button data-l="1">基礎</button><button data-l="2">標準</button><button data-l="3">発展</button><button data-l="k">覚えた語</button></div>
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>日本語を英語で書く練習</small></h1><button class="chip" id="waStat" aria-label="学習カレンダーを開く"></button></div>
+      <div class="wastyle" id="waLv" role="group" aria-label="出題の範囲"><button data-l="0">超基礎<small>中学文法</small></button><button data-l="1">基礎</button><button data-l="2">標準</button><button data-l="3">発展</button><button data-l="g">文法<small>高校・入試</small></button><button data-l="k">覚えた語</button></div>
     </div>
   </header>
   <div id="waOut" aria-live="polite"></div>
@@ -495,7 +554,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
     <div class="in">
       <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">Vocab 1000<small>大学受験 英単語</small></h1></div>
       <div class="streak">
-        <div class="big" id="stN">0<span>日連続</span></div>
+        <button class="big" id="stN" aria-label="学習カレンダーを開く">0<span>日連続</span></button>
         <div class="today">今日 <b id="tdL">0</b>語覚えた ・ <b id="tdA">0</b>問解いた<br><span class="num" id="sOk"></span></div>
       </div>
       <div class="week" id="week"></div>
@@ -511,7 +570,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
         <button class="pri" id="bNext">続きから学習</button>
         <button class="hot" id="bTA">タイムアタック</button>
       </div>
-      <div class="acts1"><button id="bWeak">苦手を復習</button><button id="bLog">記録</button><button id="bSrch" aria-expanded="false">検索</button><button id="bSet">⚙ 設定</button></div>
+      <div class="acts1"><button id="bWeak">苦手を復習</button><button id="bLog">📅 カレンダー</button><button id="bSrch" aria-expanded="false">検索</button><button id="bSet">⚙ 設定</button></div>
       <input class="srch" id="q" hidden type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="単語・意味で検索">
       <ul class="hits" id="hits"></ul>
       <div id="levels"></div>
@@ -530,7 +589,9 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
     </section>
 
     <section id="logv" hidden>
-      <div class="head"><button class="back" id="bBack2">← 一覧</button><strong>RECORD</strong></div>
+      <div class="head"><button class="back" id="bBack2">← 一覧</button><strong>CALENDAR</strong></div>
+      <div class="cal" id="calBox"></div>
+      <div class="rh">これまでの記録</div>
       <div class="tiles">
         <div class="tile"><b id="lgCur">0</b><span>連続日数</span></div>
         <div class="tile"><b id="lgMax">0</b><span>最長記録</span></div>
@@ -541,9 +602,6 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
       <div class="badges" id="badges"></div>
       <div class="rh">レベル別の達成度</div>
       <div class="lvp" id="lvp"></div>
-      <div class="rh">この16週間</div>
-      <div class="heat" id="heat"></div>
-      <div class="legend">少<i style="background:var(--line)"></i><i style="background:color-mix(in srgb,var(--coral) 30%,var(--line))"></i><i style="background:color-mix(in srgb,var(--coral) 55%,var(--line))"></i><i style="background:color-mix(in srgb,var(--coral) 80%,var(--line))"></i><i style="background:var(--coral)"></i>多</div>
       <div class="rh">最近14日の内訳</div>
       <ul class="days" id="days"></ul>
       <div class="rh">記録の引っ越し</div>
@@ -769,6 +827,7 @@ function commit(row, text) {
     try {
       out = await translate(text);
       recent.push(text); if (recent.length > 3) recent.shift();
+      if (window.CAL) CAL.bump('t');
     } catch (e) { out = '(翻訳できませんでした: ' + e.message + ')'; }
     stick(() => { row.ja.textContent = out; row.el.classList.remove('tmp'); });
   });
@@ -903,7 +962,9 @@ $('save').onclick = () => {
 if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
+<script src="cal.js"></script>
 <script src="words.js"></script>
+<script src="grammar.js"></script>
 <script src="exam.js"></script>
 <script src="vocab.js"></script>
 <script src="chat.js"></script>

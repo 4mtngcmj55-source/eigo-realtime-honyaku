@@ -1,0 +1,139 @@
+# 文法(高校・入試頻出)  形式: 項目|ポイント|日本語|英語
+@現在完了進行形|have been + 〜ing で「(今まで)ずっと〜し続けている」。動作が今も続いていることを強調する
+私は2時間ずっとあなたを待っている。|I have been waiting for you for two hours.
+朝からずっと雪が降り続いている。|It has been snowing since this morning.
+彼女は3年間ずっとピアノを練習している。|She has been practicing the piano for three years.
+あなたはどのくらいの間ここで働いているのですか。|How long have you been working here?
+私たちは1時間ずっとこの問題について話し合っている。|We have been discussing this problem for an hour.
+@過去完了|had + 過去分詞 で、過去のある時点より前のこと(大過去)や、その時点までの経験・継続を表す
+私が駅に着いたとき、電車はもう出発していた。|When I got to the station, the train had already left.
+彼は前日に買った時計をなくした。|He lost the watch he had bought the day before.
+私はその時まで外国に行ったことがなかった。|I had never been abroad until then.
+彼女は結婚する前、10年間東京に住んでいた。|She had lived in Tokyo for ten years before she got married.
+私が家に帰ったとき、母はすでに夕食を作り終えていた。|My mother had already finished cooking dinner when I came home.
+@助動詞 + have + 過去分詞|must have 〜(〜したにちがいない)/ can't have 〜(〜したはずがない)/ should have 〜(〜すべきだったのに)/ may have 〜(〜したかもしれない)
+彼は疲れていたにちがいない。|He must have been tired.
+彼女がそんなことを言ったはずがない。|She can't have said such a thing.
+あなたはもっと早く家を出るべきだったのに。|You should have left home earlier.
+私はかさを電車に置き忘れたかもしれない。|I may have left my umbrella on the train.
+私はそんなにたくさん食べるべきではなかった。|I shouldn't have eaten so much.
+@仮定法過去|If + 主語 + 過去形, 主語 + would / could + 動詞の原形 で「(今)もし〜なら、…だろうに」。be動詞は were
+もし私があなたなら、その仕事を受けるだろう。|If I were you, I would accept the job.
+もしお金がたくさんあれば、世界中を旅行するのに。|If I had a lot of money, I would travel around the world.
+もし時間があれば、あなたを手伝えるのに。|If I had time, I could help you.
+もし彼がここにいたら、何と言うだろうか。|If he were here, what would he say?
+もし車を運転できたら、迎えに行けるのに。|If I could drive, I could pick you up.
+@仮定法過去完了|If + 主語 + had + 過去分詞, 主語 + would / could have + 過去分詞 で「(あの時)もし〜だったら、…だったろうに」
+もしもっと一生懸命勉強していたら、試験に合格していただろう。|If I had studied harder, I would have passed the exam.
+もしあなたが手伝ってくれなかったら、私は失敗していただろう。|If you hadn't helped me, I would have failed.
+もしその知らせを知っていたら、あなたに伝えたのに。|If I had known the news, I would have told you.
+もし早く起きていたら、その電車に間に合っただろう。|If I had gotten up early, I could have caught the train.
+もし雨が降っていなかったら、私たちは試合に勝っていたかもしれない。|If it hadn't rained, we might have won the game.
+@I wish / as if|I wish + 過去形(今〜ならいいのに)/ had + 過去分詞(あの時〜だったらよかったのに)。as if 〜 は「まるで〜のように」
+もっと上手に英語を話せたらいいのに。|I wish I could speak English better.
+もっと背が高ければいいのに。|I wish I were taller.
+あの時あなたの忠告を聞いていればよかった。|I wish I had listened to your advice.
+彼はまるで何でも知っているかのように話す。|He talks as if he knew everything.
+彼女はまるで幽霊を見たかのような顔をしていた。|She looked as if she had seen a ghost.
+@If it were not for / Without|If it were not for 〜 / Without 〜 で「(今)〜がなければ」。過去のことは If it had not been for 〜
+もし水がなければ、私たちは生きられないだろう。|If it were not for water, we could not live.
+あなたの助けがなかったら、私はその仕事を終えられなかっただろう。|Without your help, I could not have finished the work.
+スマートフォンがなければ、私たちの生活はとても不便だろう。|Without smartphones, our lives would be very inconvenient.
+もしあの事故がなかったら、彼は今ごろプロの選手だろう。|If it had not been for the accident, he would be a professional player now.
+音楽がなければ、人生はつまらないだろう。|Without music, life would be boring.
+@関係代名詞 what|what = the thing(s) which で「〜すること・〜するもの」。先行詞を含む
+彼女の言ったことは本当だった。|What she said was true.
+欲しいものを何でも取っていいよ。|You can take what you want.
+これがまさに私が探していたものだ。|This is exactly what I was looking for.
+大切なのは最後まであきらめないことだ。|What is important is not to give up until the end.
+私は自分が持っているもので満足している。|I am satisfied with what I have.
+@関係副詞|where(場所)/ when(時)/ why(理由)/ how(方法)。the way how とは言わず、the way か how のどちらか
+ここは私が生まれた町です。|This is the town where I was born.
+私たちが初めて会った日を覚えていますか。|Do you remember the day when we first met?
+それが私が遅れた理由です。|That is the reason why I was late.
+これが私がその問題を解いた方法です。|This is how I solved the problem.
+私は静かに勉強できる場所を探している。|I'm looking for a place where I can study quietly.
+@関係詞の非制限用法|コンマ + which / who で、前の名詞や文の内容に情報を付け足す。that は使えない
+私には兄が1人いて、その兄は大阪に住んでいる。|I have a brother, who lives in Osaka.
+彼は試験に合格したが、それは私たちを驚かせた。|He passed the exam, which surprised us.
+私はその本を読んだが、それはとても面白かった。|I read the book, which was very interesting.
+彼女は私に話しかけてくれたが、それがとてもうれしかった。|She spoke to me, which made me very happy.
+京都は多くの寺で有名で、毎年何百万人もの観光客が訪れる。|Kyoto, which is famous for its many temples, is visited by millions of tourists every year.
+@分詞構文|接続詞と主語を省いて 〜ing(…して・…なので・…しながら)で文につなげる。受け身なら過去分詞から始める
+窓の外を見ると、雪が降っていた。|Looking out of the window, I saw that it was snowing.
+疲れていたので、私は早く寝た。|Being tired, I went to bed early.
+彼は音楽を聞きながら勉強していた。|He was studying, listening to music.
+遠くから見ると、その岩は人の顔のように見える。|Seen from a distance, the rock looks like a human face.
+何を言えばよいかわからなかったので、私は黙っていた。|Not knowing what to say, I kept silent.
+@付帯状況の with|with + 名詞 + 〜ing / 過去分詞 / 形容詞 で「〜を…した状態で」
+彼は目を閉じて音楽を聞いていた。|He was listening to music with his eyes closed.
+窓を開けたまま寝てはいけない。|Don't sleep with the window open.
+彼女は腕を組んで立っていた。|She was standing with her arms folded.
+口に食べ物を入れたまま話してはいけない。|Don't speak with your mouth full.
+犬がしっぽを振りながら走ってきた。|The dog came running with its tail wagging.
+@使役動詞|make 人 〜(無理に〜させる)/ let 人 〜(〜させてやる)/ have 人 〜(〜してもらう)。後ろは動詞の原形。have + もの + 過去分詞 は「〜してもらう・される」
+父は私に部屋を掃除させた。|My father made me clean my room.
+母は私に夜遅くまでテレビを見させてくれた。|My mother let me watch TV until late at night.
+私は美容院で髪を切ってもらった。|I had my hair cut at the hair salon.
+その映画は私を泣かせた。|The movie made me cry.
+私は兄に宿題を手伝ってもらった。|I had my brother help me with my homework.
+@知覚動詞|see / hear / feel + 人・もの + 動詞の原形(〜するのを)/ 〜ing(〜しているのを)/ 過去分詞(〜されるのを)
+私は彼が部屋に入るのを見た。|I saw him enter the room.
+私は誰かが私の名前を呼んでいるのを聞いた。|I heard someone calling my name.
+私は家が揺れるのを感じた。|I felt the house shake.
+私は自分の名前が呼ばれるのを聞いた。|I heard my name called.
+私たちは子どもたちが公園で遊んでいるのを見た。|We saw the children playing in the park.
+@too 〜 to … / enough to …|too + 形容詞 + to 〜(…すぎて〜できない)、形容詞 + enough to 〜(〜できるほど十分…)
+その箱は重すぎて私には持ち上げられなかった。|The box was too heavy for me to lift.
+彼はその車を買えるほどお金持ちだ。|He is rich enough to buy the car.
+このお茶は熱すぎて飲めない。|This tea is too hot to drink.
+彼女は親切にも私に道を教えてくれた。|She was kind enough to show me the way.
+その子は一人で旅行できるほどの年齢ではない。|The child is not old enough to travel alone.
+@動名詞の慣用表現|look forward to 〜ing / be used to 〜ing / be worth 〜ing / How about 〜ing? / cannot help 〜ing。to の後ろでも 〜ing になるものに注意
+またあなたに会えるのを楽しみにしています。|I'm looking forward to seeing you again.
+私は早起きすることに慣れている。|I'm used to getting up early.
+この本は読む価値がある。|This book is worth reading.
+私はその話を聞いて笑わずにはいられなかった。|I couldn't help laughing when I heard the story.
+いっしょに昼ご飯を食べるのはどうですか。|How about having lunch together?
+@比較の慣用表現|the + 比較級 〜, the + 比較級 …(〜すればするほど…)/ 比較級 and 比較級(ますます〜)/ X times as 〜 as(…の X 倍〜)/ no other 〜 than / 比較級 than any other 〜(最上級の意味)
+練習すればするほど、上手になる。|The more you practice, the better you become.
+だんだん暖かくなってきている。|It is getting warmer and warmer.
+この部屋はあの部屋の2倍の広さだ。|This room is twice as large as that one.
+富士山は日本のほかのどの山よりも高い。|Mt. Fuji is higher than any other mountain in Japan.
+時間ほど大切なものはない。|Nothing is more important than time.
+@強調構文|It is 〜 that … で「…なのは〜だ」と〜の部分を強調する。人なら who も使える
+その窓を割ったのはトムだった。|It was Tom that broke the window.
+私が彼女に初めて会ったのは公園でだった。|It was in the park that I first met her.
+私が欲しいのはお金ではなく時間だ。|It is time, not money, that I want.
+彼が日本に来たのは10年前だった。|It was ten years ago that he came to Japan.
+大切なのはあなたがどう感じるかだ。|It is how you feel that matters.
+@倒置|否定語(Never / Little / Not until / Hardly / No sooner)を文の初めに出すと、そのあとは疑問文の語順になる
+こんなに美しい夕日は一度も見たことがない。|Never have I seen such a beautiful sunset.
+彼はそこで何が待っているのかほとんどわかっていなかった。|Little did he know what was waiting for him there.
+病気になって初めて、私は健康のありがたみがわかった。|Not until I got sick did I realize the value of health.
+私が寝るとすぐに電話が鳴った。|Hardly had I gone to bed when the phone rang.
+私が家を出るとすぐに雨が降り始めた。|No sooner had I left home than it started to rain.
+@否定の表現(部分否定・not until など)|not always(いつも〜とは限らない)/ not all(すべてが〜とは限らない)/ not 〜 until …(…して初めて〜)/ never fail to(必ず〜する)
+お金持ちがいつも幸せだとは限らない。|The rich are not always happy.
+すべての学生がその規則に賛成しているわけではない。|Not all the students agree with the rule.
+私は家に着いて初めて財布をなくしたことに気づいた。|I didn't notice that I had lost my wallet until I got home.
+彼は必ず毎朝走る。|He never fails to run every morning.
+私はその両方を知っているわけではない。|I don't know both of them.
+@形式目的語 it|find / make / think + it + 形容詞 + to 〜 / that …。it は仮の目的語で、中身は後ろの to 〜 や that 節
+私は英語で日記をつけるのは難しいとわかった。|I found it difficult to keep a diary in English.
+インターネットのおかげで世界中の人と話すことが簡単になった。|The Internet has made it easy to talk with people around the world.
+私は彼女が来なかったのは変だと思う。|I think it strange that she didn't come.
+彼女は時間通りに来ることにしている。|She makes it a rule to come on time.
+私たちは水があることを当たり前だと思っている。|We take it for granted that we have water.
+@譲歩(no matter / however / whatever)|no matter how / however 〜(どんなに〜でも)、no matter what / whatever 〜(何を〜しても)、wherever(どこへ〜しても)
+どんなに疲れていても、彼は毎日勉強する。|No matter how tired he is, he studies every day.
+何が起こっても、私はあなたの味方です。|Whatever happens, I'm on your side.
+どこへ行っても、私はあなたのことを忘れない。|Wherever I go, I will never forget you.
+どんなに一生懸命やっても、私はその問題を解けなかった。|However hard I tried, I couldn't solve the problem.
+誰が来ても、ドアを開けてはいけない。|No matter who comes, don't open the door.
+@提案・要求の that 節 / It is time|suggest / insist / demand that + 主語 + (should) + 動詞の原形。It is time + 主語 + 過去形 は「もう〜する時間だ」
+医者は彼にたばこをやめるよう提案した。|The doctor suggested that he stop smoking.
+彼はその会議に私も出席するよう主張した。|He insisted that I attend the meeting.
+もう寝る時間ですよ。|It is time you went to bed.
+彼女は私がすぐに謝るように求めた。|She demanded that I apologize at once.
+そろそろ私たちは出発する時間だ。|It is about time we left.

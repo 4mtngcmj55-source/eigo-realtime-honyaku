@@ -39,30 +39,24 @@ const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '
 const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
 const today = () => dkey(new Date());
 const L = k => Object.assign({l: 0, a: 0, c: 0, x: 0, t: 0, v: 0}, S.log[k]);
-const active = k => { const x = L(k); return x.v + x.a + x.l > 0; };
+const active = k => { const x = L(k); return x.v + x.a + x.l > 0 || CAL.studied(k); };
+// カレンダー(cal.js)にも記録する。その日はじめての学習なら cal.js が連続記録のエフェクトを出す
+const CALK = {l: 'w', a: 'q', v: 'v'};
 function bump(f, n = 1) {
-  const k = today(), was = active(k), x = L(k);
+  const k = today(), x = L(k);
   x[f] += n; S.log[k] = x; save();
-  if (!was && active(k)) { const s = streak().cur; toast(s > 1 ? `<b>${s}</b> 日連続！今日もナイス` : '今日の学習スタート！'); }
-  if (!was && active(k)) {
-    appBadge();
-    const s = streak().cur, m = MILES.find(x => x[0] === s);
-    if (m) setTimeout(() => { toast(`${m[1]} バッジ獲得！ <b>${m[2]}</b>連続`); confetti(); se('win'); }, 2700);
-  }
+  if (CALK[f]) CAL.bump(CALK[f], n);
 }
-function streak() {
-  const t = new Date();
-  let d = active(dkey(t)) ? t : addDays(t, -1), cur = 0;
-  while (active(dkey(d))) { cur++; d = addDays(d, -1); }
-  const ks = Object.keys(S.log).filter(active).sort();
-  let mx = 0, run = 0, prev = null;
-  for (const k of ks) {
-    const [y, m, dd] = k.split('-').map(Number), dt = new Date(y, m - 1, dd);
-    run = prev && dkey(addDays(prev, 1)) === k ? run + 1 : 1;
-    mx = Math.max(mx, run); prev = dt;
-  }
-  return {cur, max: Math.max(mx, cur), days: ks.length, todayDone: active(dkey(t))};
-}
+// 連続日数は単語・英作文・英会話をまとめて cal.js で数える
+const streak = () => CAL.streak();
+document.addEventListener('streakup', e => {
+  const s = e.detail;
+  se('win');
+  appBadge();
+  if (!$('vVo').hidden && !$('home').hidden) renderHome(); else renderBand();
+  const m = MILES.find(x => x[0] === s.cur);
+  if (m) setTimeout(() => toast(`${m[1]} バッジ獲得！ <b>${m[2]}</b>連続`), 3200);
+});
 const need = n => 30 + n * 20;
 function lvInfo(xp = S.xp) { let n = 1, rest = xp; while (rest >= need(n)) { rest -= need(n); n++; } return {n, rest, need: need(n)}; }
 const title = n => n < 3 ? '見習い' : n < 6 ? '駆け出し' : n < 10 ? '中級者' : n < 15 ? '上級者' : n < 20 ? '達人' : '名人';
@@ -265,7 +259,7 @@ function intro() {
   const el = document.createElement('div');
   el.className = 'intro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '今日の一語');
   el.innerHTML = `<div class="in">
-    <div class="hd"><img src="logo.svg" alt=""><span><b lang="en">${hello}</b><span>${s.todayDone ? `今日も学習済み・${s.cur}日連続` : s.cur ? `今日やれば ${s.cur + 1}日連続` : '今日から連続記録を始めよう'}</span></span></div>
+    <div class="hd"><img src="logo.svg" alt=""><span><b lang="en">${hello}</b><span>${s.todayDone ? `今日も学習済み・${s.cur}日連続` : s.cur ? `今日やれば ${s.cur + 1}日連続` : '今日から連続記録を始めよう'}${(() => { const n = s.todayDone ? s.cur : s.cur + 1, t = CAL.tierFor(n), nt = CAL.nextTier(n); return s.todayDone ? '' : `<br>今日の学習で「${t[2]} ${t[3]}」のエフェクト${nt ? `<br>あと${nt[0] - n}日で「${nt[2]} ${nt[3]}」` : ''}`; })()}</span></span></div>
     <div class="ic" id="inW"><span class="lb">今日の一語</span>
       <button class="sp" id="inWS" aria-label="発音を聞く">${SPK}</button>
       <div class="w" lang="en">${esc(w.w)}</div><p class="ipa">/${esc(w.ipa)}/</p>
@@ -310,6 +304,7 @@ $('bRev').onclick = () => {
   if (ws.length) openSet({title: '今日の復習', ws, lc: '#c79400'}, 'card');
 };
 $('bLog').onclick = () => { renderLog(); showV('logv'); };
+$('stN').onclick = () => CAL.open();
 $('bTA').onclick = () => { showV('tav'); taIntro(); };
 $('bSrch').onclick = () => {
   const on = $('q').hidden;
@@ -885,14 +880,8 @@ function renderLog() {
     const ws = words.filter(w => w.lv === lv), k = ws.filter(known).length, l = ws.filter(w => P(w).s === 1).length;
     return `<div class="lvr"><b style="color:${LV[lv].c}">${LV[lv].name}</b><span class="b"><i style="width:${k / ws.length * 100}%;background:${LV[lv].c}"></i><i style="width:${l / ws.length * 100}%;background:color-mix(in srgb,var(--coral) 45%,transparent)"></i></span><span class="num">${k} / ${ws.length}</span></div>`;
   }).join('') + '<p class="muted" style="margin:0">色の濃い部分が「覚えた」、薄い赤が「まだ」の単語です。</p>';
-  const t = new Date(), start = addDays(t, -(15 * 7 + t.getDay()));
-  let h = '';
-  for (let i = 0; i < 16 * 7; i++) {
-    const d = addDays(start, i), k = dkey(d), x = L(k), sc = x.v + x.a, fut = d > t;
-    const v = fut ? 0 : sc === 0 ? 0 : sc < 10 ? 1 : sc < 30 ? 2 : sc < 60 ? 3 : 4;
-    h += `<i data-v="${v}" class="${fut ? 'fut' : ''}${k === dkey(t) ? ' now' : ''}" title="${k}：カード${x.v}・回答${x.a}"></i>`;
-  }
-  $('heat').innerHTML = h;
+  const t = new Date();
+  CAL.render($('calBox'));
   const rows = Array.from({length: 14}, (_, i) => addDays(t, -i)), mx = Math.max(1, ...rows.map(d => L(dkey(d)).l));
   $('days').innerHTML = rows.map((d, i) => { const x = L(dkey(d));
     return `<li><span>${i === 0 ? '今日' : i === 1 ? '昨日' : (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'}</span><span class="b"><i style="width:${x.l / mx * 100}%"></i></span><span class="t"><b>${x.l}</b>語 ・ <b>${x.a}</b>問${x.a ? ' ' + Math.round(x.c / x.a * 100) + '%' : ''}${x.x ? ' ・ <b>' + x.x + '</b>XP' : ''}</span></li>`; }).join('');
@@ -910,7 +899,7 @@ $('bkL').onclick = () => {
     const o = JSON.parse(decodeURIComponent(escape(atob(v.replace(/^VOCAB1:/, '')))));
     if (!o || typeof o.p !== 'object') throw 0;
     if (!confirm('今の記録を、貼り付けた記録で置き換えますか？')) return;
-    S = Object.assign(blank(), o, {set: Object.assign(blank().set, o.set)}); save(); renderLog(); toast('記録を読み込みました');
+    S = Object.assign(blank(), o, {set: Object.assign(blank().set, o.set)}); save(); CAL.merge(S.log); renderLog(); toast('記録を読み込みました');
   } catch { toast('読み込めませんでした。文字が全部貼り付けられているか確認してください'); }
 };
 $('bkR').onclick = () => { if (confirm('学習の記録をすべて消します。元に戻せません。よろしいですか？')) { S = blank(); save(); renderLog(); toast('記録を消しました'); } };

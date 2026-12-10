@@ -251,6 +251,7 @@ function send() {
   // 直前が送れなかった自分の発言なら、つなげて送り直す
   const last = T.msgs[T.msgs.length - 1];
   if (last.r === 'u' && !last.hidden) last.t += ' ' + t; else T.msgs.push({r: 'u', t});
+  if (window.CAL) CAL.bump('c');
   $('coIn').value = ''; grow();
   save(); turn();
 }

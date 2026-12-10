@@ -1,0 +1,139 @@
+# 超基礎(中学文法)  形式: 項目|ポイント|日本語|英語
+@be動詞|主語に合わせて am / is / are。「〜です」「〜にいる」
+私の兄は医者です。|My brother is a doctor.
+私たちは今、図書館にいます。|We are in the library now.
+このかばんはとても重い。|This bag is very heavy.
+あなたは疲れていますか。|Are you tired?
+彼らは私のクラスメイトではありません。|They are not my classmates.
+@一般動詞(三単現)|主語が he / she / it など1人・1つのときは動詞に s / es をつける
+姉は毎朝6時に起きる。|My sister gets up at six every morning.
+父はコーヒーを飲まない。|My father doesn't drink coffee.
+ケンはサッカーをしますか。|Does Ken play soccer?
+その店は10時に開く。|The store opens at ten.
+私の祖母は庭で野菜を育てている。|My grandmother grows vegetables in her garden.
+@現在進行形|be動詞 + 〜ing で「(今)〜しているところ」
+母は今、台所で料理をしています。|My mother is cooking in the kitchen now.
+子どもたちは公園で走っている。|The children are running in the park.
+あなたは何を探しているのですか。|What are you looking for?
+今は雨が降っていない。|It isn't raining now.
+彼は電話で話しているところです。|He is talking on the phone.
+@過去形・過去進行形|過去形は動詞の -ed や不規則変化。過去進行形は was / were + 〜ing
+私は昨日、友達と映画を見た。|I watched a movie with my friends yesterday.
+彼女は先週、新しい自転車を買った。|She bought a new bike last week.
+あなたは昨夜よく眠れましたか。|Did you sleep well last night?
+あなたが電話をくれたとき、私はお風呂に入っていた。|I was taking a bath when you called me.
+私が家に着いたとき、弟はテレビを見ていた。|My brother was watching TV when I got home.
+@未来(will / be going to)|will 〜 は「〜するだろう・〜しよう」、be going to 〜 は「〜するつもり・予定」
+明日は晴れるでしょう。|It will be sunny tomorrow.
+今度の週末、私は祖父母を訪ねるつもりです。|I'm going to visit my grandparents this weekend.
+私がそのかばんを運びましょう。|I'll carry the bag.
+あなたは夏休みに何をする予定ですか。|What are you going to do during the summer vacation?
+彼はパーティーに来ないだろう。|He won't come to the party.
+@助動詞|can(できる)/ must(しなければならない)/ should(すべき)/ may(してもよい)+ 動詞の原形
+私の妹は速く泳ぐことができる。|My sister can swim fast.
+あなたはもっと野菜を食べるべきだ。|You should eat more vegetables.
+窓を開けてもいいですか。|May I open the window?
+私たちは今日、宿題を終えなければならない。|We must finish our homework today.
+ここで写真を撮ってはいけません。|You must not take pictures here.
+@命令文・Let's|動詞の原形で文を始めると「〜しなさい」。Don't 〜 は「〜するな」、Let's 〜 は「〜しよう」
+手を洗いなさい。|Wash your hands.
+授業に遅れてはいけません。|Don't be late for class.
+いっしょに昼ご飯を食べましょう。|Let's have lunch together.
+どうぞ座ってください。|Please sit down.
+心配しないで。|Don't worry.
+@There is / There are|「(場所)に〜がある・いる」。後ろの名詞が単数なら is、複数なら are
+机の上に本が3冊ある。|There are three books on the desk.
+この近くに郵便局はありますか。|Is there a post office near here?
+冷蔵庫に牛乳が少しある。|There is some milk in the fridge.
+公園にはたくさんの人がいた。|There were a lot of people in the park.
+私の町には映画館がない。|There is no movie theater in my town.
+@不定詞(名詞的)|to + 動詞の原形 で「〜すること」。want to 〜 / like to 〜 / decide to 〜
+私は将来、先生になりたい。|I want to be a teacher in the future.
+彼女は絵を描くのが好きだ。|She likes to draw pictures.
+私の夢は世界中を旅することだ。|My dream is to travel around the world.
+彼らは雨の中を歩き始めた。|They started to walk in the rain.
+私は一生懸命勉強することに決めた。|I decided to study hard.
+@不定詞(副詞的・形容詞的)|「〜するために」(目的)、「〜して」(感情の原因)、「〜するための・〜すべき」(名詞を説明)
+私は本を借りるために図書館へ行った。|I went to the library to borrow some books.
+あなたに会えてうれしいです。|I'm glad to see you.
+私には今日やるべきことがたくさんある。|I have a lot of things to do today.
+何か冷たい飲み物がほしい。|I want something cold to drink.
+彼は始発電車に乗るために早く起きた。|He got up early to catch the first train.
+@動名詞|動詞の -ing で「〜すること」。enjoy / finish / stop の後ろや、前置詞の後ろは -ing
+私たちは昨日、歌を歌って楽しんだ。|We enjoyed singing songs yesterday.
+英語を話すことは難しくない。|Speaking English is not difficult.
+雨はやんだ。|It stopped raining.
+手伝ってくれてありがとう。|Thank you for helping me.
+彼は宿題を終えて寝た。|He finished doing his homework and went to bed.
+@比較(比較級・最上級)|2つを比べると 〜er than / more 〜 than、3つ以上で一番は the 〜est / the most 〜
+私の兄は父より背が高い。|My brother is taller than my father.
+これはこの店で一番高いかばんです。|This is the most expensive bag in this store.
+富士山は日本で一番高い山だ。|Mt. Fuji is the highest mountain in Japan.
+数学は英語より難しいと思う。|I think math is more difficult than English.
+あなたは夏と冬ではどちらが好きですか。|Which do you like better, summer or winter?
+@as 〜 as|as + 形容詞・副詞 + as で「…と同じくらい〜」。not as 〜 as は「…ほど〜ない」
+私は姉と同じくらいの背の高さだ。|I am as tall as my sister.
+この部屋はあの部屋ほど広くない。|This room is not as large as that one.
+ケンはトムと同じくらい速く走れる。|Ken can run as fast as Tom.
+今日は昨日ほど寒くない。|It isn't as cold today as it was yesterday.
+できるだけ早く来てください。|Please come as soon as possible.
+@受け身|be動詞 + 過去分詞 で「〜される」。する人は by 〜 で表す
+英語は世界中で話されている。|English is spoken all over the world.
+この寺は400年前に建てられた。|This temple was built 400 years ago.
+その窓は誰に割られたのですか。|Who was the window broken by?
+私はパーティーに招待されなかった。|I was not invited to the party.
+その本は多くの子どもたちに読まれている。|The book is read by many children.
+@現在完了(経験・完了)|have / has + 過去分詞。「〜したことがある」(ever, never, 〜 times)、「もう〜した」(already, just, yet)
+私は京都に3回行ったことがある。|I have been to Kyoto three times.
+あなたは今までにパンダを見たことがありますか。|Have you ever seen a panda?
+私はちょうど昼ご飯を食べたところだ。|I have just eaten lunch.
+彼はまだ宿題を終えていない。|He hasn't finished his homework yet.
+私はこんなに美しい景色を一度も見たことがない。|I have never seen such a beautiful view.
+@現在完了(継続)|have / has + 過去分詞 で「(ずっと)〜している」。for 〜(期間)/ since 〜(始まり)
+私は5年間この町に住んでいる。|I have lived in this town for five years.
+彼女は今朝からずっと忙しい。|She has been busy since this morning.
+あなたはどのくらいの間、英語を勉強していますか。|How long have you studied English?
+私たちは子どものころからの知り合いだ。|We have known each other since we were children.
+先週からずっと雨が降っていない。|It hasn't rained since last week.
+@接続詞(when / if / because)|when(〜するとき)、if(もし〜なら)、because(〜なので)。if・when の中は未来のことでも現在形
+明日雨が降ったら、私は家にいます。|If it rains tomorrow, I will stay home.
+私が帰宅したとき、母は寝ていた。|My mother was sleeping when I came home.
+私は疲れていたので早く寝た。|I went to bed early because I was tired.
+駅に着いたら私に電話してください。|Please call me when you get to the station.
+彼は風邪をひいていたので、学校を休んだ。|He was absent from school because he had a cold.
+@疑問詞|What / Who / Where / When / Why / How を文の初めに置き、そのあとは疑問文の語順
+あなたはふだん何時に寝ますか。|What time do you usually go to bed?
+このかさは誰のものですか。|Whose umbrella is this?
+あなたはなぜ英語を勉強しているのですか。|Why are you studying English?
+駅まではどのくらいの距離がありますか。|How far is it to the station?
+あなたの誕生日はいつですか。|When is your birthday?
+@関係代名詞|名詞のあとに who(人)/ which(もの)/ that を置いて、その名詞を後ろから説明する
+私には中国語を話せる友達がいる。|I have a friend who can speak Chinese.
+これは私の祖父が書いた本です。|This is the book that my grandfather wrote.
+彼女は私が昨日会った女の子です。|She is the girl I met yesterday.
+私は駅へ行くバスに乗った。|I took the bus which goes to the station.
+あなたが探している鍵はテーブルの上にあります。|The key you are looking for is on the table.
+@分詞の後置修飾|名詞 + 〜ing(〜している…)/ 名詞 + 過去分詞(〜された…)で後ろから説明する
+ベンチに座っている男の子は私の弟です。|The boy sitting on the bench is my brother.
+これは日本で作られた車です。|This is a car made in Japan.
+窓のそばで眠っているネコを見て。|Look at the cat sleeping by the window.
+私は英語で書かれた手紙を受け取った。|I received a letter written in English.
+ステージで歌っている女性は有名だ。|The woman singing on the stage is famous.
+@間接疑問|文の中に疑問文を入れるときは「疑問詞 + 主語 + 動詞」の順(do / does / did は使わない)
+私は彼がどこに住んでいるのか知らない。|I don't know where he lives.
+今何時か教えてもらえますか。|Can you tell me what time it is?
+彼女がなぜ泣いていたのかわからない。|I don't know why she was crying.
+次のバスがいつ来るのか知っていますか。|Do you know when the next bus will come?
+私はこの単語が何を意味するのか先生に聞いた。|I asked my teacher what this word means.
+@want / tell / ask 人 to 〜|want 人 to 〜(人に〜してほしい)、tell 人 to 〜(人に〜するように言う)、ask 人 to 〜(人に〜するように頼む)
+母は私に部屋を掃除するように言った。|My mother told me to clean my room.
+私はあなたにパーティーに来てほしい。|I want you to come to the party.
+彼は私に窓を開けるように頼んだ。|He asked me to open the window.
+先生は私たちに静かにするように言った。|The teacher told us to be quiet.
+私はあなたに真実を話してほしい。|I want you to tell me the truth.
+@It is 〜 for 人 to …|「(人)にとって…することは〜だ」。It は仮の主語で、本当の主語は to 以下
+私にとって早起きするのは簡単だ。|It is easy for me to get up early.
+外国語を学ぶことは大切だ。|It is important to learn a foreign language.
+彼にとってその質問に答えるのは難しかった。|It was difficult for him to answer the question.
+夜に一人で歩くのは危険だ。|It is dangerous to walk alone at night.
+新しい友達を作るのは楽しい。|It is fun to make new friends.

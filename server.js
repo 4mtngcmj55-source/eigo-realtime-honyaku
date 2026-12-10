@@ -7,6 +7,8 @@ const files = {
   '/vocab.js': ['vocab.js', 'text/javascript; charset=utf-8'],
   '/chat.js': ['chat.js', 'text/javascript; charset=utf-8'],
   '/wae.js': ['wae.js', 'text/javascript; charset=utf-8'],
+  '/cal.js': ['cal.js', 'text/javascript; charset=utf-8'],
+  '/grammar.js': ['grammar.js', 'text/javascript; charset=utf-8'],
   '/logo.svg': ['logo.svg', 'image/svg+xml'],
   '/manifest.json': ['manifest.json', 'application/manifest+json'],
   '/icon-180.png': ['icon-180.png', 'image/png'],
