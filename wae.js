@@ -1,5 +1,5 @@
 // 和英(日本語→英語を自分で書く練習)。問題と模範解答はアプリ内のデータから出す。
-// Claude(API)を使うのは「採点する」を押したときだけ。キーと記録はこの端末の localStorage にだけ保存する。
+// Claude(API)を使うのは「添削する」と質問のときだけ。キーと記録はこの端末の localStorage にだけ保存する。
 'use strict';
 {
 const $ = id => document.getElementById(id);
@@ -167,14 +167,14 @@ let busy = false, err = '', showKey = false, hint = false, draft = '', qbusy = f
 let st = null;
 const verdict = s => s >= 10 ? ['正解！', 'var(--mint)'] : s >= 8 ? ['ほぼ正解', 'var(--mint)'] : s >= 5 ? ['おしい', 'var(--ink)'] : ['もう一歩', 'var(--coral)'];
 function keyBox() {
-  return `<div class="cokey"><b>採点に使う Claude の APIキー</b>
+  return `<div class="cokey"><b>添削・質問に使う Claude の APIキー</b>
     <input id="waKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(getKey())}">
     <div class="row"><button class="pri" id="waKeySave">保存</button>${getKey() ? '<button id="waKeyClose">閉じる</button>' : ''}</div>
-    <p>翻訳・英会話タブと共通のキーです。APIを使うのは「採点する」を押したときだけで、問題と模範解答はキーなしで使えます。</p></div>`;
+    <p>翻訳・英会話タブと共通のキーです。APIを使うのは「添削する」と質問のときだけで、問題と模範解答はキーなしで使えます。</p></div>`;
 }
 function render() {
   $('waLv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === H.lv)));
-  $('waStat').textContent = H.n ? `採点 ${H.n}回・平均 ${(H.sum / H.n).toFixed(1)}点` : '10点満点で採点';
+  $('waStat').textContent = H.n ? `添削 ${H.n}回 📅` : 'AIが添削します 📅';
   if (!H.cur || !byId.has(H.cur)) { H.cur = nextQ(); st = null; save(); }
   const q = byId.get(H.cur);
   let h = '';
@@ -192,7 +192,7 @@ function render() {
     <div class="waq">${esc(q.ja)}</div>
     <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     <textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>
-    ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? '採点中…' : '採点する'}</button></div>`}
+    ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? '添削中…' : '添削する'}</button></div>`}
   </div>`;
   if (err) h += `<div class="waerr">${esc(err)}</div>`;
   if (showKey || (err && !getKey())) h += keyBox();
@@ -207,7 +207,7 @@ function render() {
       const [vd, c] = verdict(g.score), same = g.corrected.trim() === st.ans.trim();
       // 2. 添削
       h += `<div class="wasec">② あなたの答えの添削</div>
-        <div class="wasc"><span class="num">${g.score}<small> / 10</small></span><span class="vd" style="color:${c}">${vd}</span></div>
+        <div class="wasc"><span class="vd" style="color:${c}">${vd}</span></div>
         <div class="wamine" lang="en">${esc(st.ans)}</div>
         ${same ? '<p class="wanote">直すところはありません。</p>' : `<div class="walb">直すと</div><div class="waen wadiff" lang="en"><span>${diff(st.ans, g.corrected)}</span><button class="wasay" data-say="${esc(g.corrected)}" aria-label="読み上げ">${SPK}</button></div>`}
         ${g.fixes.length ? '<ul class="wafix">' + g.fixes.map(f => `<li><b lang="en">${esc(f.from || '(なし)')} → ${esc(f.to || '(削除)')}</b><br>${esc(f.why)}</li>`).join('') + '</ul>' : ''}
@@ -220,7 +220,7 @@ function render() {
       h += '<div class="wasec">⑤ 誤字・脱字</div>' + (g.typos.length ? '<ul class="wafix">' + g.typos.map(x => `<li><span class="tk">${esc(x.kind)}</span><b lang="en"><del>${esc(x.from || '(なし)')}</del> → ${esc(x.to)}</b></li>`).join('') + '</ul>' : '<p class="wanote">誤字・脱字はありませんでした ✓</p>');
     } else {
       if (q.pt) h += `<div class="wasec">文法のポイント</div><div class="wagr"><b>${esc(q.pt)}</b><p>${esc(q.tip)}</p></div>`;
-      if (st.ans) h += `<div class="wasec">あなたの答え(採点なし)</div><div class="wamine" lang="en">${esc(st.ans)}</div>`;
+      if (st.ans) h += `<div class="wasec">あなたの答え(添削なし)</div><div class="wamine" lang="en">${esc(st.ans)}</div>`;
     }
     // 質問
     const qa = st.qa || [];
@@ -230,8 +230,8 @@ function render() {
       ${qa.length >= 20 ? '<p class="wanote">この問題での質問はここまでです。</p>' : `<div class="waqin"><textarea id="waQ" rows="2" placeholder="例：なぜ to が必要なの？" aria-label="質問">${esc(qdraft)}</textarea><button class="pri" id="waAsk"${qbusy ? ' disabled' : ''}>送る</button></div>`}
       <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext">次の問題</button></div></div>`;
   }
-  if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}<i>${r.s}点</i></span><b>${esc(r.c)}</b></button>`).join('');
-  else if (!done) h += '<p class="wanote">日本語の文を英語で書いて「採点する」を押すと、AIが10点満点で採点して、どこをどう直せばいいか教えてくれます。<br>「答えを見る」はAPIを使わずに模範解答を表示します。</p>';
+  if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}</span><b>${esc(r.c)}</b></button>`).join('');
+  else if (!done) h += '<p class="wanote">日本語の文を英語で書いて「添削する」を押すと、AIがどこをどう直せばいいか、文法・単語・誤字脱字まで教えてくれます。<br>「答えを見る」はAPIを使わずに模範解答を表示します。</p>';
   $('waOut').innerHTML = h;
   bind();
 }
@@ -250,7 +250,7 @@ function bind() {
   if ($('waQ')) $('waQ').oninput = () => { qdraft = $('waQ').value; };
   if ($('waAsk')) $('waAsk').onclick = ask;
   if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); $('waIn').focus(); };
-  if ($('waClr')) $('waClr').onclick = () => { if (confirm('これまでの答案を消しますか？(平均点もリセットされます)')) { H.list = []; H.n = 0; H.sum = 0; save(); render(); } };
+  if ($('waClr')) $('waClr').onclick = () => { if (confirm('これまでの答案を消しますか？')) { H.list = []; H.n = 0; H.sum = 0; save(); render(); } };
   o.querySelectorAll('.waold').forEach(b => b.onclick = () => {
     const r = H.list[Number(b.dataset.k)];
     alert(`${r.ja}\n\nあなたの答え：${r.a}\n直した答え：${r.c}\n模範解答：${r.m}`);
@@ -290,8 +290,8 @@ function prev() {
 async function go() {
   const ans = draft.trim();
   if (busy) return;
-  if (!ans) { err = '英語を書いてから「採点する」を押してください。'; render(); return; }
-  if (!getKey()) { err = '採点にはAPIキーが必要です。下に入れてください(「答えを見る」はキーなしで使えます)。'; showKey = true; render(); return; }
+  if (!ans) { err = '英語を書いてから「添削する」を押してください。'; render(); return; }
+  if (!getKey()) { err = '添削にはAPIキーが必要です。下に入れてください(「答えを見る」はキーなしで使えます)。'; showKey = true; render(); return; }
   const q = byId.get(H.cur);
   busy = true; err = ''; render();
   try {
