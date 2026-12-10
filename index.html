@@ -154,7 +154,7 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .wastyle button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#12201f}
 #waOut{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 28px}
 .wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
-.wacard.res{animation:rise .3s ease-out}
+.wacard.wares{animation:rise .3s ease-out}
 .watop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
 .wanav{display:flex;gap:6px;flex:none}
 .wanav button{min-height:32px;font-size:12px;padding:0 10px}
@@ -187,6 +187,30 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .wafix li{border-top:1px dashed var(--line);padding:8px 0;font-size:14px;line-height:1.6}
 .wafix li b{font:600 15px var(--serif)}
 .wagood{background:var(--mintsoft);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.6;margin-top:12px}
+.wasec{font-weight:900;font-size:15px;color:var(--ink);margin:22px 0 8px;padding-top:14px;border-top:2px solid var(--line)}
+.wacard .wasec:first-child{margin-top:0;padding-top:0;border-top:0}
+.wasec small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px}
+.wagr{background:var(--bg);border-radius:12px;padding:10px 12px;margin:6px 0}
+.wagr b{font-size:14px;color:var(--mint)}
+.wagr p{margin:4px 0 0;font-size:14px;line-height:1.7}
+.wawd{list-style:none;margin:0;padding:0}
+.wawd li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.wawd li:first-child{border-top:0}
+.wawd b{font:600 17px var(--serif)}
+.wawd span{font-size:14px}
+.wawd small{display:block;font-size:13px;color:var(--sub);line-height:1.6;margin-top:2px}
+.wasay.sm{flex:none;width:34px;height:34px;min-height:34px;padding:0;border-radius:10px}
+.wasay.sm svg{width:16px;height:16px;margin:0}
+.tk{display:inline-block;font-size:11px;font-weight:900;background:var(--corsoft);color:var(--coral);border-radius:6px;padding:1px 6px;margin-right:8px}
+.wafix del{color:var(--coral)}
+.waqa{display:flex;flex-direction:column;gap:8px}
+.waqa .qu,.waqa .qa{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.waqa .qu{align-self:flex-end;background:var(--band);color:var(--bandink);border-bottom-right-radius:5px}
+.waqa .qa{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:5px}
+.waqa .typing{display:inline-flex;gap:5px}
+.waqin{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.waqin textarea{flex:1;min-height:48px;resize:vertical;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font:15px/1.5 var(--ja)}
+.waqin button{flex:none;min-height:48px;border-radius:14px;padding:0 16px}
 .waold{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0;min-height:0}
 .waold span{display:block;font-size:12px;color:var(--sub);font-weight:500}
 .waold b{display:block;font:600 15px/1.4 var(--serif);color:var(--ink)}
@@ -987,7 +1011,7 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
 }
 }
 </script>
-<script>window.APPV = 'v17 (12/10)';</script>
+<script>window.APPV = 'v18 (12/10)';</script>
 <script src="cal.js"></script>
 <script src="words.js"></script>
 <script src="grammar.js"></script>
