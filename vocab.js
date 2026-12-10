@@ -394,6 +394,7 @@ function openSettings() {
     ${tg('ls.word', '単語も読む')}${tg('ls.ja', '日本語訳も読む')}${tg('ls.twice', '英文を2回読む')}${tg('ls.loop', '最後まで行ったらくり返す')}${tg('ls.showEn', '英文を表示', 'オフにすると英文をぼかして聞き取りに集中')}${tg('ls.showJa', '訳を表示')}
     <div class="sh">ホーム画面のアイコン</div>
     ${tg('icon', 'アイコンに連続日数を表示', 'ホーム画面に追加したアプリのアイコンに赤い数字で表示(iOS 16.4以降・通知の許可が必要、通知は送りません)')}
+    <p class="muted" style="font-size:12px;margin:18px 0 0;text-align:center">アプリの版：${window.APPV || '?'}</p>
   </div>`;
   const get = k => k.startsWith('ls.') ? !!lsSet()[k.slice(3)] : !!S.set[k];
   const paint = () => {

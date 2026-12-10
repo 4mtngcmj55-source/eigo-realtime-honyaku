@@ -773,7 +773,14 @@ async function prepare() {
       // マイクの許可を先にもらう
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         try {
-          const s = await navigator.mediaDevices.getUserMedia({audio: true});
+          let s;
+          try { s = await navigator.mediaDevices.getUserMedia({audio: true}); }
+          catch (e1) {
+            // 消音モード用の音の設定が残っているとマイクが拒否されるので、外してもう一度だけ試す
+            if (e1.name !== 'NotAllowedError' || !navigator.audioSession) throw e1;
+            try { navigator.audioSession.type = 'auto'; } catch {}
+            s = await navigator.mediaDevices.getUserMedia({audio: true});
+          }
           s.getTracks().forEach(t => t.stop());
         } catch (e) {
           if (e.name === 'NotAllowedError') throw new Error('マイクの使用が許可されていません。\niPhone: 設定 → アプリ → Safari → マイク を「確認」か「許可」にして、このページを開き直してください。');
@@ -966,9 +973,16 @@ $('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 // ネット上(https)で開いたときだけ、すぐ開けるよう画面を保存する
-if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+  // 新しい版が入ったら、1回だけ自動で読み込み直して最新にする
+  const had = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
+}
 }
 </script>
+<script>window.APPV = 'v15 (12/10)';</script>
 <script src="cal.js"></script>
 <script src="words.js"></script>
 <script src="grammar.js"></script>
