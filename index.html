@@ -155,7 +155,10 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 #waOut{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 28px}
 .wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
 .wacard.res{animation:rise .3s ease-out}
-.watop{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub)}
+.watop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.wanav{display:flex;gap:6px;flex:none}
+.wanav button{min-height:32px;font-size:12px;padding:0 10px}
+.wanav button:disabled{opacity:.4}
 .waq{font:600 20px/1.7 var(--ja);margin:8px 0 10px}
 .wahint{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .wahint button{min-height:34px;border-radius:99px;font-size:13px;padding:0 14px}
@@ -750,6 +753,7 @@ async function cloudTranslate(text) {
 const translate = text => MODE === 'local' ? translator.translate(text) : cloudTranslate(text);
 
 async function prepare() {
+  if (window.AUDIO) AUDIO.mic(true);   // マイクを使えるようにする(消音モード用の設定を一時的に外す)
   if (!MODE) {
     status('このブラウザは音声認識に対応していません。iPhoneはSafari、PCは最新のGoogle Chromeで開いてください。', 'err');
     return;
@@ -772,7 +776,8 @@ async function prepare() {
           const s = await navigator.mediaDevices.getUserMedia({audio: true});
           s.getTracks().forEach(t => t.stop());
         } catch (e) {
-          throw new Error('マイクの使用が許可されていません。\niPhone: 設定 → アプリ → Safari → マイク を「許可」にしてください。');
+          if (e.name === 'NotAllowedError') throw new Error('マイクの使用が許可されていません。\niPhone: 設定 → アプリ → Safari → マイク を「確認」か「許可」にして、このページを開き直してください。');
+          throw new Error('マイクを使い始められませんでした(' + e.name + ')。\n他のアプリが通話・録音でマイクを使っていないか確認して、もう一度「1. 準備」を押してください。');
         }
       }
       status('翻訳サービスを確認中…');
@@ -892,6 +897,7 @@ function begin(gen) {
 
 async function start() {
   $('go').disabled = true;
+  if (window.AUDIO) AUDIO.mic(true);
   try {
     if ($('src').value === 'pc') {
       stream = await navigator.mediaDevices.getDisplayMedia({video: true, audio: true});
@@ -916,6 +922,7 @@ function stop() {
   if (rec) { try { rec.stop(); } catch {} rec = null; }
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = track = null;
+  if (window.AUDIO) AUDIO.mic(false);
   $('src').disabled = false;
   $('go').textContent = '2. 開始'; $('go').classList.remove('stop');
   status('停止しました。');

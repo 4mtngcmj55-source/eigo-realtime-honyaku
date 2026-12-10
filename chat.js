@@ -275,7 +275,7 @@ $('coKeyB').onclick = () => { showKey = !showKey; render(); if (showKey) log.scr
 // ---------- 音声入力 ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
-function stopMic() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch {} } $('coMic').classList.remove('on'); }
+function stopMic() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch {} } $('coMic').classList.remove('on'); if (window.AUDIO) AUDIO.mic(false); }
 $('coMic').onclick = () => {
   if (rec) { rec.stop(); return; }
   if (busy || needKey()) return;
@@ -292,11 +292,12 @@ $('coMic').onclick = () => {
   };
   r.onerror = e => { failed = e.error; };
   r.onend = () => {
-    const mine = rec === r; rec = null; $('coMic').classList.remove('on');
+    const mine = rec === r; rec = null; $('coMic').classList.remove('on'); if (window.AUDIO) AUDIO.mic(false);
     if (failed === 'not-allowed' || failed === 'service-not-allowed') { err = 'マイクが使えません。iPhone: 設定 → アプリ → Safari → マイク を「許可」にしてください。'; render(); return; }
     if (mine && said) send();
   };
-  try { r.start(); $('coMic').classList.add('on'); } catch { rec = null; }
+  if (window.AUDIO) AUDIO.mic(true);
+  try { r.start(); $('coMic').classList.add('on'); } catch { rec = null; if (window.AUDIO) AUDIO.mic(false); }
 };
 
 document.addEventListener('tabchange', e => {

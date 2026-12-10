@@ -22,7 +22,7 @@ W.forEach((r, i) => {
 const byId = new Map(Q.map(q => [q.id, q]));
 const PTS = lv => [...new Set(Q.filter(q => String(q.lv) === lv && q.pt).map(q => q.pt))];
 
-const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: []});
+const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: [], back: [], fwd: []});
 let H = blank();
 try { const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if (v && typeof v === 'object') H = Object.assign(blank(), v); } catch {}
 const save = () => { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch {} };
@@ -163,7 +163,7 @@ function render() {
   const hintHTML = q.pt ? `<span class="hw"><b>${esc(q.pt)}</b>：${esc(q.tip)}</span>` : `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>`;
   h += `<div class="wacard">
     ${pts ? `<select id="waPt" class="wapt" aria-label="文法の項目"><option value="">すべての文法項目(${pts.length})</option>${pts.map(p => `<option${p === cpt ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
-    <div class="watop"><span>${LVN[H.lv]}・${q.pt ? esc(q.pt) : q.id[0] === 'e' ? '入試レベル' : '例文'}</span><button class="back" id="waSkip" style="min-height:32px;font-size:12px">別の問題</button></div>
+    <div class="watop"><span>${LVN[q.lv] || ''}・${q.pt ? esc(q.pt) : q.id[0] === 'e' ? '入試レベル' : '例文'}</span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
     <div class="waq">${esc(q.ja)}</div>
     <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     <textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>
@@ -199,11 +199,12 @@ function bind() {
   const inp = $('waIn');
   if (inp) inp.oninput = () => { draft = inp.value; };
   if ($('waHint')) $('waHint').onclick = () => { hint = true; render(); $('waIn').focus({preventScroll: true}); };
-  if ($('waSkip')) $('waSkip').onclick = next;
+  if ($('waSkip')) $('waSkip').onclick = () => next();
+  if ($('waPrev')) $('waPrev').onclick = prev;
   if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; if (st.ans) CAL.bump('s'); err = ''; render(); };
-  if ($('waPt')) $('waPt').onchange = () => { H.pt = H.pt || {}; H.pt[H.lv] = $('waPt').value; next(); };
+  if ($('waPt')) $('waPt').onchange = () => { H.pt = H.pt || {}; H.pt[H.lv] = $('waPt').value; next(true); };
   if ($('waGo')) $('waGo').onclick = go;
-  if ($('waNext')) $('waNext').onclick = next;
+  if ($('waNext')) $('waNext').onclick = () => next();
   if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); $('waIn').focus(); };
   if ($('waClr')) $('waClr').onclick = () => { if (confirm('これまでの答案を消しますか？(平均点もリセットされます)')) { H.list = []; H.n = 0; H.sum = 0; save(); render(); } };
   o.querySelectorAll('.waold').forEach(b => b.onclick = () => {
@@ -214,7 +215,20 @@ function bind() {
   if ($('waKey')) $('waKey').oninput = () => { const k = $('waKey').value.trim(); if (k.startsWith('sk-ant-')) setKey(k); };
   if ($('waKeyClose')) $('waKeyClose').onclick = () => { showKey = false; render(); };
 }
-function next() { H.cur = nextQ(); save(); st = null; err = ''; hint = false; draft = ''; render(); window.scrollTo({top: 0}); }
+// 前の問題に戻れるように、解いた問題を書きかけ・採点結果ごと覚えておく(最大30問)
+const snap = () => ({id: H.cur, st, draft, hint});
+function show(x) { H.cur = x.id; st = x.st || null; draft = x.draft || ''; hint = !!x.hint; err = ''; save(); render(); window.scrollTo({top: 0}); }
+function next(fresh) {
+  if (H.cur) H.back = [...H.back, snap()].slice(-30);
+  if (fresh) H.fwd = [];
+  if (H.fwd.length) { show(H.fwd.pop()); return; }
+  show({id: nextQ()});
+}
+function prev() {
+  if (!H.back.length) return;
+  H.fwd = [...H.fwd, snap()];
+  show(H.back.pop());
+}
 async function go() {
   const ans = draft.trim();
   if (busy) return;
@@ -233,6 +247,6 @@ async function go() {
   busy = false; render();
 }
 $('waStat').onclick = () => CAL.open();
-$('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { if (H.lv === b.dataset.l) return; H.lv = b.dataset.l; next(); });
+$('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { if (H.lv === b.dataset.l) return; H.lv = b.dataset.l; next(true); });
 render();
 }

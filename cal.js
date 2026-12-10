@@ -4,7 +4,10 @@
 {
 // ---------- 消音モード ----------
 // iPhoneの消音スイッチ(サイレント)がオンのときは、このページの効果音を鳴らさない(iOS 16.4以降のSafari)
-try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {}
+// ただし ambient のままだとマイクが使えないので、マイクを使う間だけ通常(auto)に戻す
+const setAS = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch {} };
+setAS('ambient');
+window.AUDIO = {mic(on) { setAS(on ? 'auto' : 'ambient'); }};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
