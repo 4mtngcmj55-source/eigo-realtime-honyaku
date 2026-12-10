@@ -1,18 +1,47 @@
-// 和英(日本語→英語)。Claude で訳す。APIキーと履歴はこの端末の localStorage にだけ保存する。
+// 和英(日本語→英語を自分で書く練習)。問題と模範解答はアプリ内のデータから出す。
+// Claude(API)を使うのは「採点する」を押したときだけ。キーと記録はこの端末の localStorage にだけ保存する。
 'use strict';
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MODEL = 'claude-haiku-5-5';
-const HKEY = 'wae1';
-const STYLES = [['normal', 'ふつう', 'natural, neutral everyday English'], ['casual', 'くだけた', 'casual English you would use with friends'], ['polite', 'ていねい', 'polite English suitable for teachers, customers or emails'], ['exam', '英作文', 'clear, correct English for a university entrance exam essay, using vocabulary a high school student knows']];
+const HKEY = 'wae2';
 
-let H = {style: 'normal', list: []};
-try { const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if (v && typeof v === 'object') H = Object.assign(H, v); } catch {}
-if (!Array.isArray(H.list)) H.list = [];
+// ---------- 問題 ----------
+// 単語ごとに2問:例文(短め)と受験問題の英文。和訳を見て英語を書く。
+const W = window.WORDS || [], EX = window.EXAM || [];
+const Q = [];
+W.forEach((r, i) => {
+  const lv = i < 400 ? 1 : i < 800 ? 2 : 3;
+  if (r[4] && r[5]) Q.push({id: 'x' + i, i, lv, ja: r[5], en: r[4].replace(/\*/g, '')});
+  const e = EX[i];
+  if (e) Q.push({id: 'e' + i, i, lv, ja: e[3], en: e[0].replace('( )', e[1])});
+});
+const byId = new Map(Q.map(q => [q.id, q]));
+
+const blank = () => ({lv: '1', cur: null, seen: [], n: 0, sum: 0, list: []});
+let H = blank();
+try { const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if (v && typeof v === 'object') H = Object.assign(blank(), v); } catch {}
 const save = () => { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch {} };
 const getKey = () => { try { return localStorage.getItem('ckey') || ''; } catch { return ''; } };
 const setKey = k => { try { localStorage.setItem('ckey', k); } catch {} };
+function knownSet() {
+  try { const p = (JSON.parse(localStorage.getItem('vocab1') || '{}').p) || {}; return new Set(Object.keys(p).filter(k => p[k] && p[k].s === 2)); } catch { return new Set(); }
+}
+function pool() {
+  if (H.lv === 'k') { const k = knownSet(); return Q.filter(q => k.has(W[q.i][0])); }
+  return Q.filter(q => String(q.lv) === H.lv);
+}
+function nextQ() {
+  const p = pool();
+  if (!p.length) return null;
+  const seen = new Set(H.seen);
+  const fresh = p.filter(q => !seen.has(q.id));
+  const from = fresh.length ? fresh : p;
+  const q = from[Math.random() * from.length | 0];
+  H.seen = [...H.seen.filter(x => x !== q.id), q.id].slice(-300);
+  return q.id;
+}
 
 // ---------- 読み上げ ----------
 let voice = null;
@@ -22,40 +51,36 @@ function pickVoice() {
   voice = en.find(v => /Samantha|Google US English|Aria|Jenny|Ava|Allison/i.test(v.name)) || en[0] || vs.find(v => /^en/i.test(v.lang)) || null;
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
-function say(text, slow) {
+function say(text) {
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; if (voice) u.voice = voice;
-  u.rate = slow ? 0.65 : 0.95;
+  u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = 0.9;
   speechSynthesis.speak(u);
 }
 
-// ---------- Claude ----------
+// ---------- 採点(ここだけAPIを使う) ----------
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['en', 'back', 'alts', 'points'],
+  required: ['score', 'corrected', 'fixes', 'good'],
   properties: {
-    en: {type: 'string', description: 'The best English translation of the Japanese text.'},
-    back: {type: 'string', description: 'A literal Japanese back-translation of en, so the learner can check the meaning.'},
-    alts: {type: 'array', description: '2 other natural ways to say it (different tone or structure).', items: {
-      type: 'object', additionalProperties: false, required: ['en', 'note'],
-      properties: {en: {type: 'string'}, note: {type: 'string', description: 'In Japanese, one short phrase about the nuance or when to use it.'}}}},
-    points: {type: 'array', items: {type: 'string'}, description: '1-3 short learning points in Japanese: key words or grammar used in en, written as 「English」= 日本語 explanation.'}
+    score: {type: 'integer', description: '0-10.'},
+    corrected: {type: 'string', description: "The learner's answer with the fewest changes needed to make it correct and natural. Same as the learner's answer if it is already correct."},
+    fixes: {type: 'array', description: 'One item per change made in corrected. Empty if none.', items: {
+      type: 'object', additionalProperties: false, required: ['from', 'to', 'why'],
+      properties: {from: {type: 'string', description: 'The learner\'s words (empty if something was added).'}, to: {type: 'string', description: 'The corrected words (empty if removed).'}, why: {type: 'string', description: 'Short reason in Japanese (1 sentence).'}}}},
+    good: {type: 'string', description: 'One short sentence in Japanese: what the learner did well, or an encouraging tip if the answer was weak.'}
   }
 };
-function system(style) {
-  const s = STYLES.find(x => x[0] === style) || STYLES[0];
-  return [
-    'You translate Japanese into English for a Japanese high school student who is learning English.',
-    'Style: ' + s[2] + '.',
-    'Translate the meaning naturally, not word by word. Fill in subjects that Japanese omits.',
-    'If the input is already English, treat it as English the learner wrote: put a corrected, natural version in en and explain the fixes in points.',
-    'The input may come from speech recognition, so guess misrecognized words from context.',
-    'Keep everything appropriate for a high school student.'
-  ].join('\n');
-}
-async function translate(ja, style) {
+const SYSTEM = [
+  'You grade Japanese-to-English translation answers written by a Japanese high school student preparing for university entrance exams.',
+  'You get the Japanese sentence, a model answer, and the learner\'s English. The model answer is only one possible answer: any English that correctly conveys the meaning with correct grammar deserves full marks.',
+  'Scoring (0-10): 10 = correct and natural. 8-9 = meaning fully conveyed with one small slip (article, plural, spelling of one word, preposition). 5-7 = meaning mostly conveyed but with several grammar errors or a missing detail. 1-4 = important parts of the meaning are missing or wrong. 0 = blank, unrelated, or not English.',
+  'Ignore capitalization at the start and missing final punctuation. Do not lower the score for choosing different but correct words or structures.',
+  'In corrected, keep the learner\'s own words and structure and change as little as possible. Do not rewrite it into the model answer.',
+  'Write every explanation in simple, kind Japanese.'
+].join('\n');
+async function grade(q, ans) {
   const key = getKey();
   if (!key) throw new Error('APIキーが入っていません。');
   const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -63,9 +88,10 @@ async function translate(ja, style) {
     headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21',
       'anthropic-dangerous-direct-browser-access': 'true'},
     body: JSON.stringify({
-      model: MODEL, max_tokens: 1200, thinking: {type: 'disabled'},
+      model: MODEL, max_tokens: 1000, thinking: {type: 'disabled'},
       output_config: {format: {type: 'json_schema', schema: SCHEMA}},
-      system: system(style), messages: [{role: 'user', content: ja}]
+      system: SYSTEM,
+      messages: [{role: 'user', content: `Japanese: ${q.ja}\nModel answer: ${q.en}\nLearner's answer: ${ans}`}]
     })
   });
   const j = await res.json().catch(() => ({}));
@@ -76,94 +102,124 @@ async function translate(ja, style) {
     if (res.status === 429 || res.status === 529) throw new Error('混み合っています。少し待ってからもう一度押してください。');
     throw new Error(m);
   }
-  if (j.stop_reason === 'refusal') throw new Error('この内容は訳せませんでした。');
+  if (j.stop_reason === 'refusal') throw new Error('採点できませんでした。');
   const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
   let o;
   try { o = JSON.parse(text); } catch { throw new Error('結果を読み取れませんでした。もう一度押してください。'); }
-  if (!o.en) throw new Error('結果が空でした。');
+  o.score = Math.max(0, Math.min(10, Math.round(Number(o.score) || 0)));
   return o;
+}
+
+// あなたの答え → 直した答え を単語ごとに比べて、消した所と足した所に色をつける
+function diff(a, b) {
+  const x = a.split(/\s+/).filter(Boolean), y = b.split(/\s+/).filter(Boolean);
+  // 文頭の大文字・文末の記号のちがいは同じとみなす
+  const nz = t => t.toLowerCase().replace(/[.,!?;:"]+$/, '');
+  const eq = (i, j) => nz(x[i]) === nz(y[j]);
+  const n = x.length, m = y.length, L = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = eq(i, j) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && eq(i, j)) { out.push(esc(y[j])); i++; j++; }
+    else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) { out.push('<del>' + esc(x[i]) + '</del>'); i++; }
+    else { out.push('<ins>' + esc(y[j]) + '</ins>'); j++; }
+  }
+  return out.join(' ');
 }
 
 // ---------- 画面 ----------
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-let busy = false, err = '', cur = null, showKey = false;
-function card(r) {
-  return `<div class="wacard"><div class="waja">${esc(r.ja)}</div>
-    <div class="waen">${esc(r.en)}</div>
-    <div class="bact"><button data-say="${esc(r.en)}">${SPK}聞く</button><button data-slow="${esc(r.en)}">${SPK}ゆっくり</button><button data-copy="${esc(r.en)}">コピー</button></div>
-    ${r.back ? `<div class="waback">意味の確認：${esc(r.back)}</div>` : ''}
-    ${(r.alts || []).length ? '<div class="walb">ほかの言い方</div>' + r.alts.map(a => `<div class="waalt"><button class="wasay" data-say="${esc(a.en)}" aria-label="読み上げ">${SPK}</button><div><b>${esc(a.en)}</b><small>${esc(a.note)}</small></div></div>`).join('') : ''}
-    ${(r.points || []).length ? '<div class="walb">ポイント</div><ul class="wapt">' + r.points.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : ''}
-  </div>`;
-}
-function render() {
-  $('waStyle').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === H.style)));
-  $('waGo').disabled = busy;
-  $('waGo').textContent = busy ? '翻訳中…' : '英語にする';
-  let h = '';
-  if (showKey || !getKey()) h += `<div class="cokey"><b>Claude の APIキー</b>
+const LVN = {1: '基礎', 2: '標準', 3: '発展', k: '覚えた語'};
+let busy = false, err = '', showKey = false, hint = false, draft = '';
+// st: 書いている途中 / 'model' 模範解答だけ見た / 'graded' 採点済み
+let st = null;
+const verdict = s => s >= 10 ? ['正解！', 'var(--mint)'] : s >= 8 ? ['ほぼ正解', 'var(--mint)'] : s >= 5 ? ['おしい', 'var(--ink)'] : ['もう一歩', 'var(--coral)'];
+function keyBox() {
+  return `<div class="cokey"><b>採点に使う Claude の APIキー</b>
     <input id="waKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(getKey())}">
     <div class="row"><button class="pri" id="waKeySave">保存</button>${getKey() ? '<button id="waKeyClose">閉じる</button>' : ''}</div>
-    <p>翻訳・英会話タブと共通のキーです。キーはこのスマホの中だけに保存され、翻訳のときAnthropicにだけ送られます。</p></div>`;
+    <p>翻訳・英会話タブと共通のキーです。APIを使うのは「採点する」を押したときだけで、問題と模範解答はキーなしで使えます。</p></div>`;
+}
+function render() {
+  $('waLv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === H.lv)));
+  $('waStat').textContent = H.n ? `採点 ${H.n}回・平均 ${(H.sum / H.n).toFixed(1)}点` : '10点満点で採点';
+  if (!H.cur || !byId.has(H.cur)) { H.cur = nextQ(); st = null; save(); }
+  const q = byId.get(H.cur);
+  let h = '';
+  if (!q) {
+    h = `<div class="wacard"><p>${H.lv === 'k' ? 'まだ「覚えた」単語がありません。単語タブで覚えると、その単語を使う問題が出ます。' : '問題がありません。'}</p></div>`;
+    $('waOut').innerHTML = h; bind(); return;
+  }
+  const w = W[q.i];
+  const done = st && st.mode;
+  h += `<div class="wacard">
+    <div class="watop"><span>${LVN[H.lv]}・${q.id[0] === 'e' ? '入試レベル' : '例文'}</span><button class="back" id="waSkip" style="min-height:32px;font-size:12px">別の問題</button></div>
+    <div class="waq">${esc(q.ja)}</div>
+    <div class="wahint">${hint || done ? `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>` : '<button id="waHint">ヒント(使う単語)</button>'}</div>
+    <textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>
+    ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? '採点中…' : '採点する'}</button></div>`}
+  </div>`;
   if (err) h += `<div class="waerr">${esc(err)}</div>`;
-  if (cur) h += card(cur);
-  const past = H.list.filter(r => r !== cur);
-  if (past.length) h += '<div class="walb wahist">これまでの和英<button id="waClr">消す</button></div>' + past.map((r, i) => `<button class="waold" data-i="${H.list.indexOf(r)}"><span>${esc(r.ja)}</span><b>${esc(r.en)}</b></button>`).join('');
-  else if (!cur && getKey()) h += '<p class="wanone">日本語を入力するか、マイクで話して「英語にする」を押してください。<br>英語を入れると、自然な英語に直してくれます。</p>';
+  if (showKey || (err && !getKey())) h += keyBox();
+  if (done) {
+    h += '<div class="wacard">';
+    if (st.mode === 'graded') {
+      const g = st.g, [vd, c] = verdict(g.score), same = g.corrected.trim() === st.ans.trim();
+      h += `<div class="wasc"><span class="num">${g.score}<small> / 10</small></span><span class="vd" style="color:${c}">${vd}</span></div>
+        <div class="walb">${same ? 'あなたの答え' : 'あなたの答えを直すと'}</div>
+        <div class="waen wadiff" lang="en"><span>${same ? esc(st.ans) : diff(st.ans, g.corrected)}</span><button class="wasay" data-say="${esc(g.corrected)}" aria-label="読み上げ">${SPK}</button></div>
+        ${g.fixes.length ? '<ul class="wafix">' + g.fixes.map(f => `<li><b lang="en">${esc(f.from || '(なし)')} → ${esc(f.to || '(削除)')}</b><br>${esc(f.why)}</li>`).join('') + '</ul>' : ''}
+        ${g.good ? `<div class="wagood">${esc(g.good)}</div>` : ''}`;
+    } else if (st.ans) {
+      h += `<div class="walb">あなたの答え(採点なし)</div><div class="wamine" lang="en">${esc(st.ans)}</div>`;
+    }
+    h += `<div class="walb">模範解答</div>
+      <div class="waen" lang="en"><span>${esc(q.en)}</span><button class="wasay" data-say="${esc(q.en)}" aria-label="読み上げ">${SPK}</button></div>
+      <p class="wanote">模範解答は一例です。意味が合っていて文法が正しければ、ほかの書き方でも正解です。</p>
+      <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext">次の問題</button></div></div>`;
+  }
+  if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}<i>${r.s}点</i></span><b>${esc(r.c)}</b></button>`).join('');
+  else if (!done) h += '<p class="wanote">日本語の文を英語で書いて「採点する」を押すと、AIが10点満点で採点して、どこをどう直せばいいか教えてくれます。<br>「答えを見る」はAPIを使わずに模範解答を表示します。</p>';
   $('waOut').innerHTML = h;
   bind();
 }
 function bind() {
   const o = $('waOut');
-  o.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say, false));
-  o.querySelectorAll('[data-slow]').forEach(b => b.onclick = () => say(b.dataset.slow, true));
-  o.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'コピーしました'; } catch { b.textContent = 'コピーできませんでした'; }
+  o.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  const inp = $('waIn');
+  if (inp) inp.oninput = () => { draft = inp.value; };
+  if ($('waHint')) $('waHint').onclick = () => { hint = true; render(); $('waIn').focus({preventScroll: true}); };
+  if ($('waSkip')) $('waSkip').onclick = next;
+  if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; err = ''; render(); };
+  if ($('waGo')) $('waGo').onclick = go;
+  if ($('waNext')) $('waNext').onclick = next;
+  if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); $('waIn').focus(); };
+  if ($('waClr')) $('waClr').onclick = () => { if (confirm('これまでの答案を消しますか？(平均点もリセットされます)')) { H.list = []; H.n = 0; H.sum = 0; save(); render(); } };
+  o.querySelectorAll('.waold').forEach(b => b.onclick = () => {
+    const r = H.list[Number(b.dataset.k)];
+    alert(`${r.ja}\n\nあなたの答え：${r.a}\n直した答え：${r.c}\n模範解答：${r.m}`);
   });
-  o.querySelectorAll('.waold').forEach(b => b.onclick = () => { cur = H.list[Number(b.dataset.i)]; render(); window.scrollTo({top: 0, behavior: 'smooth'}); });
-  if ($('waClr')) $('waClr').onclick = () => { if (confirm('和英の履歴を消しますか？')) { H.list = cur ? [cur] : []; save(); render(); } };
   if ($('waKeySave')) $('waKeySave').onclick = () => { const k = $('waKey').value.trim(); if (!k) return; setKey(k); showKey = false; err = ''; render(); };
   if ($('waKey')) $('waKey').oninput = () => { const k = $('waKey').value.trim(); if (k.startsWith('sk-ant-')) setKey(k); };
   if ($('waKeyClose')) $('waKeyClose').onclick = () => { showKey = false; render(); };
 }
+function next() { H.cur = nextQ(); save(); st = null; err = ''; hint = false; draft = ''; render(); window.scrollTo({top: 0}); }
 async function go() {
-  const ja = $('waIn').value.trim();
-  if (!ja || busy) return;
-  if ($('waKey') && $('waKey').value.trim()) setKey($('waKey').value.trim());
-  if (!getKey()) { err = 'まずAPIキーを入れてください。'; render(); return; }
-  stopMic();
+  const ans = draft.trim();
+  if (busy) return;
+  if (!ans) { err = '英語を書いてから「採点する」を押してください。'; render(); return; }
+  if (!getKey()) { err = '採点にはAPIキーが必要です。下に入れてください(「答えを見る」はキーなしで使えます)。'; showKey = true; render(); return; }
+  const q = byId.get(H.cur);
   busy = true; err = ''; render();
   try {
-    const r = await translate(ja.slice(0, 1000), H.style);
-    cur = {ja, en: r.en, back: r.back, alts: (r.alts || []).slice(0, 3), points: (r.points || []).slice(0, 3), s: H.style};
-    H.list = [cur, ...H.list.filter(x => x.ja !== ja || x.s !== H.style)].slice(0, 40);
+    const g = await grade(q, ans.slice(0, 600));
+    st = {mode: 'graded', ans, g};
+    H.n++; H.sum += g.score;
+    H.list = [{ja: q.ja, a: ans, c: g.corrected, m: q.en, s: g.score}, ...H.list].slice(0, 50);
     save();
-    say(cur.en, false);
   } catch (e) { err = e.message || String(e); }
   busy = false; render();
 }
-$('waGo').onclick = go;
-$('waIn').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) go(); });
-$('waStyle').querySelectorAll('button').forEach(b => b.onclick = () => { H.style = b.dataset.s; save(); render(); });
-$('waKeyB').onclick = () => { showKey = !showKey; render(); };
-$('waClear').onclick = () => { $('waIn').value = ''; $('waIn').focus(); };
-
-// ---------- マイク(日本語) ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null;
-function stopMic() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch {} } $('waMic').classList.remove('on'); }
-$('waMic').onclick = () => {
-  if (rec) { stopMic(); return; }
-  if (!SR) { err = 'このブラウザは音声入力に対応していません。Safariで開いてください。'; render(); return; }
-  const r = new SR(); rec = r;
-  r.lang = 'ja-JP'; r.interimResults = true; r.continuous = false;
-  const base = $('waIn').value ? $('waIn').value.trim() + ' ' : '';
-  r.onresult = e => { let t = ''; for (const x of e.results) t += x[0].transcript; $('waIn').value = base + t; };
-  r.onerror = e => { if (e.error === 'not-allowed') { err = 'マイクの使用が許可されていません。設定アプリで許可してください。'; render(); } };
-  r.onend = () => { if (rec === r) stopMic(); };
-  $('waMic').classList.add('on');
-  try { r.start(); } catch { stopMic(); }
-};
-document.addEventListener('tabchange', e => { if (e.detail !== 'vWa') stopMic(); });
+$('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { if (H.lv === b.dataset.l) return; H.lv = b.dataset.l; next(); });
 render();
 }

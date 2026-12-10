@@ -92,34 +92,45 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 #log:has(.row) .empty{display:none}
 
 /* ---- 和英 ---- */
-.wabox{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 0}
 .wastyle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
 .wastyle button{min-height:40px;padding:0 2px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--bandink)}
 .wastyle button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#12201f}
-#waIn{width:100%;min-height:110px;resize:vertical;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:14px 16px;font:17px/1.6 var(--ja)}
+#waOut{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 28px}
+.wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;animation:rise .3s ease-out}
+.watop{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub)}
+.waq{font:600 20px/1.7 var(--ja);margin:8px 0 10px}
+.wahint{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wahint button{min-height:34px;border-radius:99px;font-size:13px;padding:0 14px}
+.wahint .hw{font-size:14px;background:var(--mintsoft);border-radius:10px;padding:4px 10px}
+.wahint .hw b{font:600 16px var(--serif)}
+#waIn{width:100%;min-height:110px;resize:vertical;border-radius:16px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;font:18px/1.55 var(--serif);margin-top:12px}
+#waIn:disabled{opacity:.75}
 .waact{display:flex;gap:8px;margin-top:10px}
 .waact button{min-height:52px;border-radius:16px}
-.waact .pri{flex:1;font-size:17px}
-#waMic{width:56px;padding:0}#waMic svg{width:22px;height:22px;margin:0}
-#waMic.on{background:var(--coral);border-color:var(--coral);color:#fff;animation:pulse 1.2s infinite}
-#waOut{max-width:760px;margin:0 auto;padding:6px max(4vw,16px) 24px}
-.wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0;animation:rise .3s ease-out}
-.waja{font-size:14px;color:var(--sub);line-height:1.6}
-.waen{font:600 23px/1.45 var(--serif);margin:6px 0 4px;overflow-wrap:anywhere}
-.waback{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.6}
+.waact .pri,.waact .hot{flex:1;font-size:17px}
+.wasc{display:flex;align-items:baseline;gap:10px}
+.wasc .num{font-size:44px;font-weight:800;line-height:1}
+.wasc .num small{font-size:16px;color:var(--sub);font-weight:600}
+.wasc .vd{font-weight:900;font-size:18px}
 .walb{font-weight:900;font-size:12px;color:var(--mint);margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center}
 .walb button{min-height:30px;font-size:12px;border-radius:99px;padding:0 12px}
-.waalt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
-.waalt .wasay{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px}
-.waalt .wasay svg{width:18px;height:18px;margin:0}
-.waalt b{display:block;font:600 17px/1.45 var(--serif)}
-.waalt small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
-.wapt{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.waen{font:600 19px/1.55 var(--serif);overflow-wrap:anywhere;display:flex;gap:8px;align-items:flex-start}
+.waen span{flex:1}
+.waen .wasay{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px}
+.waen .wasay svg{width:18px;height:18px;margin:0}
+.wadiff del{color:var(--coral);text-decoration:line-through;text-decoration-thickness:2px}
+.wadiff ins{color:var(--mint);text-decoration:none;background:var(--mintsoft);border-radius:4px;padding:0 2px}
+.wamine{font:17px/1.55 var(--serif);color:var(--sub);overflow-wrap:anywhere}
+.wafix{margin:0;padding:0;list-style:none}
+.wafix li{border-top:1px dashed var(--line);padding:8px 0;font-size:14px;line-height:1.6}
+.wafix li b{font:600 15px var(--serif)}
+.wagood{background:var(--mintsoft);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.6;margin-top:12px}
 .waold{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0;min-height:0}
 .waold span{display:block;font-size:12px;color:var(--sub);font-weight:500}
 .waold b{display:block;font:600 15px/1.4 var(--serif);color:var(--ink)}
-.waerr{background:#fde8e4;color:#8a2a1a;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px}
-.wanone{text-align:center;color:var(--sub);font-size:14px;line-height:1.8;margin:24px 0}
+.waold i{font-style:normal;float:right;font-weight:900;color:var(--coral)}
+.waerr{background:var(--corsoft);color:var(--ink);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px}
+.wanote{color:var(--sub);font-size:13px;line-height:1.7;margin:10px 2px}
 
 /* ---- 英会話 ---- */
 #vCo{display:flex;flex-direction:column;height:calc(100dvh - var(--tabh) - env(safe-area-inset-bottom))}
@@ -446,18 +457,10 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <section id="vWa" class="view" hidden>
   <header class="band">
     <div class="in">
-      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>AIで日本語→英語</small></h1><button class="chip" id="waKeyB">APIキー</button></div>
-      <div class="wastyle" id="waStyle" role="group" aria-label="英語の雰囲気"><button data-s="normal">ふつう</button><button data-s="casual">くだけた</button><button data-s="polite">ていねい</button><button data-s="exam">英作文</button></div>
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>日本語を英語で書く練習</small></h1><span class="chip" id="waStat"></span></div>
+      <div class="wastyle" id="waLv" role="group" aria-label="出題の範囲"><button data-l="1">基礎</button><button data-l="2">標準</button><button data-l="3">発展</button><button data-l="k">覚えた語</button></div>
     </div>
   </header>
-  <div class="wabox">
-    <textarea id="waIn" placeholder="英語にしたい日本語を入力(マイクで話してもOK)" aria-label="日本語"></textarea>
-    <div class="waact">
-      <button id="waMic" aria-label="日本語で話して入力"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button>
-      <button id="waClear">消す</button>
-      <button class="pri" id="waGo">英語にする</button>
-    </div>
-  </div>
   <div id="waOut" aria-live="polite"></div>
 </section>
 
