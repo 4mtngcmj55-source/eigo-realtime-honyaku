@@ -70,16 +70,16 @@ const SCHEMA = {
   properties: {
     score: {type: 'integer', description: '0-10.'},
     corrected: {type: 'string', description: "The learner's answer with the fewest changes needed to make it correct and natural (spelling included). Same as the learner's answer if it is already correct."},
-    fixes: {type: 'array', description: 'Grammar, word-choice and word-order changes made in corrected (NOT spelling or typing slips; those go in typos). Empty if none.', items: {
+    fixes: {type: 'array', description: 'The most important grammar, word-choice and word-order changes made in corrected, at most 3 (NOT spelling or typing slips; those go in typos). Empty if none.', items: {
       type: 'object', additionalProperties: false, required: ['from', 'to', 'why'],
-      properties: {from: {type: 'string', description: 'The learner\'s words (empty if something was added).'}, to: {type: 'string', description: 'The corrected words (empty if removed).'}, why: {type: 'string', description: 'Short reason in Japanese (1-2 sentences).'}}}},
-    good: {type: 'string', description: 'One short sentence in Japanese: what the learner did well, or an encouraging tip if the answer was weak.'},
-    grammar: {type: 'array', description: '1-3 explanations of the grammar this sentence needs (the structures in the model answer, and any grammar the learner got wrong). For high school students.', items: {
+      properties: {from: {type: 'string', description: 'The learner\'s words (empty if something was added).'}, to: {type: 'string', description: 'The corrected words (empty if removed).'}, why: {type: 'string', description: 'Reason in Japanese, very short (max ~25 characters).'}}}},
+    good: {type: 'string', description: 'Very short praise in Japanese (max ~20 characters), or empty string.'},
+    grammar: {type: 'array', description: 'Only the 1 most important grammar point of this sentence (2 only if the learner got two different grammar points wrong).', items: {
       type: 'object', additionalProperties: false, required: ['title', 'text'],
-      properties: {title: {type: 'string', description: 'Grammar name in Japanese, e.g. 現在完了(継続).'}, text: {type: 'string', description: 'Clear explanation in Japanese (2-4 sentences), with the form and a short English example if useful.'}}}},
-    words: {type: 'array', description: '2-4 important words or phrases from the model answer or the corrected answer.', items: {
+      properties: {title: {type: 'string', description: 'Grammar name in Japanese, e.g. 現在完了(継続).'}, text: {type: 'string', description: 'The rule in Japanese in ONE short sentence (max ~40 characters), e.g. the form like have + 過去分詞.'}}}},
+    words: {type: 'array', description: 'At most 2 key words or phrases the learner should remember from this sentence (skip easy words). Empty if none.', items: {
       type: 'object', additionalProperties: false, required: ['en', 'ja', 'note'],
-      properties: {en: {type: 'string'}, ja: {type: 'string', description: 'Meaning in Japanese.'}, note: {type: 'string', description: 'Usage tip in Japanese (1 sentence): collocation, preposition, confusing similar words, etc.'}}}},
+      properties: {en: {type: 'string'}, ja: {type: 'string', description: 'Meaning in Japanese.'}, note: {type: 'string', description: 'Usage tip in Japanese, very short (max ~25 characters), or empty string.'}}}},
     typos: {type: 'array', description: "Spelling mistakes and typing slips in the learner's answer: wrong or missing letters (誤字), missing spaces, missing words that are clearly slips (脱字). Empty if none.", items: {
       type: 'object', additionalProperties: false, required: ['from', 'to', 'kind'],
       properties: {from: {type: 'string', description: 'Exactly what the learner wrote.'}, to: {type: 'string', description: 'Correct spelling.'}, kind: {type: 'string', enum: ['誤字', '脱字', 'スペース']}}}}
@@ -93,6 +93,7 @@ const SYSTEM = [
   'In corrected, keep the learner\'s own words and structure and change as little as possible. Do not rewrite it into the model answer.',
   'Put spelling mistakes and typing slips only in typos, and grammar or word-choice changes only in fixes.',
   'If a grammar point is given, the problem is grammar practice. Check carefully that the grammar point is used correctly (form, tense, word order), and explain that grammar point first in grammar. If the learner used a different but correct structure, do not lower the score, but mention the target structure in good.',
+  'Be brief: the whole feedback must fit in half a phone screen. Only the important points, no repetition between sections.',
   'Write every explanation in simple, kind Japanese.'
 ].join('\n');
 async function call(body) {
@@ -117,7 +118,7 @@ async function call(body) {
 }
 const ctx = (q, ans) => `Japanese: ${q.ja}\nModel answer: ${q.en}\n${q.pt ? `Grammar point being practiced: ${q.pt}(${q.tip})\n` : ''}Learner's answer: ${ans || '(not written)'}`;
 async function grade(q, ans) {
-  const text = await call({max_tokens: 2000, output_config: {format: {type: 'json_schema', schema: SCHEMA}}, system: SYSTEM,
+  const text = await call({max_tokens: 1200, output_config: {format: {type: 'json_schema', schema: SCHEMA}}, system: SYSTEM,
     messages: [{role: 'user', content: ctx(q, ans)}]});
   let o;
   try { o = JSON.parse(text); } catch { throw new Error('結果を読み取れませんでした。もう一度押してください。'); }
@@ -201,33 +202,28 @@ function render() {
     if (g) for (const k of ['fixes', 'grammar', 'words', 'typos']) g[k] = g[k] || [];
     // 1. 答え
     h += `<div class="wacard wares"><div class="wasec">① 答え</div>
-      <div class="waen" lang="en"><span>${esc(q.en)}</span><button class="wasay" data-say="${esc(q.en)}" aria-label="読み上げ">${SPK}</button></div>
-      <p class="wanote">これは一例です。意味が合っていて文法が正しければ、ほかの書き方でも正解です。</p>`;
+      <div class="waen" lang="en"><span>${esc(q.en)}</span><button class="wasay" data-say="${esc(q.en)}" aria-label="読み上げ">${SPK}</button></div>`;
     if (g) {
       const [vd, c] = verdict(g.score), same = g.corrected.trim() === st.ans.trim();
-      // 2. 添削
-      h += `<div class="wasec">② あなたの答えの添削</div>
-        <div class="wasc"><span class="vd" style="color:${c}">${vd}</span></div>
-        <div class="wamine" lang="en">${esc(st.ans)}</div>
-        ${same ? '<p class="wanote">直すところはありません。</p>' : `<div class="walb">直すと</div><div class="waen wadiff" lang="en"><span>${diff(st.ans, g.corrected)}</span><button class="wasay" data-say="${esc(g.corrected)}" aria-label="読み上げ">${SPK}</button></div>`}
-        ${g.fixes.length ? '<ul class="wafix">' + g.fixes.map(f => `<li><b lang="en">${esc(f.from || '(なし)')} → ${esc(f.to || '(削除)')}</b><br>${esc(f.why)}</li>`).join('') + '</ul>' : ''}
-        ${g.good ? `<div class="wagood">${esc(g.good)}</div>` : ''}`;
-      // 3. 文法の解説
-      if (g.grammar.length) h += '<div class="wasec">③ 文法の解説</div>' + g.grammar.map(x => `<div class="wagr"><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join('');
-      // 4. 単語の解説
-      if (g.words.length) h += '<div class="wasec">④ 単語の解説</div><ul class="wawd">' + g.words.map(x => `<li><button class="wasay sm" data-say="${esc(x.en)}" aria-label="読み上げ">${SPK}</button><div><b lang="en">${esc(x.en)}</b> <span>${esc(x.ja)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</div></li>`).join('') + '</ul>';
-      // 5. 誤字脱字
-      h += '<div class="wasec">⑤ 誤字・脱字</div>' + (g.typos.length ? '<ul class="wafix">' + g.typos.map(x => `<li><span class="tk">${esc(x.kind)}</span><b lang="en"><del>${esc(x.from || '(なし)')}</del> → ${esc(x.to)}</b></li>`).join('') + '</ul>' : '<p class="wanote">誤字・脱字はありませんでした ✓</p>');
+      // 2. 添削(直した文と、大事な直しだけ)
+      h += `<div class="wasec">② 添削 <span class="vd" style="color:${c}">${vd}</span></div>
+        ${same ? `<div class="wamine" lang="en">${esc(st.ans)}</div><p class="wanote">直すところはありません ✓${g.good ? ' ' + esc(g.good) : ''}</p>` : `<div class="waen wadiff sm" lang="en"><span>${diff(st.ans, g.corrected)}</span><button class="wasay sm" data-say="${esc(g.corrected)}" aria-label="読み上げ">${SPK}</button></div>`}
+        ${g.fixes.length ? '<ul class="wapts">' + g.fixes.slice(0, 3).map(f => `<li><b lang="en">${esc(f.from || '＋')} → ${esc(f.to || '(削除)')}</b>：${esc(f.why)}</li>`).join('') + '</ul>' : ''}`;
+      // 3. 文法 / 4. 単語
+      if (g.grammar.length) h += '<div class="wasec">③ 文法</div><ul class="wapts">' + g.grammar.slice(0, 2).map(x => `<li><b>${esc(x.title)}</b>：${esc(x.text)}</li>`).join('') + '</ul>';
+      if (g.words.length) h += '<div class="wasec">④ 単語</div><ul class="wapts">' + g.words.slice(0, 2).map(x => `<li><b lang="en">${esc(x.en)}</b> ${esc(x.ja)}${x.note ? `<span>(${esc(x.note)})</span>` : ''}</li>`).join('') + '</ul>';
+      // 5. 誤字・脱字(1行にまとめる)
+      h += '<div class="wasec">⑤ 誤字・脱字</div>' + (g.typos.length ? '<p class="watypo">' + g.typos.map(x => `<span><del>${esc(x.from || '(なし)')}</del>→<b>${esc(x.to)}</b></span>`).join('') + '</p>' : '<p class="wanote">なし ✓</p>');
     } else {
-      if (q.pt) h += `<div class="wasec">文法のポイント</div><div class="wagr"><b>${esc(q.pt)}</b><p>${esc(q.tip)}</p></div>`;
+      if (q.pt) h += `<div class="wasec">文法</div><ul class="wapts"><li><b>${esc(q.pt)}</b>：${esc(q.tip)}</li></ul>`;
       if (st.ans) h += `<div class="wasec">あなたの答え(添削なし)</div><div class="wamine" lang="en">${esc(st.ans)}</div>`;
     }
     // 質問
     const qa = st.qa || [];
-    h += `<div class="wasec">💬 質問する<small>「なんでこうなるの？」など、この問題について聞けます</small></div>
+    h += `<div class="wasec">💬 質問する</div>
       <div class="waqa" id="waQa">${qa.map(m => `<div class="${m.r === 'u' ? 'qu' : 'qa'}">${esc(m.t).replace(/\n/g, '<br>')}</div>`).join('')}${qbusy ? '<div class="qa typing"><i></i><i></i><i></i></div>' : ''}</div>
       ${qerr ? `<div class="waerr">${esc(qerr)}</div>` : ''}
-      ${qa.length >= 20 ? '<p class="wanote">この問題での質問はここまでです。</p>' : `<div class="waqin"><textarea id="waQ" rows="2" placeholder="例：なぜ to が必要なの？" aria-label="質問">${esc(qdraft)}</textarea><button class="pri" id="waAsk"${qbusy ? ' disabled' : ''}>送る</button></div>`}
+      ${qa.length >= 20 ? '<p class="wanote">この問題での質問はここまでです。</p>' : `<div class="waqin"><textarea id="waQ" rows="2" placeholder="なんでこうなるの？など質問できます" aria-label="質問">${esc(qdraft)}</textarea><button class="pri" id="waAsk"${qbusy ? ' disabled' : ''}>送る</button></div>`}
       <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext">次の問題</button></div></div>`;
   }
   if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}</span><b>${esc(r.c)}</b></button>`).join('');
