@@ -356,6 +356,7 @@ function openSet(set, mode) {
   $('stTitle').textContent = set.title;
   $('study').style.setProperty('--lc', set.lc);
   $('tabs').querySelector('[data-m=exam]').hidden = !set.unit;
+  $('tabs').querySelector('[data-m=game]').hidden = !(set.unit && window.GateGame && GateGame.has(set.unit.n));
   showV('study');
   setMode(mode);
 }
@@ -365,7 +366,15 @@ function setMode(m) {
   $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === tab)));
   if (window.speechSynthesis) speechSynthesis.cancel();
   stopListen();
-  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true), train: trainMenu, exam: examGate})[m]();
+  if (window.GateGame) GateGame.stop();
+  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true), train: trainMenu, exam: examGate, game: gameStart})[m]();
+}
+// ---- ゲーム(左右のゲートで単語を選ぶ。中身は game.js) ----
+function gameStart() {
+  const u = cur.unit;
+  S.game = S.game || {};
+  GateGame.start({el: $('sBody'), title: 'UNIT ' + u.n, qs: window.GAME_Q[u.n], se, confetti, best: S.game[u.n] || 0,
+    onBest: n => { S.game[u.n] = n; save(); }, onBack: () => setMode('train')});
 }
 $('tabs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); };
 $('bBack').onclick = renderHome; $('bBack2').onclick = renderHome; $('bBack3').onclick = renderHome;

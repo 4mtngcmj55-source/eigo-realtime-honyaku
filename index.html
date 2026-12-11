@@ -294,6 +294,51 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .tmenu{display:grid;gap:10px}
 .tmenu button{text-align:left;min-height:84px;padding:14px 18px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-weight:500}
 .tmenu b{font-size:19px}.tmenu span{font-size:13px;color:var(--sub)}
+/* ゲーム(ワード・ゲートラン) */
+.gg-intro{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#eef6f4;text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%,#1f6f6a 0%,#0f3d3e 55%,#0b2a33 100%);box-shadow:0 14px 40px rgba(5,30,30,.25)}
+.gg-hero{display:flex;justify-content:center;gap:12px;margin:4px 0 14px;perspective:300px}
+.gg-gate{display:grid;place-items:center;width:104px;height:62px;border-radius:12px;font:800 30px var(--serif);color:#fff;
+  background:linear-gradient(90deg,#3f6fe0,#7a4fe0);border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 6px rgba(120,160,255,.12),0 10px 24px rgba(0,0,0,.3);animation:ggfloat 2.6s ease-in-out infinite}
+.gg-gate.a{transform:rotateY(14deg)}.gg-gate.b{transform:rotateY(-14deg);animation-delay:-1.3s}
+@keyframes ggfloat{50%{translate:0 -6px}}
+.gg-kicker{margin:0;color:var(--yel);font-size:13px;font-weight:800;letter-spacing:.08em}
+.gg-title{margin:2px 0 12px;font:800 30px/1.2 var(--serif);letter-spacing:.01em}
+.gg-rule{text-align:left;margin:0 0 12px;padding:12px 14px 12px 32px;line-height:1.75;font-size:14px;background:rgba(255,255,255,.07);border-radius:16px}
+.gg-rule b{color:#fff}.gg-intro .gg-plus{color:#4fe3b0}.gg-intro .gg-minus{color:#ff8a80}
+.gg-best{font-size:13px;color:#b9d3cf;margin:0}.gg-best b{color:#fff}
+.gg-intro .rbtn button:not(.pri){background:transparent;color:#eef6f4;border-color:rgba(255,255,255,.35)}
+.gg-go{min-height:58px;font-size:19px;letter-spacing:.1em;box-shadow:0 8px 22px rgba(255,90,78,.4)}
+.gg-plus{color:var(--mint)}.gg-minus{color:var(--err)}
+.gg-hud{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gg-qn{font-weight:900;font-size:14px;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 12px}
+.gg-dots{flex:1;display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
+.gg-dots i{width:11px;height:11px;border-radius:50%;background:var(--line);transition:background .3s}
+.gg-dots i.o{background:var(--mint)}.gg-dots i.x{background:var(--coral)}
+.gg-dots i.now{box-shadow:0 0 0 3px var(--yel)}
+.gg-dots i.boss{width:26px;border-radius:99px;background:#6a3fb5}
+.gg-pause{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:16px;font-weight:900}
+.gg-qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 16px;margin-bottom:10px}
+.gg-q{font:600 21px/1.5 var(--serif);margin:0;min-height:3em}
+.gg-blank{display:inline-block;min-width:3.4em;text-align:center;border-bottom:3px solid var(--coral);color:var(--coral);animation:ggblink 1.2s ease-in-out infinite}
+@keyframes ggblink{50%{opacity:.45}}
+.gg-ans{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.gg-bossline{font:900 24px var(--ja);color:#8a5ad8}
+.gg-ja{font-size:14px;color:var(--sub);min-height:2.6em;margin:2px 0 0}
+.gg-stage{position:relative}
+#ggCv{display:block;width:100%;border-radius:22px;touch-action:none;cursor:grab;box-shadow:0 12px 30px rgba(5,30,30,.28)}
+.gg-paused{position:absolute;inset:0;display:grid;place-content:center;text-align:center;border-radius:22px;background:rgba(8,20,22,.6);color:#fff;font-size:22px;font-weight:900}
+.gg-paused small{font-size:13px;font-weight:500}
+.gg-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.gg-ctl button{min-height:60px;border-radius:18px;font-size:24px;font-weight:900}
+.gg-ctl button:active{transform:scale(.96);background:var(--ink);color:var(--bg)}
+.gg-res .gg-verdict{margin:6px 0 0;font-size:26px;font-weight:900}
+.gg-res.win .gg-verdict{color:var(--mint)}.gg-res.lose .gg-verdict{color:var(--err)}
+.gg-list{text-align:left;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.gg-list li{display:flex;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
+.gg-list p{margin:0}.gg-list p[lang=en]{font-family:var(--serif);font-size:16px}
+.gg-list .mk{font-weight:900;font-size:18px}.gg-list .ok .mk{color:var(--mint)}.gg-list .ng .mk{color:var(--err)}
+.gg-list b{color:var(--mint)}
 .qs{font:20px/1.75 var(--serif);margin:10px 0 18px;overflow-wrap:anywhere}
 .gap{display:inline-block;min-width:5em;border-bottom:2px solid var(--coral);margin:0 4px}
 .ch .no{font:600 14px var(--num);color:var(--sub);margin-right:10px}
@@ -615,7 +660,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 
     <section id="study" hidden>
       <div class="head"><button class="back" id="bBack">← 一覧</button><strong id="stTitle"></strong><button class="back" id="bSet2">⚙ 設定</button></div>
-      <div class="tabs" id="tabs" role="group" aria-label="学習方法"><button data-m="card">カード</button><button data-m="listen">通し聞き</button><button data-m="train">トレーニング</button><button data-m="exam">受験</button></div>
+      <div class="tabs" id="tabs" role="group" aria-label="学習方法"><button data-m="card">カード</button><button data-m="listen">通し聞き</button><button data-m="train">トレーニング</button><button data-m="game" hidden>ゲーム</button><button data-m="exam">受験</button></div>
       <div id="sBody"></div>
     </section>
 
@@ -1020,11 +1065,12 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
 }
 }
 </script>
-<script>window.APPV = 'v20 (12/10)';</script>
+<script>window.APPV = 'v21 (12/11)';</script>
 <script src="cal.js"></script>
 <script src="words.js"></script>
 <script src="grammar.js"></script>
 <script src="exam.js"></script>
+<script src="game.js"></script>
 <script src="vocab.js"></script>
 <script src="chat.js"></script>
 <script src="wae.js"></script>
