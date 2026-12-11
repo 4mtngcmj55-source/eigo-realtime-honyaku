@@ -308,6 +308,14 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .gg-rule b{color:#fff}.gg-intro .gg-plus{color:#4fe3b0}.gg-intro .gg-minus{color:#ff8a80}
 .gg-best{font-size:13px;color:#b9d3cf;margin:0}.gg-best b{color:#fff}
 .gg-intro .rbtn button:not(.pri){background:transparent;color:#eef6f4;border-color:rgba(255,255,255,.35)}
+.gg-key{text-align:left;margin:0 0 12px;padding:12px 14px;background:rgba(255,255,255,.07);border-radius:16px;font-size:14px;line-height:1.6}
+.gg-key p{margin:0}.gg-key label{display:block;margin-bottom:6px}
+.gg-key input{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;padding:0 12px;font-size:16px;margin-bottom:6px}
+.gg-small{font-size:12px;color:#b9d3cf}
+.gg-load{display:grid;justify-items:center;gap:6px;padding:34px 20px}
+.gg-spin{width:54px;height:54px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:var(--yel);animation:ggspin 1s linear infinite}
+@keyframes ggspin{to{transform:rotate(360deg)}}
+.gg-intro > p{margin:4px 0}
 .gg-go{min-height:58px;font-size:19px;letter-spacing:.1em;box-shadow:0 8px 22px rgba(255,90,78,.4)}
 .gg-plus{color:var(--mint)}.gg-minus{color:var(--err)}
 .gg-hud{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -1076,7 +1084,7 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
 }
 }
 </script>
-<script>window.APPV = 'v22 (12/12)';</script>
+<script>window.APPV = 'v23 (12/12)';</script>
 <script src="cal.js"></script>
 <script src="words.js"></script>
 <script src="grammar.js"></script>

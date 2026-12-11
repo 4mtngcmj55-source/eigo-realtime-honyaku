@@ -373,7 +373,7 @@ function setMode(m) {
 function gameStart() {
   const u = cur.unit;
   S.game = S.game || {};
-  GateGame.start({el: $('sBody'), title: 'UNIT ' + u.n, qs: window.GAME_Q[u.n], se, confetti, best: S.game[u.n] || 0,
+  GateGame.start({el: $('sBody'), title: 'UNIT ' + u.n, unit: u.n, words: u.ws.map(w => ({w: w.w, m: w.m, i: w.i})), se, confetti, best: S.game[u.n] || 0,
     onBest: n => { S.game[u.n] = n; save(); }, onBack: () => setMode('train')});
 }
 $('tabs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); };
