@@ -330,14 +330,25 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .gg-paused{position:absolute;inset:0;display:grid;place-content:center;text-align:center;border-radius:22px;background:rgba(8,20,22,.6);color:#fff;font-size:22px;font-weight:900}
 .gg-paused small{font-size:13px;font-weight:500}
 .gg-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.gg-ctl button{min-height:60px;border-radius:18px;font-size:24px;font-weight:900}
+.gg-ctl button{min-height:60px;border-radius:18px;font:900 21px var(--num);display:flex;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere}
+.gg-mean{position:absolute;left:10px;right:10px;top:10px;border-radius:18px;padding:12px 16px;background:rgba(8,22,24,.88);color:#fff;
+  border:2px solid var(--mint);box-shadow:0 10px 26px rgba(0,0,0,.35);animation:ggpop .25s cubic-bezier(.2,1.5,.4,1)}
+.gg-mean.gg-bad{border-color:var(--coral)}
+.gg-mean p{margin:0}
+.gg-mean .h{font-weight:900;font-size:15px;color:#4fe3b0;margin-bottom:4px}.gg-mean.gg-bad .h{color:#ff8a80}
+.gg-mean .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;line-height:1.4}
+.gg-mean .w b{font:800 26px var(--serif);color:#4fe3b0}
+.gg-mean .w span{font-size:17px;font-weight:700;color:#fff}
+.gg-mean .sub{margin-top:6px;opacity:.85}.gg-mean .sub b{font-size:19px;color:#ff8a80}.gg-mean .sub span{font-size:14px;font-weight:500}
+.gg-mean .tag{font-size:11px!important;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.15)}
+@keyframes ggpop{from{transform:scale(.9);opacity:0}}
 .gg-ctl button:active{transform:scale(.96);background:var(--ink);color:var(--bg)}
 .gg-res .gg-verdict{margin:6px 0 0;font-size:26px;font-weight:900}
 .gg-res.win .gg-verdict{color:var(--mint)}.gg-res.lose .gg-verdict{color:var(--err)}
 .gg-list{text-align:left;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .gg-list li{display:flex;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
 .gg-list p{margin:0}.gg-list p[lang=en]{font-family:var(--serif);font-size:16px}
-.gg-list .mk{font-weight:900;font-size:18px}.gg-list .ok .mk{color:var(--mint)}.gg-list .ng .mk{color:var(--err)}
+.gg-list .mk{font-weight:900;font-size:18px}.gg-list .gg-o .mk{color:var(--mint)}.gg-list .gg-x .mk{color:var(--err)}
 .gg-list b{color:var(--mint)}
 .qs{font:20px/1.75 var(--serif);margin:10px 0 18px;overflow-wrap:anywhere}
 .gap{display:inline-block;min-width:5em;border-bottom:2px solid var(--coral);margin:0 4px}
@@ -1065,7 +1076,7 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
 }
 }
 </script>
-<script>window.APPV = 'v21 (12/11)';</script>
+<script>window.APPV = 'v22 (12/12)';</script>
 <script src="cal.js"></script>
 <script src="words.js"></script>
 <script src="grammar.js"></script>

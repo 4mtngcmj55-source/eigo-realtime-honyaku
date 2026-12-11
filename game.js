@@ -1,19 +1,19 @@
 // ゲーム:左右のゲートから( )に入る単語を選んで通る。正解で仲間×2、不正解で÷2。最後にボスと勝負。
 // 絵・音はすべてこのファイルの中で描いたオリジナル(外部の画像・音・フォントは使わない)。問題文も独自に作成。
 'use strict';
-// [英文(空所は ( ) ), 正解, 不正解, 和訳]
+// [英文(空所は ( ) ), 正解, 不正解, 和訳, 正解の元の形, 不正解の元の形]  意味は単語データ(words.js)から出す
 window.GAME_Q = {
   1: [
-    ["I can't ( ) which T-shirt to buy. They both look nice.", 'decide', 'reduce', 'どちらのTシャツを買うか決められない。どちらもよさそうだ。'],
-    ['This hotel ( ) free Wi-Fi for all guests.', 'provides', 'remains', 'このホテルは宿泊客全員に無料Wi-Fiを提供している。'],
-    ['Eating less salt can ( ) the risk of heart disease.', 'reduce', 'appear', '塩分を控えると、心臓病の危険を減らせる。'],
-    ['The teacher ( ) the meaning of the word with a simple example.', 'explained', 'preferred', '先生は簡単な例でその単語の意味を説明した。'],
-    ['Which do you ( ), summer or winter?', 'prefer', 'include', '夏と冬、どちらのほうが好きですか。'],
-    ["The price of the tour ( ) lunch, so you don't need to bring money.", 'includes', 'realizes', 'ツアー料金に昼食が含まれているので、お金を持ってくる必要はない。'],
-    ['Students are not ( ) to use their phones during the test.', 'allowed', 'described', '生徒はテスト中に携帯電話を使うことを許されていない。'],
-    ['Practicing every day will ( ) your speaking skills.', 'improve', 'compare', '毎日練習すれば、話す力が上がる。'],
-    ['When I got home, I ( ) that I had left my umbrella on the train.', 'realized', 'continued', '家に着いて、電車に傘を忘れてきたことに気づいた。'],
-    ['Please ( ) quiet while the baby is sleeping.', 'remain', 'suggest', '赤ちゃんが寝ている間は、静かにしていてください。']
+    ["I can't ( ) which T-shirt to buy. They both look nice.", 'decide', 'reduce', 'どちらのTシャツを買うか決められない。どちらもよさそうだ。', 'decide', 'reduce'],
+    ['This hotel ( ) free Wi-Fi for all guests.', 'provides', 'remains', 'このホテルは宿泊客全員に無料Wi-Fiを提供している。', 'provide', 'remain'],
+    ['Eating less salt can ( ) the risk of heart disease.', 'reduce', 'appear', '塩分を控えると、心臓病の危険を減らせる。', 'reduce', 'appear'],
+    ['The teacher ( ) the meaning of the word with a simple example.', 'explained', 'preferred', '先生は簡単な例でその単語の意味を説明した。', 'explain', 'prefer'],
+    ['Which do you ( ), summer or winter?', 'prefer', 'include', '夏と冬、どちらのほうが好きですか。', 'prefer', 'include'],
+    ["The price of the tour ( ) lunch, so you don't need to bring money.", 'includes', 'realizes', 'ツアー料金に昼食が含まれているので、お金を持ってくる必要はない。', 'include', 'realize'],
+    ['Students are not ( ) to use their phones during the test.', 'allowed', 'described', '生徒はテスト中に携帯電話を使うことを許されていない。', 'allow', 'describe'],
+    ['Practicing every day will ( ) your speaking skills.', 'improve', 'compare', '毎日練習すれば、話す力が上がる。', 'improve', 'compare'],
+    ['When I got home, I ( ) that I had left my umbrella on the train.', 'realized', 'continued', '家に着いて、電車に傘を忘れてきたことに気づいた。', 'realize', 'continue'],
+    ['Please ( ) quiet while the baby is sleeping.', 'remain', 'suggest', '赤ちゃんが寝ている間は、静かにしていてください。', 'remain', 'suggest']
   ]
 };
 
@@ -24,6 +24,9 @@ window.GateGame = (() => {
   const ease = t => 1 - (1 - t) ** 3;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const START = 10;
+  const meaning = b => { const r = (window.WORDS || []).find(r => r[0] === b); return r ? r[2] : ''; };
+  const GATE_D = 1.5;          // ゲートが現れる奥行き
+  const SHOW_OK = 3000, SHOW_NG = 4200;   // 通過後に意味を見せる時間(ミリ秒)
   const bossHP = n => START * 2 ** Math.max(1, n - 4);   // 10問なら640:正解が不正解より6問以上多いと勝てる(8問正解)
   const FONT = '"Avenir Next","Helvetica Neue","Segoe UI",system-ui,sans-serif';
   const SERIF = '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
@@ -65,11 +68,11 @@ window.GateGame = (() => {
     o.el.innerHTML = `<div class="gg">
       <div class="gg-hud"><span class="gg-qn num" id="ggN"></span><span class="gg-dots" id="ggD" aria-hidden="true"></span><button class="gg-pause" id="ggP" aria-label="一時停止">Ⅱ</button></div>
       <div class="gg-qcard"><p class="gg-q" id="ggQ" lang="en" aria-live="polite"></p><p class="gg-ja" id="ggJ" aria-live="polite"></p></div>
-      <div class="gg-stage"><canvas id="ggCv" role="img" aria-label="ゲーム画面。左右に動かして、正しい単語のゲートを通ります"></canvas><div class="gg-paused" id="ggPz" hidden>一時停止中<br><small>Ⅱ をもう一度押すと再開</small></div></div>
-      <div class="gg-ctl"><button id="ggL" aria-label="左のゲートへ">◀</button><button id="ggR" aria-label="右のゲートへ">▶</button></div></div>`;
+      <div class="gg-stage"><canvas id="ggCv" role="img" aria-label="ゲーム画面。左右に動かして、正しい単語のゲートを通ります"></canvas><div class="gg-mean" id="ggM" hidden aria-live="polite"></div><div class="gg-paused" id="ggPz" hidden>一時停止中<br><small>Ⅱ をもう一度押すと再開</small></div></div>
+      <div class="gg-ctl"><button id="ggL"></button><button id="ggR"></button></div></div>`;
     const q = s => o.el.querySelector(s), cv = q('#ggCv'), cx = cv.getContext('2d');
-    const items = shuffle(o.qs).map(([s, a, w, j]) => ({s, a, w, j, left: Math.random() < .5}));
-    const S = R = {o, items, i: 0, n: START, X: 0, tX: 0, p: 0, phase: 'run', t: 0, scroll: 0, fx: [], parts: [], shake: 0,
+    const items = shuffle(o.qs).map(([s, a, w, j, ab, wb]) => ({s, a, w, j, ab: ab || a, wb: wb || w, left: Math.random() < .5}));
+    const S = R = {o, items, i: 0, n: START, X: 0, tX: 0, phase: 'run', t: 0, scroll: 0, travel: 0, spawn: 0, v: 0, fx: [], parts: [], shake: 0,
       res: [], log: [], raf: 0, last: 0, paused: false, hp: bossHP(items.length), bossMax: bossHP(items.length), geo: null};
 
     const dots = () => { q('#ggD').innerHTML = S.items.map((_, k) => `<i class="${k < S.res.length ? (S.res[k] ? 'o' : 'x') : k === S.i && S.phase !== 'boss' ? 'now' : ''}"></i>`).join('') + `<i class="boss${S.phase === 'boss' || S.phase === 'fight' ? ' now' : ''}"></i>`; };
@@ -79,10 +82,17 @@ window.GateGame = (() => {
       q('#ggQ').innerHTML = esc(it.s).replace('( )', '<span class="gg-blank">?</span>');
       q('#ggQ').lang = 'en';
       q('#ggJ').textContent = '';
+      q('#ggM').hidden = true;
+      // ゲートが奥から手前まで来る時間。道も同じ速さ(奥行き/ミリ秒)で流れる
       S.dur = Math.max(6500, 10000 - S.i * 350);
-      S.p = 0; S.phase = 'run'; S.hit = null;
+      S.v = GATE_D / S.dur; S.spawn = S.travel; S.phase = 'run'; S.hit = null;
+      const [l, r] = it.left ? [it.a, it.w] : [it.w, it.a];
+      q('#ggL').innerHTML = `<span aria-hidden="true">◀</span> <span lang="en">${esc(l)}</span>`;
+      q('#ggR').innerHTML = `<span lang="en">${esc(r)}</span> <span aria-hidden="true">▶</span>`;
+      q('#ggL').setAttribute('aria-label', '左のゲート ' + l); q('#ggR').setAttribute('aria-label', '右のゲート ' + r);
       dots();
     };
+    const gateD = () => GATE_D - (S.travel - S.spawn);
     const move = dir => { S.tX = dir < 0 ? -.5 : .5; };
     q('#ggL').onclick = () => move(-1);
     q('#ggR').onclick = () => move(1);
@@ -118,12 +128,21 @@ window.GateGame = (() => {
       if (right) { burst(g.px, g.gy - 30, [C.yel, C.ok, '#fff']); o.se('ok'); }
       else { if (!calm()) S.shake = 380; o.se('ng'); }
       q('#ggQ').innerHTML = esc(it.s).replace('( )', `<b class="gg-ans">${esc(it.a)}</b>`);
-      q('#ggJ').innerHTML = (right ? '<b class="gg-plus">正解</b> ' : `<b class="gg-minus">不正解</b>(選んだのは ${esc(it.w)}) `) + esc(it.j);
-      S.phase = 'show'; S.t = right ? 1500 : 2700;
+      q('#ggJ').textContent = it.j;
+      // 単語の意味を大きく見せる(正解3秒・不正解4秒ほど)
+      const m = q('#ggM');
+      m.className = 'gg-mean ' + (right ? 'gg-good' : 'gg-bad');
+      m.innerHTML = `<p class="h">${right ? '正解! 仲間×2' : '不正解… 仲間÷2'}</p>
+        <p class="w"><b lang="en">${esc(it.ab)}</b><span>${esc(meaning(it.ab))}</span></p>
+        ${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.wb)}</b><span>${esc(meaning(it.wb))}</span></p>`}`;
+      m.hidden = false;
+      S.phase = 'show'; S.t = right ? SHOW_OK : SHOW_NG;
       dots();
     };
     const toBoss = () => {
-      S.phase = 'boss'; S.p = 0; S.t = 0; S.bossD = 2.2;
+      S.phase = 'boss'; S.t = 0; S.bossD = 2.2; S.spawn = S.travel; S.v = 2.05 / 3200;
+      q('#ggM').hidden = true;
+      q('#ggL').innerHTML = '◀'; q('#ggR').innerHTML = '▶';
       q('#ggN').textContent = 'BOSS';
       q('#ggQ').lang = 'ja';
       q('#ggQ').innerHTML = `<span class="gg-bossline">ボスが現れた!</span>`;
@@ -132,7 +151,7 @@ window.GateGame = (() => {
     };
 
     // 奥行きのある道に置く:d=0が手前(仲間の位置)、大きいほど奥
-    const proj = (d, X) => { const g = S.geo, s = 1 / (1 + 3 * d); return {x: g.cx + X * g.half * s, y: g.hy + (g.gy - g.hy) * s, s}; };
+    const proj = (d, X) => { const g = S.geo, s = 1 / (1 + 2.2 * d); return {x: g.cx + X * g.half * s, y: g.hy + (g.gy - g.hy) * s, s}; };
     const txt = (t, x, y, size, fill, weight = 900, font = FONT) => {
       cx.font = `${weight} ${size}px ${font}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
       cx.lineJoin = 'round'; cx.lineWidth = Math.max(3, size / 6); cx.strokeStyle = 'rgba(8,20,22,.85)'; cx.strokeText(t, x, y);
@@ -153,7 +172,7 @@ window.GateGame = (() => {
       cx.lineTo(W, hy); cx.fill();
       // 草地(流れる縞)
       cx.fillStyle = C.grass; cx.fillRect(0, hy, W, H - hy);
-      const step = .25, off = (S.scroll / 1400) % (step * 2);
+      const step = .25, off = S.travel % (step * 2);   // ゲートと同じ進み具合で流す
       cx.fillStyle = C.grass2;
       for (let d = -off - .25; d < 6; d += step * 2) {
         const a = proj(Math.max(d, -.25), 0), b = proj(Math.max(d + step, -.25), 0);
@@ -172,7 +191,7 @@ window.GateGame = (() => {
         cx.beginPath(); cx.moveTo(a.x - w1, a.y); cx.lineTo(b.x - w2, b.y); cx.lineTo(b.x + w2, b.y); cx.lineTo(a.x + w1, a.y); cx.fill();
       }
       // 道ばたの灯り
-      for (let d = -off * 2 - .25; d < 5; d += step * 2) {
+      for (let d = -off - .25; d < 5; d += step * 2) {
         if (d < -.2) continue;
         for (const X of [-1.18, 1.18]) {
           const b = proj(d, X), h = 70 * b.s;
@@ -202,9 +221,15 @@ window.GateGame = (() => {
         const g = cx.createLinearGradient(A.x, 0, B.x, 0); g.addColorStop(0, c1); g.addColorStop(1, c2);
         cx.fillStyle = g; rr(A.x - 3 * s, y0 - 4 * s, B.x - A.x + 6 * s, bh, 10 * s); cx.fill();   // 看板
         cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = Math.max(1, 2 * s); cx.stroke();
-        let fs = 30 * s; cx.font = `800 ${fs}px ${SERIF}`;
-        while (fs > 8 && cx.measureText(words[k]).width > B.x - A.x - 14 * s) { fs -= 1; cx.font = `800 ${fs}px ${SERIF}`; }
-        txt(words[k], (A.x + B.x) / 2, y0 - 4 * s + bh / 2 + 1, fs, '#fff', 800, SERIF);
+        // 遠くでも読めるよう、文字は最小15pxの太いゴシックにし、看板より長いときは文字の後ろに帯を敷く
+        // 左右の文字が重ならないよう、道の半分の幅(+はみ出し少し)に収まる大きさにする
+        const mid = (A.x + B.x) / 2;
+        let fs = clamp(30 * s, 15, 30); cx.font = `800 ${fs}px ${FONT}`;
+        while (fs > 11 && cx.measureText(words[k]).width > B.x - A.x - 10) { fs -= 1; cx.font = `800 ${fs}px ${FONT}`; }
+        const tw = cx.measureText(words[k]).width, ty = y0 - 4 * s + bh / 2 + 1;
+        if (tw > B.x - A.x + 4) return;   // まだ遠くて収まらないうちは文字を出さない(重なり防止。単語は下のボタンに出ている)
+        if (tw > B.x - A.x - 6 * s) { rr(mid - tw / 2 - 4, ty - fs * .7, tw + 8, fs * 1.4, 6); cx.fillStyle = c1; cx.fill(); }
+        txt(words[k], mid, ty, fs, '#fff', 800);
       });
     };
 
@@ -271,7 +296,7 @@ window.GateGame = (() => {
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (S.shake > 0) cx.translate((Math.random() - .5) * 12, (Math.random() - .5) * 8);
       drawScene();
-      const it = S.items[S.i], gd = 1.5 * (1 - S.p);
+      const it = S.items[S.i], gd = gateD();
       if (it && (S.phase === 'run' || S.phase === 'show') && gd >= 0) drawGate(it, gd);
       if (S.phase === 'boss' || S.phase === 'fight' || S.phase === 'over') drawBoss(S.bossD);
       drawCrowd();
@@ -281,8 +306,8 @@ window.GateGame = (() => {
       for (const f of S.fx) {
         const k = clamp(f.t / 1400, 0, 1), sc = f.big ? 1 : 1 + .4 * (1 - ease(Math.min(1, f.t / 220)));
         cx.globalAlpha = f.big ? 1 : 1 - k * k;
-        txt(f.text, S.geo.cx, S.geo.H * (f.big ? .42 : .46) - (f.big ? 0 : k * 40), (f.big ? 54 : 58) * sc, f.c);
-        if (f.sub) txt(f.sub, S.geo.cx, S.geo.H * .46 + 40 - k * 40, 20, '#fff', 800);
+        txt(f.text, S.geo.cx, S.geo.H * (f.big ? .42 : .6) - (f.big ? 0 : k * 30), (f.big ? 54 : 52) * sc, f.c);
+        if (f.sub) txt(f.sub, S.geo.cx, S.geo.H * .6 + 38 - k * 30, 20, '#fff', 800);
         cx.globalAlpha = 1;
       }
     };
@@ -299,13 +324,16 @@ window.GateGame = (() => {
         S.fx = S.fx.filter(f => f.big || f.t < 1400);
         for (const p of S.parts) { p.t += dt; p.vy += .25; p.x += p.vx; p.y += p.vy; }
         S.parts = S.parts.filter(p => p.t < p.life);
-        if (S.phase === 'run') { S.p += dt / S.dur; if (S.p >= 1) resolve(); }
+        // 道もゲートもボスも、同じ S.travel(進んだ奥行き)で動かす
+        if (S.phase === 'run' || S.phase === 'show' || (S.phase === 'boss' && S.bossD > .15)) S.travel += S.v * dt;
+        if (S.phase === 'run') { if (gateD() <= 0) resolve(); }
         else if (S.phase === 'show') {
-          S.p += dt / S.dur; S.t -= dt;
+          S.t -= dt;
           if (S.t <= 0) { S.i++; if (S.i >= S.items.length) toBoss(); else setQ(); }
         } else if (S.phase === 'boss') {
-          S.t += dt; S.bossD = 2.2 - 2.05 * ease(Math.min(1, S.t / 3200));
-          if (S.t >= 3600) { S.phase = 'fight'; S.t = 0; S.n0 = S.n; S.hp0 = S.hp; S.k = Math.min(S.n, S.hp); }
+          S.bossD = Math.max(.15, 2.2 - (S.travel - S.spawn));
+          if (S.bossD <= .15) S.t += dt;
+          if (S.t >= 500) { S.phase = 'fight'; S.t = 0; S.n0 = S.n; S.hp0 = S.hp; S.k = Math.min(S.n, S.hp); }
         } else if (S.phase === 'fight') {
           S.t += dt; const f = ease(Math.min(1, S.t / 2200));
           S.n = Math.max(0, Math.round(S.n0 - S.k * f)); S.hp = Math.max(0, Math.round(S.hp0 - S.k * f));
@@ -339,7 +367,7 @@ window.GateGame = (() => {
       <p>ボスの体力 <b class="num">${S.bossMax}</b>・正解 <b class="num">${ok}</b> / ${S.items.length}・最高記録 <b class="num">${o.best}</b>人</p>
       ${newBest ? '<p class="stamp">新記録</p>' : ''}
       ${S.win ? '' : `<p class="muted">あと${Math.max(1, Math.ceil(Math.log2(S.bossMax / Math.max(1, power))))}回 ×2 できれば勝てました。間違えた問題を見直そう</p>`}
-      <ol class="gg-list">${S.log.map(l => `<li class="${l.right ? 'ok' : 'ng'}"><span class="mk">${l.right ? '○' : '×'}</span><div><p lang="en">${esc(l.it.s).replace('( )', `<b>${esc(l.it.a)}</b>`)}</p>
+      <ol class="gg-list">${S.log.map(l => `<li class="${l.right ? 'gg-o' : 'gg-x'}"><span class="mk">${l.right ? '○' : '×'}</span><div><p lang="en">${esc(l.it.s).replace('( )', `<b>${esc(l.it.a)}</b>`)}</p>
         <p class="muted">${l.right ? '' : `選んだのは ${esc(l.it.w)}・`}${esc(l.it.j)}</p></div></li>`).join('')}</ol>
       <div class="rbtn"><button class="pri" id="ggAgain">もう一度</button><button id="ggBack">トレーニングへ</button></div></div>`;
     o.el.querySelector('#ggAgain').onclick = () => play(o);
