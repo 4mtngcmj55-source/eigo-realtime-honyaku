@@ -10,6 +10,7 @@ const files = {
   '/wae.js': ['wae.js', 'text/javascript; charset=utf-8'],
   '/cal.js': ['cal.js', 'text/javascript; charset=utf-8'],
   '/grammar.js': ['grammar.js', 'text/javascript; charset=utf-8'],
+  '/check.html': ['check.html', 'text/html; charset=utf-8'],
   '/logo.svg': ['logo.svg', 'image/svg+xml'],
   '/manifest.json': ['manifest.json', 'application/manifest+json'],
   '/icon-180.png': ['icon-180.png', 'image/png'],

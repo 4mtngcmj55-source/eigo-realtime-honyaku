@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://translation.googleapis.com https://api.anthropic.com">
 <script>
 // 開くときに落ちた(前回の起動が最後まで終わらなかった)ら、次は「軽いモード」で開く。?safe でも軽いモード。
-(function(){var s=/[?&]safe/.test(location.search);try{var b=+(localStorage.getItem('boot')||0);if(b>=1)s=true;localStorage.setItem('boot',String(b+1));var ok=function(){try{localStorage.setItem('boot','0')}catch(e){}};addEventListener('pagehide',ok);addEventListener('load',function(){setTimeout(ok,6000)});}catch(e){}window.SAFE=s;if(s)document.documentElement.className+=' safe';})();
+(function(){var s=/[?&]safe/.test(location.search);try{var b=+(localStorage.getItem('boot')||0);if(b>=1)s=true;localStorage.setItem('boot',String(b+1));var ok=function(){try{localStorage.setItem('boot','0');localStorage.setItem('stage','ok')}catch(e){}};addEventListener('load',function(){try{localStorage.setItem('stage','load')}catch(e){}});addEventListener('pagehide',ok);addEventListener('load',function(){setTimeout(ok,6000)});}catch(e){}window.SAFE=s;if(s)document.documentElement.className+=' safe';})();
 </script>
 <meta name="theme-color" content="#0f3d3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <title>英語リアルタイム翻訳</title>
+<script>try{localStorage.setItem('stage','css')}catch(e){}</script>
 <style>
 /* VOICE: 毎日ひらきたくなる、きりっと上品な英語の相棒
    IDEA: 洋書の辞書の見出し語 × 赤シート × 手帳の習慣トラッカー。翻訳は同時通訳ブースの字幕
@@ -737,6 +738,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
   <button role="tab" id="tCo" aria-selected="false" data-v="vCo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>英会話</button>
   <button role="tab" id="tWa" aria-selected="false" data-v="vWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>和英</button>
 </nav>
+<script>try{localStorage.setItem('stage','body')}catch(e){}</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -1108,14 +1110,22 @@ if (window.SAFE) {
 }
 }
 </script>
-<script>window.APPV = 'v25 (12/13)';</script>
+<script>window.APPV = 'v26 (12/13)';</script>
+<script>try{localStorage.setItem('stage','cal')}catch(e){}</script>
 <script src="cal.js"></script>
+<script>try{localStorage.setItem('stage','words')}catch(e){}</script>
 <script src="words.js"></script>
+<script>try{localStorage.setItem('stage','grammar')}catch(e){}</script>
 <script src="grammar.js"></script>
+<script>try{localStorage.setItem('stage','exam')}catch(e){}</script>
 <script src="exam.js"></script>
+<script>try{localStorage.setItem('stage','game')}catch(e){}</script>
 <script src="game.js"></script>
+<script>try{localStorage.setItem('stage','vocab')}catch(e){}</script>
 <script src="vocab.js"></script>
+<script>try{localStorage.setItem('stage','chat')}catch(e){}</script>
 <script src="chat.js"></script>
+<script>try{localStorage.setItem('stage','wae')}catch(e){}</script>
 <script src="wae.js"></script>
 </body>
 </html>

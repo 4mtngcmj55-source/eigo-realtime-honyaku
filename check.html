@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src 'self'">
+<title>英語翻訳アプリ 動作チェック</title>
+<style>
+body{font:16px/1.6 -apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#f3f5f4;color:#132123;max-width:680px;margin:auto}
+h1{font-size:20px;margin:0 0 4px}
+p.sub{color:#5b6e6b;margin:0 0 16px;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+td{padding:8px 12px;border-bottom:1px solid #e2e8e6;vertical-align:top}
+td:first-child{color:#5b6e6b;width:42%}
+.big{background:#132123;color:#fff;border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:17px;font-weight:700}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;margin:16px 8px 0 0;background:#ff5a4e;color:#fff}
+button.sub{background:#fff;color:#132123;border:1px solid #cfd8d5}
+#msg{margin-top:12px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>英語翻訳アプリ 動作チェック</h1>
+<p class="sub">アプリが開けないときの原因を調べるページです。この画面のスクリーンショットを送ってください。</p>
+<div class="big" id="last"></div>
+<table id="t"></table>
+<button id="clr">アプリの保存データと保存画面を消す</button><button class="sub" id="open">アプリを開く</button>
+<div id="msg"></div>
+<script>
+(function () {
+  var NAMES = {css: '見た目(CSS)の読み込み', body: '画面の部品', cal: 'カレンダー(cal.js)', words: '単語データ(words.js)', grammar: '文法データ(grammar.js)',
+    exam: '入試データ(exam.js)', game: 'ゲーム(game.js)', vocab: '単語画面(vocab.js)', chat: '英会話(chat.js)', wae: '和英(wae.js)', load: '読み込み完了の直後', ok: '最後まで正常に開けた'};
+  var ls = function (k) { try { return localStorage.getItem(k); } catch (e) { return '(読めない: ' + e.name + ')'; } };
+  var st = ls('stage'), boot = ls('boot');
+  document.getElementById('last').textContent = !st ? 'このiPadでは、まだアプリが一度も動いていません(最初の段階で止まっています)'
+    : st === 'ok' ? '前回は最後まで正常に開けました'
+    : '前回アプリが止まった場所：' + (NAMES[st] || st) + ' のあと';
+  var ua = navigator.userAgent, os = (ua.match(/Version\/([\d.]+)/) || ua.match(/OS (\d+[_\d]*)/) || [, '不明'])[1].replace(/_/g, '.');
+  var rows = [
+    ['止まった段階(stage)', String(st)], ['起動の失敗回数(boot)', String(boot)],
+    ['Safariのバージョン(≒iPadOS)', os], ['ブラウザ情報', ua],
+    ['画面', screen.width + '×' + screen.height + ' (×' + (window.devicePixelRatio || 1) + ')  表示 ' + innerWidth + '×' + innerHeight],
+    ['ホーム画面のアプリとして開いた', String(!!navigator.standalone || matchMedia('(display-mode: standalone)').matches)],
+    ['WebAssembly(ロックダウンモードだと無効)', typeof WebAssembly === 'undefined' ? '無効 → ロックダウンモードかも' : '有効'],
+    ['localStorage', (function () { try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return '使える(' + localStorage.length + '件)'; } catch (e) { return '使えない: ' + e.name; } })()],
+    ['サービスワーカー', 'serviceWorker' in navigator ? '使える' : '使えない'],
+    ['音声認識', ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) ? '使える' : '使えない'],
+    ['音声セッション(audioSession)', 'audioSession' in navigator ? '使える' : 'なし'],
+    ['CSS color-mix', CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)') ? '使える' : '使えない']
+  ];
+  var t = document.getElementById('t');
+  rows.forEach(function (r) { var tr = t.insertRow(); tr.insertCell().textContent = r[0]; tr.insertCell().textContent = r[1]; });
+  var add = function (k, v) { var tr = t.insertRow(); tr.insertCell().textContent = k; tr.insertCell().textContent = v; };
+  if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) { add('保存領域', Math.round((e.usage || 0) / 1e6) + 'MB 使用 / 上限 ' + Math.round((e.quota || 0) / 1e6) + 'MB'); }).catch(function () {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (r) { add('登録されたサービスワーカー', r.length + '個'); }).catch(function (e) { add('登録されたサービスワーカー', '確認できない: ' + e.name); });
+  document.getElementById('clr').onclick = function () {
+    if (!confirm('このiPadに保存された、アプリの記録(単語の進み具合など)と保存画面を全部消します。よいですか？')) return;
+    var ps = [];
+    try { localStorage.clear(); } catch (e) {}
+    if ('serviceWorker' in navigator) ps.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+    if (window.caches) ps.push(caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }));
+    Promise.all(ps).catch(function () {}).then(function () { document.getElementById('msg').textContent = '消しました。「アプリを開く」を押してください。'; });
+  };
+  document.getElementById('open').onclick = function () { location.href = './?safe=1'; };
+})();
+</script>
+</body>
+</html>
