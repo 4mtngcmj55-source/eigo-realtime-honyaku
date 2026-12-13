@@ -126,6 +126,67 @@ async function grade(q, ans) {
   for (const k of ['fixes', 'grammar', 'words', 'typos']) if (!Array.isArray(o[k])) o[k] = [];
   return o;
 }
+// 手書きの答えを文字にする(スペルミスも直さずそのまま読む)
+const RSCHEMA = {type: 'object', additionalProperties: false, required: ['text'], properties: {
+  text: {type: 'string', description: 'The handwritten English exactly as written, keeping every spelling mistake, missing word and punctuation. Empty string if nothing is legible.'}}};
+async function readHand(png) {
+  const text = await call({max_tokens: 400, output_config: {format: {type: 'json_schema', schema: RSCHEMA}},
+    system: 'You transcribe a Japanese high school student\'s handwritten English answer. Copy it exactly as written. Never correct spelling, grammar, capitalization or punctuation, and never add or drop words: the transcription is graded afterwards, so mistakes must stay. Join the lines into one line of text. Ignore scribbles and crossed-out words.',
+    messages: [{role: 'user', content: [{type: 'image', source: {type: 'base64', media_type: 'image/png', data: png}}, {type: 'text', text: 'Transcribe this handwritten answer.'}]}]});
+  try { return String(JSON.parse(text).text || '').replace(/\s+/g, ' ').trim(); } catch { throw new Error('手書きを読み取れませんでした。もう一度押してください。'); }
+}
+// ---------- 手書きパッド(Apple Pencil・指) ----------
+let strokes = [], penSeen = false, cur = null;
+const PAD = () => $('waPad');
+function padDraw() {
+  const c = PAD(); if (!c) return;
+  const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * d) || c.height !== Math.round(r.height * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
+  const x = c.getContext('2d');
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, r.width, r.height);
+  x.strokeStyle = getComputedStyle(c).color; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (const s of strokes) drawStroke(x, s);
+}
+function drawStroke(x, s) {
+  for (let i = 1; i < s.length; i++) {
+    x.lineWidth = 1.6 + 2.2 * (s[i][2] || .5);
+    x.beginPath(); x.moveTo(s[i - 1][0], s[i - 1][1]); x.lineTo(s[i][0], s[i][1]); x.stroke();
+  }
+  if (s.length === 1) { x.beginPath(); x.arc(s[0][0], s[0][1], 1.6, 0, 7); x.fillStyle = x.strokeStyle; x.fill(); }
+}
+// 読み取り用:白地に黒、文字のある所だけ切り出して縮小
+function padPNG() {
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (const s of strokes) for (const [px, py] of s) { a = Math.min(a, px); b = Math.min(b, py); c = Math.max(c, px); d = Math.max(d, py); }
+  a -= 16; b -= 16; c += 16; d += 16;
+  const sc = Math.min(2, 1400 / (c - a), 900 / (d - b));
+  const cv = document.createElement('canvas'); cv.width = Math.ceil((c - a) * sc); cv.height = Math.ceil((d - b) * sc);
+  const x = cv.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  x.setTransform(sc, 0, 0, sc, -a * sc, -b * sc); x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (const s of strokes) drawStroke(x, s);
+  return cv.toDataURL('image/png').split(',')[1];
+}
+function padBind() {
+  const c = PAD(); if (!c) return;
+  padDraw();
+  const pt = e => { const r = c.getBoundingClientRect(); return [Math.round(e.clientX - r.left), Math.round(e.clientY - r.top), e.pointerType === 'pen' ? Math.round((e.pressure || .5) * 20) / 20 : .5]; };
+  c.onpointerdown = e => {
+    if (e.pointerType === 'pen') penSeen = true;
+    else if (penSeen && e.pointerType === 'touch') return; // ペンを使ったら手のひらは無視
+    e.preventDefault(); c.setPointerCapture(e.pointerId);
+    cur = [pt(e)]; strokes.push(cur); padDraw(); padUI();
+  };
+  c.onpointermove = e => {
+    if (!cur || !c.hasPointerCapture(e.pointerId)) return;
+    const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const v of (ev.length ? ev : [e])) cur.push(pt(v));
+    padDraw();
+  };
+  c.onpointerup = c.onpointercancel = () => { cur = null; };
+}
+function padUI() { const u = $('waUndo'), k = $('waWipe'), t = document.querySelector('.wapadbar span'); if (t) t.textContent = strokes.length ? '' : 'Apple Pencil や指で英語を書いてね'; if (u) u.disabled = !strokes.length; if (k) k.disabled = !strokes.length; }
+addEventListener('resize', () => padDraw());
 // 「なんでこうなるの？」に答える(この問題についての短い会話)
 const QSYS = [
   'You are a kind English teacher for a Japanese high school student. The student is asking follow-up questions about one Japanese-to-English translation problem they just practiced.',
@@ -192,8 +253,12 @@ function render() {
     <div class="watop"><span>${LVN[q.lv] || ''}・${q.pt ? esc(q.pt) : q.id[0] === 'e' ? '入試レベル' : '例文'}</span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
     <div class="waq">${esc(q.ja)}</div>
     <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
-    <textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>
-    ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? '添削中…' : '添削する'}</button></div>`}
+    ${done ? '' : `<div class="wamode" role="group" aria-label="書き方"><button data-hw="0" aria-pressed="${!H.hw}">⌨️ キーボード</button><button data-hw="1" aria-pressed="${!!H.hw}">✍️ 手書き</button></div>`}
+    ${H.hw && !done ? `<canvas id="waPad" class="wapad" aria-label="手書きで英語を書く欄"></canvas>
+      <div class="wapadbar"><span>${strokes.length ? '' : 'Apple Pencil や指で英語を書いてね'}</span><button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
+      ${draft ? `<p class="waread">読み取り：<span lang="en">${esc(draft)}</span></p>` : ''}`
+    : `<textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>`}
+    ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? (busy === 'read' ? '読み取り中…' : '添削中…') : H.hw ? '読み取って添削' : '添削する'}</button></div>`}
   </div>`;
   if (err) h += `<div class="waerr">${esc(err)}</div>`;
   if (showKey || (err && !getKey())) h += keyBox();
@@ -236,16 +301,20 @@ function bind() {
   o.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
   const inp = $('waIn');
   if (inp) inp.oninput = () => { draft = inp.value; };
-  if ($('waHint')) $('waHint').onclick = () => { hint = true; render(); $('waIn').focus({preventScroll: true}); };
+  if ($('waHint')) $('waHint').onclick = () => { hint = true; render(); if ($('waIn')) $('waIn').focus({preventScroll: true}); };
   if ($('waSkip')) $('waSkip').onclick = () => next();
   if ($('waPrev')) $('waPrev').onclick = prev;
-  if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; if (st.ans) CAL.bump('s'); err = ''; render(); };
+  if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; if (st.ans || strokes.length) CAL.bump('s'); err = ''; render(); };
   if ($('waPt')) $('waPt').onchange = () => { H.pt = H.pt || {}; H.pt[H.lv] = $('waPt').value; next(true); };
   if ($('waGo')) $('waGo').onclick = go;
+  o.querySelectorAll('[data-hw]').forEach(b => b.onclick = () => { const v = b.dataset.hw === '1'; if (!!H.hw === v) return; H.hw = v; save(); err = ''; render(); });
+  if ($('waUndo')) $('waUndo').onclick = () => { strokes.pop(); padDraw(); padUI(); };
+  if ($('waWipe')) $('waWipe').onclick = () => { strokes = []; draft = ''; render(); };
+  padBind();
   if ($('waNext')) $('waNext').onclick = () => next();
   if ($('waQ')) $('waQ').oninput = () => { qdraft = $('waQ').value; };
   if ($('waAsk')) $('waAsk').onclick = ask;
-  if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); $('waIn').focus(); };
+  if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); if ($('waIn')) $('waIn').focus(); };
   if ($('waClr')) $('waClr').onclick = () => { if (confirm('これまでの答案を消しますか？')) { H.list = []; H.n = 0; H.sum = 0; save(); render(); } };
   o.querySelectorAll('.waold').forEach(b => b.onclick = () => {
     const r = H.list[Number(b.dataset.k)];
@@ -256,8 +325,8 @@ function bind() {
   if ($('waKeyClose')) $('waKeyClose').onclick = () => { showKey = false; render(); };
 }
 // 前の問題に戻れるように、解いた問題を書きかけ・採点結果ごと覚えておく(最大30問)
-const snap = () => ({id: H.cur, st, draft, hint});
-function show(x) { H.cur = x.id; st = x.st || null; draft = x.draft || ''; hint = !!x.hint; err = ''; qerr = ''; qdraft = ''; save(); render(); window.scrollTo({top: 0}); }
+const snap = () => ({id: H.cur, st, draft, hint, sk: strokes.reduce((n, k) => n + k.length, 0) < 4000 ? strokes : []});
+function show(x) { H.cur = x.id; st = x.st || null; draft = x.draft || ''; hint = !!x.hint; strokes = x.sk || []; err = ''; qerr = ''; qdraft = ''; save(); render(); window.scrollTo({top: 0}); }
 async function ask() {
   const t = qdraft.trim();
   if (!t || qbusy || !st) return;
@@ -284,13 +353,19 @@ function prev() {
   show(H.back.pop());
 }
 async function go() {
-  const ans = draft.trim();
   if (busy) return;
-  if (!ans) { err = '英語を書いてから「添削する」を押してください。'; render(); return; }
+  const hw = !!H.hw;
+  if (hw ? !strokes.length : !draft.trim()) { err = hw ? '英語を手書きしてから押してください。' : '英語を書いてから「添削する」を押してください。'; render(); return; }
   if (!getKey()) { err = '添削にはAPIキーが必要です。下に入れてください(「答えを見る」はキーなしで使えます)。'; showKey = true; render(); return; }
   const q = byId.get(H.cur);
-  busy = true; err = ''; render();
+  busy = hw ? 'read' : true; err = ''; render();
   try {
+    if (hw) {
+      draft = await readHand(padPNG());
+      if (!draft) throw new Error('手書きの文字を読み取れませんでした。少し大きめに、はっきり書いてみてください。');
+      busy = true; render();
+    }
+    const ans = draft.trim();
     const g = await grade(q, ans.slice(0, 600));
     st = {mode: 'graded', ans, g};
     H.n++; H.sum += g.score;
