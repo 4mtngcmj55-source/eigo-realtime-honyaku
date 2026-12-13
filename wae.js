@@ -148,21 +148,34 @@ const penOnly = () => H.pen !== false && !!H.penSeen;
 document.addEventListener('pointerdown', e => { lastDown = e.pointerType; if (e.pointerType === 'pen') penUntil = performance.now() + 1e9; }, true);
 document.addEventListener('pointerup', e => { if (e.pointerType === 'pen') penUntil = performance.now() + 900; }, true);
 const PAD = () => $('waPad');
+let padCx = null;
 function padDraw() {
-  const c = PAD(); if (!c) return;
+  const c = PAD(); if (!c) { padCx = null; return; }
   const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
   if (c.width !== Math.round(r.width * d) || c.height !== Math.round(r.height * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
   const x = c.getContext('2d');
   x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, r.width, r.height);
-  x.strokeStyle = getComputedStyle(c).color; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.strokeStyle = x.fillStyle = getComputedStyle(c).color; x.lineCap = 'round'; x.lineJoin = 'round';
   for (const s of strokes) drawStroke(x, s);
+  padCx = x;
+}
+// 線はなめらかに(点と点の中間を曲線でつなぐ)。太さは筆圧で少しだけ変える
+const lw = p => 1.7 + 2.1 * p;
+function seg(x, s, i) {
+  const p1 = s[i - 1], p2 = s[i], p0 = s[i - 2] || p1;
+  x.lineWidth = lw(p2[2]);
+  x.beginPath(); x.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+  x.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2); x.stroke();
+}
+function tail(x, s) { // 最後の点まで線をのばす
+  const n = s.length; if (n < 2) return;
+  const p1 = s[n - 2], p2 = s[n - 1];
+  x.lineWidth = lw(p2[2]); x.beginPath(); x.moveTo((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2); x.lineTo(p2[0], p2[1]); x.stroke();
 }
 function drawStroke(x, s) {
-  for (let i = 1; i < s.length; i++) {
-    x.lineWidth = 1.6 + 2.2 * (s[i][2] || .5);
-    x.beginPath(); x.moveTo(s[i - 1][0], s[i - 1][1]); x.lineTo(s[i][0], s[i][1]); x.stroke();
-  }
-  if (s.length === 1) { x.beginPath(); x.arc(s[0][0], s[0][1], 1.6, 0, 7); x.fillStyle = x.strokeStyle; x.fill(); }
+  if (s.length === 1) { x.beginPath(); x.arc(s[0][0], s[0][1], lw(s[0][2]) / 2 + .4, 0, 7); x.fill(); return; }
+  for (let i = 1; i < s.length; i++) seg(x, s, i);
+  tail(x, s);
 }
 // 読み取り用:白地に黒、文字のある所だけ切り出して縮小
 function padPNG() {
@@ -173,27 +186,54 @@ function padPNG() {
   const cv = document.createElement('canvas'); cv.width = Math.ceil((c - a) * sc); cv.height = Math.ceil((d - b) * sc);
   const x = cv.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
-  x.setTransform(sc, 0, 0, sc, -a * sc, -b * sc); x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.setTransform(sc, 0, 0, sc, -a * sc, -b * sc); x.strokeStyle = x.fillStyle = '#000'; x.lineCap = 'round'; x.lineJoin = 'round';
   for (const s of strokes) drawStroke(x, s);
   return cv.toDataURL('image/png').split(',')[1];
 }
+const unselect = () => { try { const g = getSelection(); if (g && g.rangeCount) g.removeAllRanges(); } catch {} };
 function padBind() {
-  const c = PAD(); if (!c) return;
+  const c = PAD(); if (!c) { padCx = null; return; }
   padDraw();
-  const pt = e => { const r = c.getBoundingClientRect(); return [Math.round(e.clientX - r.left), Math.round(e.clientY - r.top), e.pointerType === 'pen' ? Math.round((e.pressure || .5) * 20) / 20 : .5]; };
+  // iPad の Safari が線の途中で「スクロール・文字選択・スクリブル」と勘違いして線を切らないようにする
+  const stop = e => { if (e.cancelable) e.preventDefault(); };
+  c.addEventListener('touchstart', stop, {passive: false});
+  c.addEventListener('touchmove', stop, {passive: false});
+  c.addEventListener('touchend', stop, {passive: false});
+  c.oncontextmenu = c.onselectstart = stop;
+  const pt = (e, prev) => {
+    const r = c.getBoundingClientRect();
+    let p = e.pointerType === 'pen' ? (e.pressure || .5) : .5;
+    if (prev) p = prev[2] * .7 + p * .3; // 筆圧のぶれをならす
+    return [Math.round((e.clientX - r.left) * 10) / 10, Math.round((e.clientY - r.top) * 10) / 10, Math.round(p * 100) / 100];
+  };
   c.onpointerdown = e => {
     if (e.pointerType === 'pen') { if (!H.penSeen) { H.penSeen = true; save(); } }
     else if (e.pointerType === 'touch' && penOnly()) { e.preventDefault(); return; } // ペンのみ:指・手のひらでは書かない
-    e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {} curId = e.pointerId;
-    cur = [pt(e)]; strokes.push(cur); padDraw(); padUI();
+    if (cur) return; // 書いている途中のもう1本の指は無視
+    e.preventDefault(); unselect();
+    try { c.setPointerCapture(e.pointerId); } catch {}
+    curId = e.pointerId;
+    if (!padCx) padDraw();
+    cur = [pt(e)]; strokes.push(cur);
+    drawStroke(padCx, cur); padUI();
   };
   c.onpointermove = e => {
     if (!cur || e.pointerId !== curId) return;
-    const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    for (const v of (ev.length ? ev : [e])) cur.push(pt(v));
-    padDraw();
+    e.preventDefault();
+    const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const v of (ev.length ? ev : [e])) {
+      const q = pt(v, cur[cur.length - 1]), l = cur[cur.length - 1];
+      if (Math.abs(q[0] - l[0]) + Math.abs(q[1] - l[1]) < .6) continue; // ほぼ同じ点は飛ばす
+      cur.push(q); seg(padCx, cur, cur.length - 1);
+    }
   };
-  c.onpointerup = c.onpointercancel = e => { if (e.pointerId !== curId) return; cur = null; if (H.penSeen && !$('waPen')) render(); }; // 初めてペンを使ったら「ペンのみ」ボタンを出す
+  const end = e => {
+    if (e.pointerId !== curId || !cur) return;
+    if (cur.length > 1) tail(padCx, cur);
+    cur = null; curId = null;
+    if (H.penSeen && !$('waPen')) render(); // 初めてペンを使ったら「ペンのみ」ボタンを出す
+  };
+  c.onpointerup = c.onpointercancel = c.onlostpointercapture = end;
 }
 function padUI() { const u = $('waUndo'), k = $('waWipe'), t = document.querySelector('.wapadbar span'); if (t) t.textContent = strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'; if (u) u.disabled = !strokes.length; if (k) k.disabled = !strokes.length; }
 addEventListener('resize', () => padDraw());
@@ -319,7 +359,7 @@ function bind() {
   if ($('waGo')) $('waGo').onclick = go;
   o.querySelectorAll('[data-hw]').forEach(b => b.onclick = () => { const v = b.dataset.hw === '1'; if (!!H.hw === v) return; H.hw = v; save(); err = ''; render(); });
   if ($('waPen')) $('waPen').onclick = () => { H.pen = !penOnly(); save(); render(); };
-  $('vWa').classList.toggle('wahw', !!H.hw && !(st && st.mode));
+  { const on = !!H.hw && !(st && st.mode); document.documentElement.classList.toggle('wahw', on); if (on) unselect(); }
   if ($('waUndo')) $('waUndo').onclick = () => { strokes.pop(); padDraw(); padUI(); };
   if ($('waWipe')) $('waWipe').onclick = () => { strokes = []; draft = ''; render(); };
   padBind();
