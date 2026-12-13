@@ -34,7 +34,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ja);overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 18px;cursor:pointer;font-weight:700;letter-spacing:.02em;transition:transform .12s ease,background .2s}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 18px;cursor:pointer;font-weight:700;letter-spacing:.02em;transition:transform .12s ease,background .2s}
 button:active:not(:disabled){transform:scale(.97)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
@@ -182,6 +182,10 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .wapad{display:block;width:100%;height:clamp(180px,34vh,320px);margin-top:8px;border-radius:16px;border:1px solid var(--line);color:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   background:var(--bg) repeating-linear-gradient(to bottom,transparent 0 63px,var(--line) 63px 64px) 0 8px/100% 64px}
 .wapadbar{display:flex;align-items:center;gap:6px;margin-top:6px}
+.wapadbar #waPen{font-weight:800}
+.wapadbar #waPen[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#vWa.wahw,#vWa.wahw *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#vWa.wahw textarea,#vWa.wahw input{-webkit-user-select:text;user-select:text}
 .wapadbar span{flex:1;font-size:12px;color:var(--sub)}
 .wapadbar button{min-height:34px;padding:0 12px;border-radius:10px;font-size:13px}
 .waread{margin:8px 0 0;font-size:13px;color:var(--sub)}
@@ -1110,7 +1114,7 @@ if (window.SAFE) {
 }
 }
 </script>
-<script>window.APPV = 'v26 (12/13)';</script>
+<script>window.APPV = 'v27 (12/14)';</script>
 <script>try{localStorage.setItem('stage','cal')}catch(e){}</script>
 <script src="cal.js"></script>
 <script>try{localStorage.setItem('stage','words')}catch(e){}</script>

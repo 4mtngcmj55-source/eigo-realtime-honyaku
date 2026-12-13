@@ -136,7 +136,17 @@ async function readHand(png) {
   try { return String(JSON.parse(text).text || '').replace(/\s+/g, ' ').trim(); } catch { throw new Error('手書きを読み取れませんでした。もう一度押してください。'); }
 }
 // ---------- 手書きパッド(Apple Pencil・指) ----------
-let strokes = [], penSeen = false, cur = null;
+let strokes = [], cur = null, curId = null, penUntil = 0, lastDown = '';
+// Apple Pencil のみ:一度ペンを使った端末では、はじめからペンだけで書く(指・手のひらは無視)
+const penOnly = () => H.pen !== false && !!H.penSeen;
+// ペンで書いている間とその直後は、手のひらが当たってもボタンが押されたり文字が選択されたりしないようにする
+['click', 'selectstart', 'contextmenu', 'dblclick'].forEach(t => document.addEventListener(t, e => {
+  if (!H.hw || !penOnly() || performance.now() > penUntil) return;
+  if (lastDown !== 'touch') return; // ペンでのタップはそのまま通す
+  if (e.target.closest && e.target.closest('#vWa')) { e.preventDefault(); e.stopPropagation(); }
+}, true));
+document.addEventListener('pointerdown', e => { lastDown = e.pointerType; if (e.pointerType === 'pen') penUntil = performance.now() + 1e9; }, true);
+document.addEventListener('pointerup', e => { if (e.pointerType === 'pen') penUntil = performance.now() + 900; }, true);
 const PAD = () => $('waPad');
 function padDraw() {
   const c = PAD(); if (!c) return;
@@ -172,20 +182,20 @@ function padBind() {
   padDraw();
   const pt = e => { const r = c.getBoundingClientRect(); return [Math.round(e.clientX - r.left), Math.round(e.clientY - r.top), e.pointerType === 'pen' ? Math.round((e.pressure || .5) * 20) / 20 : .5]; };
   c.onpointerdown = e => {
-    if (e.pointerType === 'pen') penSeen = true;
-    else if (penSeen && e.pointerType === 'touch') return; // ペンを使ったら手のひらは無視
-    e.preventDefault(); c.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'pen') { if (!H.penSeen) { H.penSeen = true; save(); } }
+    else if (e.pointerType === 'touch' && penOnly()) { e.preventDefault(); return; } // ペンのみ:指・手のひらでは書かない
+    e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {} curId = e.pointerId;
     cur = [pt(e)]; strokes.push(cur); padDraw(); padUI();
   };
   c.onpointermove = e => {
-    if (!cur || !c.hasPointerCapture(e.pointerId)) return;
+    if (!cur || e.pointerId !== curId) return;
     const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     for (const v of (ev.length ? ev : [e])) cur.push(pt(v));
     padDraw();
   };
-  c.onpointerup = c.onpointercancel = () => { cur = null; };
+  c.onpointerup = c.onpointercancel = e => { if (e.pointerId !== curId) return; cur = null; if (H.penSeen && !$('waPen')) render(); }; // 初めてペンを使ったら「ペンのみ」ボタンを出す
 }
-function padUI() { const u = $('waUndo'), k = $('waWipe'), t = document.querySelector('.wapadbar span'); if (t) t.textContent = strokes.length ? '' : 'Apple Pencil や指で英語を書いてね'; if (u) u.disabled = !strokes.length; if (k) k.disabled = !strokes.length; }
+function padUI() { const u = $('waUndo'), k = $('waWipe'), t = document.querySelector('.wapadbar span'); if (t) t.textContent = strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'; if (u) u.disabled = !strokes.length; if (k) k.disabled = !strokes.length; }
 addEventListener('resize', () => padDraw());
 // 「なんでこうなるの？」に答える(この問題についての短い会話)
 const QSYS = [
@@ -255,7 +265,7 @@ function render() {
     <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     ${done ? '' : `<div class="wamode" role="group" aria-label="書き方"><button data-hw="0" aria-pressed="${!H.hw}">⌨️ キーボード</button><button data-hw="1" aria-pressed="${!!H.hw}">✍️ 手書き</button></div>`}
     ${H.hw && !done ? `<canvas id="waPad" class="wapad" aria-label="手書きで英語を書く欄"></canvas>
-      <div class="wapadbar"><span>${strokes.length ? '' : 'Apple Pencil や指で英語を書いてね'}</span><button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
+      <div class="wapadbar"><span>${strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'}</span>${H.penSeen ? `<button id="waPen" aria-pressed="${penOnly()}">${penOnly() ? '✏️ ペンのみ' : '☝️ 指でも書ける'}</button>` : ''}<button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
       ${draft ? `<p class="waread">読み取り：<span lang="en">${esc(draft)}</span></p>` : ''}`
     : `<textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>`}
     ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? (busy === 'read' ? '読み取り中…' : '添削中…') : H.hw ? '読み取って添削' : '添削する'}</button></div>`}
@@ -308,6 +318,8 @@ function bind() {
   if ($('waPt')) $('waPt').onchange = () => { H.pt = H.pt || {}; H.pt[H.lv] = $('waPt').value; next(true); };
   if ($('waGo')) $('waGo').onclick = go;
   o.querySelectorAll('[data-hw]').forEach(b => b.onclick = () => { const v = b.dataset.hw === '1'; if (!!H.hw === v) return; H.hw = v; save(); err = ''; render(); });
+  if ($('waPen')) $('waPen').onclick = () => { H.pen = !penOnly(); save(); render(); };
+  $('vWa').classList.toggle('wahw', !!H.hw && !(st && st.mode));
   if ($('waUndo')) $('waUndo').onclick = () => { strokes.pop(); padDraw(); padUI(); };
   if ($('waWipe')) $('waWipe').onclick = () => { strokes = []; draft = ''; render(); };
   padBind();
