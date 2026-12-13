@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://translation.googleapis.com https://api.anthropic.com">
+<script>
+// 開くときに落ちた(前回の起動が最後まで終わらなかった)ら、次は「軽いモード」で開く。?safe でも軽いモード。
+(function(){var s=/[?&]safe/.test(location.search);try{var b=+(localStorage.getItem('boot')||0);if(b>=1)s=true;localStorage.setItem('boot',String(b+1));var ok=function(){try{localStorage.setItem('boot','0')}catch(e){}};addEventListener('pagehide',ok);addEventListener('load',function(){setTimeout(ok,6000)});}catch(e){}window.SAFE=s;if(s)document.documentElement.className+=' safe';})();
+</script>
 <meta name="theme-color" content="#0f3d3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -49,6 +53,9 @@ select{min-height:46px;border-radius:14px;border:1px solid var(--line);backgroun
 .brand h1 small{font:600 12px var(--ja);opacity:.7;margin-left:8px;letter-spacing:.08em;align-self:flex-end;padding-bottom:3px}
 button.chip{min-height:0;border:0;color:inherit;cursor:pointer}
 .chip{font:700 12px var(--ja);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+.safe *,.safe *::before,.safe *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;animation:none!important;transition:none!important}
+.safe .tabbar{background:var(--card)}
+.safenote{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---- 下のタブ ---- */
@@ -1085,7 +1092,14 @@ $('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 // ネット上(https)で開いたときだけ、すぐ開けるよう画面を保存する
-if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+if (window.SAFE) {
+  // 軽いモード:保存した画面(サービスワーカー)を消して、ネットから読み直す
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+  const n = document.createElement('div'); n.className = 'safenote'; n.setAttribute('role', 'status');
+  n.textContent = '前回うまく開けなかったので、軽いモード(効果・アニメーションなし)で開きました。タップで閉じます。';
+  n.onclick = () => n.remove(); document.body.appendChild(n); setTimeout(() => n.remove(), 8000);
+} else if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
   // 新しい版が入ったら、1回だけ自動で読み込み直して最新にする
   const had = !!navigator.serviceWorker.controller;
   let reloaded = false;
@@ -1094,7 +1108,7 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
 }
 }
 </script>
-<script>window.APPV = 'v24 (12/13)';</script>
+<script>window.APPV = 'v25 (12/13)';</script>
 <script src="cal.js"></script>
 <script src="words.js"></script>
 <script src="grammar.js"></script>

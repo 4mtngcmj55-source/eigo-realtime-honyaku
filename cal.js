@@ -5,7 +5,7 @@
 // ---------- 消音モード ----------
 // iPhoneの消音スイッチ(サイレント)がオンのときは、このページの効果音を鳴らさない(iOS 16.4以降のSafari)
 // ただし ambient のままだとマイクが使えないので、マイクを使う間だけ通常(auto)に戻す
-const setAS = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch {} };
+const setAS = t => { if (window.SAFE) return; try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch {} };
 setAS('ambient');
 window.AUDIO = {mic(on) { setAS(on ? 'auto' : 'ambient'); }};
 
@@ -73,7 +73,7 @@ const nextTier = n => TIERS.find(t => t[0] > n);
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let run = 0;
 function play(name) {
-  if (reduce()) return;
+  if (reduce() || window.SAFE) return;
   const cv = $('fx'), x = cv.getContext('2d'), dpr = devicePixelRatio || 1;
   const W = innerWidth, H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -129,7 +129,7 @@ let tt;
 function toast(h) { const e = $('toast'); e.innerHTML = h; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); }
 function popXP(n) { const e = document.createElement('div'); e.className = 'pop'; e.textContent = '+' + n + ' XP'; document.body.append(e); setTimeout(() => e.remove(), 1000); }
 function confetti() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.SAFE || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const c = $('fx'), x = c.getContext('2d'), W = c.width = innerWidth * devicePixelRatio, H = c.height = innerHeight * devicePixelRatio;
   const cols = ['#ff5a4e', '#ffd23f', '#16946f', '#2f6fe0', '#ffffff'];
   const ps = Array.from({length: 120}, () => ({x: W / 2, y: H * .35, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 7 + 4, c: cols[Math.random() * 5 | 0], a: Math.random() * 6}));
