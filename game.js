@@ -31,14 +31,17 @@ window.GateGame = (() => {
   const RATE = {1: [1.5, 2], 2: [2, 2], 3: [3, 1.5], 4: [4, 2], b: [3, 1]};
   const STARS = {1: '★', 2: '★★', 3: '★★★', 4: '★★★★'};
   // ゲートが来るまでの秒数:文の長さ(読む量)と難しさで決める。AIが秒数を考えたときはそれを使う(極端な値はならす)
+  // 単語だけの問題(「〇〇 = ( )」の形・宝箱)はテンポよく速めに
+  const isQuick = it => it.bonus || / = \( \)$/.test(it.s);
   const readSec = it => {
+    if (isQuick(it)) return Math.max(2.4, Math.min(3.6, 2.2 + (it.a + it.w).length * .05));
     const words = it.s.replace('( )', ' ').split(/\s+/).filter(Boolean).length, jp = (it.s.match(/[\u3000-\u9fff]/g) || []).length;
     const ch = (it.a + it.w).length;
     let t = 3 + words * .32 + jp * .12 + ch * .04 + ({1: 0, 2: .8, 3: 2, 4: 3, b: 0}[it.lv] || .8);
     return Math.max(4, Math.min(14, t));
   };
   const secOf = (it, ai) => { const h = readSec(it), a = Number(ai); return a >= 3 && a <= 15 ? Math.max(h * .7, Math.min(h * 1.4, a)) : h; };
-  const pace = s => s <= 5 ? 'はやい' : s <= 8 ? 'ふつう' : 'ゆっくり';
+  const pace = s => s <= 3.6 ? 'とてもはやい' : s <= 5 ? 'はやい' : s <= 8 ? 'ふつう' : 'ゆっくり';
   const fmt = v => String(v).replace(/\.0+$/, '');
   let WIDX = null;
   const lvOf = w => { WIDX = WIDX || new Map((window.WORDS || []).map((r, k) => [r[0], k])); const k = WIDX.get(String(w).toLowerCase()); return k == null ? 2 : k < 400 ? 1 : k < 800 ? 2 : 3; };
@@ -375,7 +378,7 @@ window.GateGame = (() => {
         : `<p class="w"><b lang="en">${esc(it.ab)}</b><span>${esc(meaning(it.ab))}</span></p>
         ${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.wb)}</b><span>${esc(meaning(it.wb))}</span></p>`}`}`;
       m.hidden = false;
-      S.phase = 'show'; S.t = right ? SHOW_OK : SHOW_NG;
+      S.phase = 'show'; S.t = isQuick(it) ? (right ? 1400 : 2600) : right ? SHOW_OK : SHOW_NG;   // 単語だけの問題は答えの表示も短く
       dots();
     };
     const toBoss = () => {
