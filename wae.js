@@ -235,7 +235,7 @@ function padBind() {
   };
   c.onpointerup = c.onpointercancel = c.onlostpointercapture = end;
 }
-function padUI() { const u = $('waUndo'), k = $('waWipe'), t = document.querySelector('.wapadbar span'); if (t) t.textContent = strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'; if (u) u.disabled = !strokes.length; if (k) k.disabled = !strokes.length; }
+function padUI() { const u = $('waUndo'), k = $('waWipe'), t = document.querySelector('.wapadbar span'); if (t) t.textContent = ''; if (u) u.disabled = !strokes.length; if (k) k.disabled = !strokes.length; }
 addEventListener('resize', () => padDraw());
 // 「なんでこうなるの？」に答える(この問題についての短い会話)
 const QSYS = [
@@ -307,11 +307,11 @@ function render() {
   const hintHTML = q.pt ? `<span class="hw"><b>${esc(q.pt)}</b>：${esc(q.tip)}</span>` : `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>`;
   h += `<div class="wacard">
     ${pts ? `<select id="waPt" class="wapt" aria-label="文法の項目"><option value="">すべての文法項目(${pts.length})</option>${pts.map(p => `<option${p === cpt ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
-    <div class="watop"><span>${LVN[q.lv] || ''}・${q.pt ? esc(q.pt) : q.id[0] === 'e' ? '入試レベル' : '例文'}</span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
+    <div class="watop"><span></span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
     <div class="waq">${esc(q.ja)}</div>
     <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     ${done ? '' : `<div class="wamode" role="group" aria-label="書き方"><button data-hw="0" aria-pressed="${!H.hw}">⌨️ キーボード</button><button data-hw="1" aria-pressed="${!!H.hw}">✍️ 手書き</button></div>`}
-    ${H.hw && !done ? `<div class="wapadbar"><span>${strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'}</span>${H.penSeen ? `<button id="waPen" aria-pressed="${penOnly()}">${penOnly() ? '✏️ ペンのみ' : '☝️ 指でも書ける'}</button>` : ''}<button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
+    ${H.hw && !done ? `<div class="wapadbar"><span></span>${H.penSeen ? `<button id="waPen" aria-pressed="${penOnly()}">${penOnly() ? '✏️ ペンのみ' : '☝️ 指でも書ける'}</button>` : ''}<button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
       <canvas id="waPad" class="wapad" aria-label="手書きで英語を書く欄"></canvas>
       ${draft ? `<p class="waread">読み取り：<span lang="en">${esc(draft)}</span></p>` : ''}`
     : `<textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>`}
@@ -348,7 +348,7 @@ function render() {
       ${qerr ? `<div class="waerr">${esc(qerr)}</div>` : ''}
       ${qa.length >= 20 ? '<p class="wanote">この問題での質問はここまでです。</p>' : `<div class="waqin"><textarea id="waQ" rows="2" placeholder="なんでこうなるの？など質問できます" aria-label="質問">${esc(qdraft)}</textarea><button class="pri" id="waAsk"${qbusy ? ' disabled' : ''}>送る</button></div>`}
       <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext">次の問題</button></div></div>`;
-  } else h += `<div class="wacard waph"><div class="wasec">① 答え ② 添削</div><p class="wanote">${H.hw ? '右の欄に英語を手書きして「読み取って添削」' : '英語を書いて「添削する」'}を押すと、ここに答えと添削(文法・単語の説明つき)が出ます。<br>「答えを見る」はAPIを使わずに答えだけ出します。</p></div>`;
+  } else h += `<div class="wacard waph"><div class="wasec">① 答え ② 添削</div></div>`;
   h = `<div class="wagrid"><div class="wamain">${main}</div><div class="waside">${h}</div></div>`;
   if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}</span><b>${esc(r.c)}</b></button>`).join('');
   $('waOut').innerHTML = h;

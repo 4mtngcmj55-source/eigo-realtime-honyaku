@@ -27,7 +27,30 @@ window.GateGame = (() => {
   const meaning = b => { const r = (window.WORDS || []).find(r => r[0] === b); return r ? r[2] : ''; };
   const GATE_D = 1.5;          // ゲートが現れる奥行き
   const SHOW_OK = 3000, SHOW_NG = 4200;   // 通過後に意味を見せる時間(ミリ秒)
-  const bossHP = n => START * 2 ** Math.max(1, n - 4);   // 10問なら640:正解が不正解より6問以上多いと勝てる(8問正解)
+  // 難しさごとの倍率 [正解のとき×, まちがえたとき÷]。難しいほど高配当・低リスク。b は宝箱(サービス問題)
+  const RATE = {1: [1.5, 2], 2: [2, 2], 3: [3, 1.5], 4: [4, 2], b: [3, 1]};
+  const STARS = {1: '★', 2: '★★', 3: '★★★', 4: '★★★★'};
+  const fmt = v => String(v).replace(/\.0+$/, '');
+  let WIDX = null;
+  const lvOf = w => { WIDX = WIDX || new Map((window.WORDS || []).map((r, k) => [r[0], k])); const k = WIDX.get(String(w).toLowerCase()); return k == null ? 2 : k < 400 ? 1 : k < 800 ? 2 : 3; };
+  // ボスの体力:全問正解した数から「ふつうの問題2問ぶん」の失敗を引いた数(8割ほど正解すれば勝てる)
+  const bossHP = items => {
+    const base = items.filter(it => !it.bonus);
+    let lg = Math.log(START);
+    for (const it of items) lg += Math.log(it.ok);
+    const avg = base.reduce((t, it) => t + Math.log(it.ok) + Math.log(it.ng), 0) / Math.max(1, base.length);
+    const v = Math.exp(lg - 2 * avg), p = 10 ** Math.max(0, Math.floor(Math.log10(v)) - 1);
+    return Math.max(START + 1, Math.round(v / p) * p);   // きりのいい数に
+  };
+  // 宝箱(サービス問題):基本の単語で、まちがえても減らない
+  const bonusItem = () => {
+    const W = window.WORDS || [];
+    if (W.length < 20) return null;
+    const i = Math.random() * Math.min(200, W.length) | 0; let k;
+    do { k = Math.random() * Math.min(200, W.length) | 0; } while (k === i || W[k][1] !== W[i][1]);
+    const m = W[i][2].split('；')[0];
+    return {s: `「${m}」= ( )`, a: W[i][0], w: W[k][0], j: '', ab: W[i][0], wb: W[k][0], nt: '', bonus: true, lv: 'b', ok: RATE.b[0], ng: RATE.b[1], left: Math.random() < .5};
+  };
   const FONT = '"Avenir Next","Helvetica Neue","Segoe UI",system-ui,sans-serif';
   const SERIF = '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif';
   const C = {sky1: '#0b2a33', sky2: '#1f6f6a', hill: '#134e4a', hill2: '#0e3b3a', grass: '#14785c', grass2: '#10664e',
@@ -143,12 +166,13 @@ window.GateGame = (() => {
 
   // ゲームタブの「文法」「難問」:AIが問題文・正解・まちがいの選択肢・一言解説を作る
   const FSCHEMA = {type: 'object', additionalProperties: false, required: ['questions'], properties: {questions: {type: 'array', items: {
-    type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'wrong', 'ja', 'note'], properties: {
+    type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'wrong', 'ja', 'note', 'level'], properties: {
       sentence: {type: 'string', description: 'One English sentence with exactly one blank written as ( ).'},
       answer: {type: 'string', description: 'What fills the blank correctly: 1 to 3 words.'},
       wrong: {type: 'string', description: 'A tempting wrong choice of the same kind: 1 to 3 words. It must make the sentence wrong.'},
       ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'},
-      note: {type: 'string', description: 'Why the answer is right, in simple Japanese, about 30 characters.'}}}}}};
+      note: {type: 'string', description: 'Why the answer is right, in simple Japanese, about 30 characters.'},
+      level: {type: 'integer', enum: [1, 2, 3, 4], description: 'Difficulty for a Japanese high school student: 1 easy (junior high), 2 standard, 3 hard (university entrance), 4 very hard (top universities).'}}}}}};
   async function aiFree(o) {
     const key = getKey();
     if (!key) throw new Error('APIキーが入っていません。');
@@ -182,7 +206,7 @@ window.GateGame = (() => {
       if ((s.match(/\( \)/g) || []).length !== 1 || seenS.has(s)) continue;
       const fine = t => t && t.length <= 28 && t.split(/\s+/).length <= 3 && /^[a-z0-9][a-z0-9' .,-]*$/i.test(t);
       if (!fine(a) || !fine(w) || a.toLowerCase() === w.toLowerCase()) continue;
-      seenS.add(s); ok.push([s, a, w, String(x.ja || ''), a, w, String(x.note || '').slice(0, 90)]);
+      seenS.add(s); ok.push([s, a, w, String(x.ja || ''), a, w, String(x.note || '').slice(0, 90), [1, 2, 3, 4].includes(x.level) ? x.level : 2]);
       if (ok.length === N_Q) break;
     }
     if (ok.length < 5) throw new Error('AIの問題がうまく作れませんでした。');
@@ -225,22 +249,23 @@ window.GateGame = (() => {
 
   function intro(o) {
     stop();
-    const hp = bossHP(N_Q), key = getKey();
+    const key = o.noAI ? '' : getKey();
     o.el.innerHTML = `<div class="gg-intro">
       <div class="gg-hero" aria-hidden="true"><span class="gg-gate a">?</span><span class="gg-gate b">?</span></div>
       <p class="gg-kicker">${esc(o.title)}・ゲーム</p>
       <h3 class="gg-title">ワード・ゲートラン</h3>
       <ul class="gg-rule">
-        <li><b>正しい単語</b>のゲートを通ると、仲間が<b class="gg-plus">×2</b></li>
-        <li>間違えると、仲間が<b class="gg-minus">÷2</b></li>
-        <li>${N_Q}問のあとに<b>ボス</b>(体力 <b class="num">${hp}</b>)が登場。仲間が体力以上なら勝ち、足りなければ負け</li>
+        <li><b>正しい答え</b>のゲートを通ると仲間が増え、間違えると減る</li>
+        <li>難しい問題ほど高配当:<b>★</b> <b class="gg-plus">×1.5</b>/<b class="gg-minus">÷2</b>・<b>★★</b> <b class="gg-plus">×2</b>/<b class="gg-minus">÷2</b>・<b>★★★</b> <b class="gg-plus">×3</b>/<b class="gg-minus">÷1.5</b>・<b>★★★★</b> <b class="gg-plus">×4</b>/<b class="gg-minus">÷2</b></li>
+        <li>途中で<b>🎁 宝箱</b>が出たらチャンス!正解で<b class="gg-plus">×3</b>、まちがえても減らない</li>
+        <li>${N_Q}問のあとに<b>ボス</b>が登場。体力は問題の難しさで決まり、仲間が体力以上なら勝ち</li>
         <li>動かし方:画面を左右になぞる/◀ ▶ ボタン/キーボードの ← →</li>
       </ul>
-      <div class="gg-key">${key
+      ${o.noAI ? '' : `<div class="gg-key">`}${o.noAI ? '' : key
         ? `<p><b>AIモード</b>:スタートのたびに、Claude が${o.aiNote || 'このユニットの単語'}で<b>新しい問題</b>を作ります。</p><p class="gg-small">使うモデル:${esc(model())}(「翻訳の設定」で変更)・1回ごとに少し料金がかかります</p>`
         : `<label for="ggKey"><b>Claude の APIキー</b>(入れると、毎回AIが新しい問題を作ります)</label>
            <input id="ggKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…">
-           <p class="gg-small">キーはこの端末にだけ保存し、Anthropic以外には送りません(英会話・和英と共通)。入れなくても、アプリに入っている問題で遊べます。</p>`}</div>
+           <p class="gg-small">キーはこの端末にだけ保存し、Anthropic以外には送りません(英会話・和英と共通)。入れなくても、アプリに入っている問題で遊べます。</p>`}${o.noAI ? '' : '</div>'}
       <p class="gg-best">スタート時の仲間 <b class="num">${START}</b>人・最高記録 <b class="num">${o.best || 0}</b>人</p>
       <div class="rbtn"><button class="pri gg-go" id="ggGo">${key ? 'AIの新しい問題でスタート' : 'スタート'}</button>${key ? '<button id="ggLocal">AIを使わずに遊ぶ</button>' : ''}<button id="ggBack">${esc(o.backLabel || 'トレーニングへ')}</button></div></div>`;
     const k = o.el.querySelector('#ggKey');
@@ -248,7 +273,7 @@ window.GateGame = (() => {
     const setKeyUI = v => { o.el.querySelector('#ggGo').textContent = v ? 'AIの新しい問題でスタート' : 'スタート'; };
     o.el.querySelector('#ggGo').onclick = () => {
       if (k && k.value.trim()) store.set('ckey', k.value.trim());
-      prepare(o, !!getKey());
+      prepare(o, !o.noAI && !!getKey());
     };
     if (o.el.querySelector('#ggLocal')) o.el.querySelector('#ggLocal').onclick = () => prepare(o, false);
     o.el.querySelector('#ggBack').onclick = () => o.onBack();
@@ -263,9 +288,14 @@ window.GateGame = (() => {
       <div class="gg-ctl"><button id="ggL"></button><button id="ggR"></button></div></div>`;
     const q = s => o.el.querySelector(s), cv = q('#ggCv'), cx = cv.getContext('2d');
     o.last = qs;
-    const items = shuffle(qs).map(([s, a, w, j, ab, wb, nt]) => ({s, a, w, j, ab: ab || a, wb: wb || w, nt, left: Math.random() < .5}));
+    const items = shuffle(qs).map(([s, a, w, j, ab, wb, nt, lv]) => {
+      lv = RATE[lv] ? lv : lvOf(ab || a);
+      return {s, a, w, j, ab: ab || a, wb: wb || w, nt, lv, ok: RATE[lv][0], ng: RATE[lv][1], left: Math.random() < .5};
+    });
+    if (o.bonus !== false) { const b = bonusItem(); if (b) items.splice(3 + (Math.random() * Math.max(1, items.length - 5) | 0), 0, b); }   // 途中に宝箱を1つ
+    const hp0 = bossHP(items);
     const S = R = {o, items, i: 0, n: START, X: 0, tX: 0, phase: 'run', t: 0, scroll: 0, travel: 0, spawn: 0, v: 0, fx: [], parts: [], shake: 0,
-      res: [], log: [], raf: 0, last: 0, paused: false, hp: bossHP(items.length), bossMax: bossHP(items.length), geo: null};
+      res: [], log: [], raf: 0, last: 0, paused: false, hp: hp0, bossMax: hp0, geo: null};
 
     const dots = () => { q('#ggD').innerHTML = S.items.map((_, k) => `<i class="${k < S.res.length ? (S.res[k] ? 'o' : 'x') : k === S.i && S.phase !== 'boss' ? 'now' : ''}"></i>`).join('') + `<i class="boss${S.phase === 'boss' || S.phase === 'fight' ? ' now' : ''}"></i>`; };
     const setQ = () => {
@@ -273,7 +303,8 @@ window.GateGame = (() => {
       q('#ggN').textContent = `Q${S.i + 1}/${S.items.length}`;
       q('#ggQ').innerHTML = esc(it.s).replace('( )', '<span class="gg-blank">?</span>');
       q('#ggQ').lang = 'en';
-      q('#ggJ').textContent = '';
+      q('#ggJ').innerHTML = it.bonus ? '<span class="gg-tag gg-bonus">🎁 宝箱チャンス!正解で×3・まちがえても減らない</span>'
+        : `<span class="gg-tag lv${it.lv}">${STARS[it.lv]} 正解×${fmt(it.ok)}・まちがい÷${fmt(it.ng)}</span>`;
       q('#ggM').hidden = true;
       // ゲートが奥から手前まで来る時間。道も同じ速さ(奥行き/ミリ秒)で流れる
       S.dur = Math.max(6500, 10000 - S.i * 350);
@@ -311,12 +342,12 @@ window.GateGame = (() => {
     };
     const resolve = () => {
       const it = S.items[S.i], left = S.X < 0, right = left === it.left, prev = S.n;
-      S.n = right ? S.n * 2 : Math.max(1, Math.floor(S.n / 2));
+      S.n = right ? Math.round(S.n * it.ok) : Math.max(1, Math.floor(S.n / it.ng));
       S.res.push(right);
       S.log.push({it, right});
       S.hit = {right, left};
       const g = S.geo;
-      S.fx.push({text: right ? '×2' : '÷2', sub: `${prev} → ${S.n}`, c: right ? C.ok : C.ng, t: 0});
+      S.fx.push({text: right ? '×' + fmt(it.ok) : it.ng === 1 ? 'セーフ' : '÷' + fmt(it.ng), sub: `${prev} → ${S.n}`, c: right ? C.ok : C.ng, t: 0});
       if (right) { burst(g.px, g.gy - 30, [C.yel, C.ok, '#fff']); o.se('ok'); }
       else { if (!calm()) S.shake = 380; o.se('ng'); }
       q('#ggQ').innerHTML = esc(it.s).replace('( )', `<b class="gg-ans">${esc(it.a)}</b>`);
@@ -324,7 +355,7 @@ window.GateGame = (() => {
       // 単語の意味を大きく見せる(正解3秒・不正解4秒ほど)
       const m = q('#ggM');
       m.className = 'gg-mean ' + (right ? 'gg-good' : 'gg-bad');
-      m.innerHTML = `<p class="h">${right ? '正解! 仲間×2' : '不正解… 仲間÷2'}</p>
+      m.innerHTML = `<p class="h">${right ? `${it.bonus ? '🎁 ' : ''}正解! 仲間×${fmt(it.ok)}` : it.ng === 1 ? '不正解…でも宝箱なので減らない' : `不正解… 仲間÷${fmt(it.ng)}`}</p>
         ${it.nt || !meaning(it.ab) ? `<p class="w"><b lang="en">${esc(it.a)}</b><span>${esc(it.nt || it.j)}</span></p>${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.w)}</b></p>`}`
         : `<p class="w"><b lang="en">${esc(it.ab)}</b><span>${esc(meaning(it.ab))}</span></p>
         ${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.wb)}</b><span>${esc(meaning(it.wb))}</span></p>`}`}`;
@@ -400,7 +431,7 @@ window.GateGame = (() => {
       const words = it.left ? [it.a, it.w] : [it.w, it.a];
       [[-.97, -.05], [.05, .97]].forEach(([xa, xb], k) => {
         const A = proj(d, xa), B = proj(d, xb), s = A.s, h = 132 * s, bh = 48 * s, y0 = A.y - h;
-        let c1 = C.gate, c2 = C.gate2, glow = 'rgba(120,160,255,.18)';
+        let c1 = it.bonus ? '#f5b81c' : C.gate, c2 = it.bonus ? '#e8791a' : C.gate2, glow = it.bonus ? 'rgba(255,200,60,.22)' : 'rgba(120,160,255,.18)';
         if (S.hit) {
           const isAns = (k === 0) === it.left, chosen = (k === 0) === S.hit.left;
           if (isAns) { c1 = c2 = C.ok; glow = 'rgba(47,211,155,.3)'; }
@@ -423,6 +454,7 @@ window.GateGame = (() => {
         if (tw > B.x - A.x + 4) return;   // まだ遠くて収まらないうちは文字を出さない(重なり防止。単語は下のボタンに出ている)
         if (tw > B.x - A.x - 6 * s) { rr(mid - tw / 2 - 4, ty - fs * .7, tw + 8, fs * 1.4, 6); cx.fillStyle = c1; cx.fill(); }
         txt(words[k], mid, ty, fs, '#fff', 800);
+        if (it.bonus && !S.hit) txt('🎁', mid, y0 - 4 * s - 22 * s, clamp(34 * s, 14, 34), '#fff', 400);   // 宝箱の目印
       });
     };
 
@@ -559,11 +591,11 @@ window.GateGame = (() => {
       <div class="sc num">${power}<small>人</small></div>
       <p>ボスの体力 <b class="num">${S.bossMax}</b>・正解 <b class="num">${ok}</b> / ${S.items.length}・最高記録 <b class="num">${o.best}</b>人</p>
       ${newBest ? '<p class="stamp">新記録</p>' : ''}
-      ${S.win ? '' : `<p class="muted">あと${Math.max(1, Math.ceil(Math.log2(S.bossMax / Math.max(1, power))))}回 ×2 できれば勝てました。間違えた問題を見直そう</p>`}
+      ${S.win ? '' : `<p class="muted">あと仲間が${Math.max(1, S.bossMax - power)}人いれば勝てました。間違えた問題を見直そう</p>`}
       <ol class="gg-list">${S.log.map(l => `<li class="${l.right ? 'gg-o' : 'gg-x'}"><span class="mk">${l.right ? '○' : '×'}</span><div><p lang="en">${esc(l.it.s).replace('( )', `<b>${esc(l.it.a)}</b>`)}</p>
         <p class="muted">${l.right ? '' : `選んだのは ${esc(l.it.w)}・`}${esc(l.it.j)}${l.it.nt ? `<br>💡 ${esc(l.it.nt)}` : ''}</p></div></li>`).join('')}</ol>
       <div class="rbtn"><button class="pri" id="ggAgain">${o.ai ? 'AIの新しい問題でもう一度' : '新しい問題でもう一度'}</button><button id="ggSame">同じ問題でもう一度</button><button id="ggBack">${esc(o.backLabel || 'トレーニングへ')}</button></div></div>`;
-    o.el.querySelector('#ggAgain').onclick = () => prepare(o, o.ai && !!getKey());
+    o.el.querySelector('#ggAgain').onclick = () => prepare(o, !o.noAI && o.ai && !!getKey());
     o.el.querySelector('#ggSame').onclick = () => play(o, o.last);
     o.el.querySelector('#ggBack').onclick = () => o.onBack();
   }
