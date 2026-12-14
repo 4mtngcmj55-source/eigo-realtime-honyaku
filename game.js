@@ -104,6 +104,13 @@ window.GateGame = (() => {
   }
   const seenKey = u => 'ggSeen' + u;
   const seenGet = u => { try { return JSON.parse(store.get(seenKey(u)) || '[]'); } catch { return []; } };
+  // まちがえた問題を覚えておき、次の「新しい問題」で苦手をねらって出す
+  const missKey = u => 'ggMiss' + u;
+  const missGet = u => { try { return JSON.parse(store.get(missKey(u)) || '[]'); } catch { return []; } };
+  const missAdd = (u, xs) => store.set(missKey(u), JSON.stringify(missGet(u).concat(xs).slice(-12)));
+  const missText = u => missGet(u).map(m => `- ${m.s.replace('( )', '[' + m.a + ']')}  (correct: ${m.a} / student chose: ${m.w}${m.nt ? ' / point: ' + m.nt : ''})`).join('\n');
+  const MISS_NOTE = '\n\nThe student recently got these questions WRONG:\n';
+  const MISS_ASK = '\nLook at the tendency of these mistakes (which grammar points, which kinds of words or confusions). Make about half of the new questions target the same weak points with DIFFERENT new sentences, and the rest on other topics.';
   const seenAdd = (u, ss) => store.set(seenKey(u), JSON.stringify(seenGet(u).concat(ss).slice(-40)));
 
   const QSCHEMA = {
@@ -140,6 +147,7 @@ window.GateGame = (() => {
       output_config: {effort: 'low', format: {type: 'json_schema', schema: QSCHEMA}},
       system: QSYS,
       messages: [{role: 'user', content: `Target words (use only these):\n${o.words.map(w => `${w.w}: ${w.m}`).join('\n')}\n\nWrite ${N_Q} questions. Each question must use a different target word as its answer.` +
+        (missGet(o.unit).length ? MISS_NOTE + missText(o.unit) + MISS_ASK + ' Prefer the missed target words as answers when they are in the list.' : '') +
         (seen.length ? `\n\nThese sentences were used before. Write new ones that are clearly different:\n${seen.join('\n')}` : '')}]
     };
     const headers = {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true'};
@@ -194,6 +202,7 @@ window.GateGame = (() => {
     const m = model(), seen = seenGet(o.unit).slice(-30);
     const body = {model: m, max_tokens: 4000, output_config: {effort: 'low', format: {type: 'json_schema', schema: FSCHEMA}}, system: o.gen.sys,
       messages: [{role: 'user', content: o.gen.user + `\n\nWrite ${N_Q} questions, each testing something different. Exactly one blank "( )" per sentence. Only the answer may be correct.` +
+        (missGet(o.unit).length ? MISS_NOTE + missText(o.unit) + MISS_ASK : '') +
         (seen.length ? `\n\nThese sentences were used before. Write new ones that are clearly different:\n${seen.join('\n')}` : '')}]};
     const headers = {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true'};
     if (m === 'claude-opus-5-5') { headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
@@ -233,7 +242,13 @@ window.GateGame = (() => {
   async function prepare(o, ai) {
     stop();
     o.ai = ai;
-    if (!ai) { play(o, pickSet(pool(o), N_Q)); return; }
+    if (!ai) {
+      // AIなし:まちがえた単語・文法の問題を先に(最大4問)、残りは新しい問題
+      const miss = new Set(missGet(o.unit).map(m => String(m.a).toLowerCase())), all = shuffle(pool(o));
+      const weak = all.filter(q => miss.has(String(q[1]).toLowerCase()) || miss.has(String(q[4]).toLowerCase())).slice(0, 4);
+      play(o, weak.concat(pickSet(all.filter(q => !weak.includes(q)), N_Q - weak.length, new Set(weak.map(q => q[4])))));
+      return;
+    }
     const tok = o.tok = {};
     o.el.innerHTML = `<div class="gg-intro gg-load" role="status"><div class="gg-spin" aria-hidden="true"></div>
       <p class="gg-big">AIが${esc(o.title)}の新しい問題を作っています…</p><p class="gg-best">10〜20秒ほどかかります</p>
@@ -378,7 +393,9 @@ window.GateGame = (() => {
         : `<p class="w"><b lang="en">${esc(it.ab)}</b><span>${esc(meaning(it.ab))}</span></p>
         ${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.wb)}</b><span>${esc(meaning(it.wb))}</span></p>`}`}`;
       m.hidden = false;
-      S.phase = 'show'; S.t = isQuick(it) ? (right ? 1400 : 2600) : right ? SHOW_OK : SHOW_NG;   // 単語だけの問題は答えの表示も短く
+      S.phase = 'show'; S.t = it.nt ? 8000 : isQuick(it) ? (right ? 1400 : 2600) : right ? SHOW_OK : SHOW_NG;   // 解説つき(文法・難問)は8秒、単語だけの問題は短く
+      m.insertAdjacentHTML('beforeend', `<button class="gg-skip" type="button">次へ ▶</button>`);
+      m.querySelector('.gg-skip').onclick = () => { if (S.phase === 'show') S.t = 0; };
       dots();
     };
     const toBoss = () => {
@@ -602,6 +619,10 @@ window.GateGame = (() => {
     const S = R, o = S.o;
     stop();
     const power = S.n0, newBest = power > (o.best || 0), ok = S.res.filter(Boolean).length;
+    const got = new Set(S.log.filter(l => l.right).map(l => String(l.it.a).toLowerCase()));
+    store.set(missKey(o.unit), JSON.stringify(missGet(o.unit).filter(m => !got.has(String(m.a).toLowerCase()))));   // 今回正解できたものは苦手リストから外す
+    missAdd(o.unit, S.log.filter(l => !l.right && !l.it.bonus).map(l => ({s: l.it.s, a: l.it.a, w: l.it.w, nt: l.it.nt || ''})));
+    const nMiss = missGet(o.unit).length;
     if (newBest) { o.best = power; o.onBest(power); }
     if (S.win && ok === S.items.length) o.confetti();
     o.el.innerHTML = `<div class="qbox res gg-res ${S.win ? 'win' : 'lose'}"><p class="muted">${esc(o.title)}・ワード・ゲートラン</p>
@@ -612,7 +633,7 @@ window.GateGame = (() => {
       ${S.win ? '' : `<p class="muted">あと仲間が${Math.max(1, S.bossMax - power)}人いれば勝てました。間違えた問題を見直そう</p>`}
       <ol class="gg-list">${S.log.map(l => `<li class="${l.right ? 'gg-o' : 'gg-x'}"><span class="mk">${l.right ? '○' : '×'}</span><div><p lang="en">${esc(l.it.s).replace('( )', `<b>${esc(l.it.a)}</b>`)}</p>
         <p class="muted">${l.right ? '' : `選んだのは ${esc(l.it.w)}・`}${esc(l.it.j)}${l.it.nt ? `<br>💡 ${esc(l.it.nt)}` : ''}</p></div></li>`).join('')}</ol>
-      <div class="rbtn"><button class="pri" id="ggAgain">${o.ai ? 'AIの新しい問題でもう一度' : '新しい問題でもう一度'}</button><button id="ggSame">同じ問題でもう一度</button><button id="ggBack">${esc(o.backLabel || 'トレーニングへ')}</button></div></div>`;
+      <div class="rbtn"><button class="pri" id="ggAgain">${nMiss ? (o.ai ? 'まちがえた所をふまえてAIが新しい問題を作る' : 'まちがえた所を中心に新しい問題で') : o.ai ? 'AIの新しい問題でもう一度' : '新しい問題でもう一度'}</button><button id="ggSame">同じ問題でもう一度</button><button id="ggBack">${esc(o.backLabel || 'トレーニングへ')}</button></div></div>`;
     o.el.querySelector('#ggAgain').onclick = () => prepare(o, !o.noAI && o.ai && !!getKey());
     o.el.querySelector('#ggSame').onclick = () => play(o, o.last);
     o.el.querySelector('#ggBack').onclick = () => o.onBack();
