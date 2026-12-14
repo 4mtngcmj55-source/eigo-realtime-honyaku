@@ -117,7 +117,7 @@ window.GateGame = (() => {
         wrong: {type: 'string', description: 'The wrong choice: another target word in the same grammatical form as answer.'},
         wrong_base: {type: 'string', description: 'Dictionary form of wrong, exactly as in the target word list.'},
         ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'},
-        seconds: {type: 'integer', minimum: 3, maximum: 15, description: 'Seconds a Japanese high school student needs to read the sentence and choose: short and easy about 4, long or hard up to 12-15.'}
+        seconds: {type: 'integer', description: 'Whole number from 3 to 15. Seconds a Japanese high school student needs to read the sentence and choose: short and easy about 4, long or hard up to 12-15.'}
       }}}}
   };
   const QSYS = [
@@ -186,7 +186,7 @@ window.GateGame = (() => {
       wrong: {type: 'string', description: 'A tempting wrong choice of the same kind: 1 to 3 words. It must make the sentence wrong.'},
       ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'},
       note: {type: 'string', description: 'Why the answer is right, in simple Japanese, about 30 characters.'},
-      seconds: {type: 'integer', minimum: 3, maximum: 15, description: 'Seconds a Japanese high school student needs to read the sentence and choose: short and easy about 4, long or hard up to 12-15.'},
+      seconds: {type: 'integer', description: 'Whole number from 3 to 15. Seconds a Japanese high school student needs to read the sentence and choose: short and easy about 4, long or hard up to 12-15.'},
       level: {type: 'integer', enum: [1, 2, 3, 4], description: 'Difficulty for a Japanese high school student: 1 easy (junior high), 2 standard, 3 hard (university entrance), 4 very hard (top universities).'}}}}}};
   async function aiFree(o) {
     const key = getKey();
