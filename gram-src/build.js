@@ -1,4 +1,4 @@
-// gram-src/0.txt(超基礎)・1.txt(文法)から grammar.js を作る。 node gram-src/build.js
+// gram-src/0.txt(習得)・1.txt(文法)から grammar.js を作る。 node gram-src/build.js
 const fs = require('fs'), path = require('path');
 const out = [];
 for (const [f, lv] of [['0.txt', 0], ['1.txt', 4]]) {
@@ -14,4 +14,4 @@ for (const [f, lv] of [['0.txt', 0], ['1.txt', 4]]) {
   console.log(f, n);
 }
 fs.writeFileSync(path.join(__dirname, '..', 'grammar.js'),
-  '// 和英の文法問題。[レベル(0=超基礎 4=文法), 文法項目, ポイント, 日本語, 模範解答]\nwindow.GRAM=' + JSON.stringify(out) + ';\n');
+  '// 和英の文法問題。[レベル(0=習得 4=文法), 文法項目, ポイント, 日本語, 模範解答]\nwindow.GRAM=' + JSON.stringify(out) + ';\n');

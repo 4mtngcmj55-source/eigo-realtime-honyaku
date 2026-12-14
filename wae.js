@@ -17,14 +17,17 @@ W.forEach((r, i) => {
   const e = EX[i];
   if (e) Q.push({id: 'e' + i, i, lv, ja: e[3], en: e[0].replace('( )', e[1])});
 });
-// 文法問題(grammar.js)。0=超基礎(中学文法) 4=文法(高校・入試)
+// 文法問題(grammar.js)。0=習得(品詞・基本文法) 4=文法(高校・入試)
 (window.GRAM || []).forEach((g, i) => Q.push({id: 'g' + i, lv: g[0] === 0 ? 0 : 'g', pt: g[1], tip: g[2], ja: g[3], en: g[4]}));
 const byId = new Map(Q.map(q => [q.id, q]));
 const PTS = lv => [...new Set(Q.filter(q => String(q.lv) === lv && q.pt).map(q => q.pt))];
 
-const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: [], back: [], fwd: []});
+const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: [], back: [], fwd: [], cq: {}, que: []});
 let H = blank();
 try { const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if (v && typeof v === 'object') H = Object.assign(blank(), v); } catch {}
+// AIに質問したあとに作る「質問した内容の練習問題」。端末に保存して、問題一覧にも加える
+const addCQ = c => byId.set(c.id, Object.assign({lv: H.lv, fu: true}, c));
+for (const c of Object.values(H.cq || {})) addCQ(c);
 const save = () => { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch {} };
 const getKey = () => { try { return localStorage.getItem('ckey') || ''; } catch { return ''; } };
 const setKey = k => { try { localStorage.setItem('ckey', k); } catch {} };
@@ -252,6 +255,42 @@ async function askQ(q, st) {
   return (await call({max_tokens: 900, system: QSYS, messages: msgs})).trim();
 }
 
+// 質問した内容をもとに、似たポイントの和英問題を3問作る
+const FSCHEMA = {type: 'object', additionalProperties: false, required: ['items'], properties: {items: {type: 'array', items: {
+  type: 'object', additionalProperties: false, required: ['ja', 'en', 'point', 'tip'], properties: {
+    ja: {type: 'string', description: 'A natural Japanese sentence for the student to translate.'},
+    en: {type: 'string', description: 'A natural model English translation.'},
+    point: {type: 'string', description: 'Short Japanese name of the grammar or word point practiced (about 10 characters).'},
+    tip: {type: 'string', description: 'One-line hint in simple Japanese (about 30 characters).'}}}}}};
+async function followUps(q, st) {
+  const asked = st.qa.filter(m => m.r === 'u').map(m => '- ' + m.t).join('\n');
+  const text = await call({max_tokens: 900, output_config: {format: {type: 'json_schema', schema: FSCHEMA}},
+    system: 'You make Japanese-to-English writing exercises for a Japanese high school student. Make exactly 3 new exercises that practice the same point the student asked about, with different sentences and situations, from easy to a little harder. Keep each sentence short (one sentence, 6-14 English words). Use everyday topics; no real people\'s names.',
+    messages: [{role: 'user', content: ctx(q, st.ans) + '\n\nThe student asked:\n' + asked}]});
+  let o; try { o = JSON.parse(text); } catch { throw new Error('練習問題を作れませんでした。'); }
+  return (o.items || []).filter(x => x && x.ja && x.en).slice(0, 3);
+}
+let fubusy = false;
+async function goNext() {
+  const qa = st && st.qa ? st.qa.filter(m => m.r === 'u') : [];
+  if (fubusy) return;
+  let fail = '';
+  if (qa.length && !st.fu && getKey()) {
+    fubusy = true; render();
+    try {
+      const q = byId.get(H.cur), xs = await followUps(q, st), ids = [];
+      st.fu = true;
+      xs.forEach((x, k) => { const id = 'f' + Date.now().toString(36) + k; const c = {id, ja: x.ja, en: x.en, pt: x.point, tip: x.tip}; H.cq[id] = c; addCQ(c); ids.push(id); });
+      // 古い練習問題は30問まで残す
+      const keys = Object.keys(H.cq); if (keys.length > 30) for (const k of keys.slice(0, keys.length - 30)) { if (!H.que.includes(k) && k !== H.cur) delete H.cq[k]; }
+      H.que = ids.concat(H.que).slice(0, 9);
+    } catch (e) { fail = '質問の練習問題を作れませんでした:' + (e.message || e); }
+    fubusy = false;
+  }
+  next();
+  if (fail) { err = fail; render(); }
+}
+
 // あなたの答え → 直した答え を単語ごとに比べて、消した所と足した所に色をつける
 function diff(a, b) {
   // 「me.I」のように句読点のあとの空白が抜けていても、別の単語として比べる
@@ -273,7 +312,7 @@ function diff(a, b) {
 
 // ---------- 画面 ----------
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-const LVN = {0: '超基礎', 1: '基礎', 2: '標準', 3: '発展', g: '文法', k: '覚えた語'};
+const LVN = {0: '習得', 1: '基礎', 2: '標準', 3: '発展', g: '文法', k: '覚えた語'};
 let busy = false, err = '', showKey = false, hint = false, draft = '', qbusy = false, qerr = '', qdraft = '';
 // st: 書いている途中 / 'model' 模範解答だけ見た / 'graded' 採点済み
 let st = null;
@@ -286,7 +325,7 @@ function keyBox() {
 }
 let lvOpen = false;
 function render() {
-  // レベルのボタンは最初だけ。選んだあとは「超基礎 ▾」の小さいボタンで開く
+  // レベルのボタンは最初だけ。選んだあとは「習得 ▾」の小さいボタンで開く
   const lvShow = !H.lvSet || lvOpen;
   $('waLv').hidden = !lvShow;
   $('waLvBtn').hidden = !H.lvSet;
@@ -307,9 +346,9 @@ function render() {
   const hintHTML = q.pt ? `<span class="hw"><b>${esc(q.pt)}</b>：${esc(q.tip)}</span>` : `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>`;
   h += `<div class="wacard">
     ${pts ? `<select id="waPt" class="wapt" aria-label="文法の項目"><option value="">すべての文法項目(${pts.length})</option>${pts.map(p => `<option${p === cpt ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
-    <div class="watop"><span></span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
+    <div class="watop"><span>${q.fu ? `<b class="wafu">💬 質問した内容の練習${H.que.length ? `(あと${H.que.length}問)` : ''}</b>` : ''}</span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
     <div class="waq">${esc(q.ja)}</div>
-    <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
+    <div class="wahint">${hint || done || q.lv === 0 || q.fu ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     ${done ? '' : `<div class="wamode" role="group" aria-label="書き方"><button data-hw="0" aria-pressed="${!H.hw}">⌨️ キーボード</button><button data-hw="1" aria-pressed="${!!H.hw}">✍️ 手書き</button></div>`}
     ${H.hw && !done ? `<div class="wapadbar"><span></span>${H.penSeen ? `<button id="waPen" aria-pressed="${penOnly()}">${penOnly() ? '✏️ ペンのみ' : '☝️ 指でも書ける'}</button>` : ''}<button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
       <canvas id="waPad" class="wapad" aria-label="手書きで英語を書く欄"></canvas>
@@ -347,7 +386,7 @@ function render() {
       <div class="waqa" id="waQa">${qa.map(m => `<div class="${m.r === 'u' ? 'qu' : 'qa'}">${esc(m.t).replace(/\n/g, '<br>')}</div>`).join('')}${qbusy ? '<div class="qa typing"><i></i><i></i><i></i></div>' : ''}</div>
       ${qerr ? `<div class="waerr">${esc(qerr)}</div>` : ''}
       ${qa.length >= 20 ? '<p class="wanote">この問題での質問はここまでです。</p>' : `<div class="waqin"><textarea id="waQ" rows="2" placeholder="なんでこうなるの？など質問できます" aria-label="質問">${esc(qdraft)}</textarea><button class="pri" id="waAsk"${qbusy ? ' disabled' : ''}>送る</button></div>`}
-      <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext">次の問題</button></div></div>`;
+      <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext"${fubusy ? ' disabled' : ''}>${fubusy ? '質問の練習問題を作成中…' : (st.qa || []).some(m => m.r === 'u') && !st.fu && getKey() ? '次へ(質問した内容を3問練習)' : '次の問題'}</button></div></div>`;
   } else h += `<div class="wacard waph"><div class="wasec">① 答え ② 添削</div></div>`;
   h = `<div class="wagrid"><div class="wamain">${main}</div><div class="waside">${h}</div></div>`;
   if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}</span><b>${esc(r.c)}</b></button>`).join('');
@@ -371,7 +410,7 @@ function bind() {
   if ($('waUndo')) $('waUndo').onclick = () => { strokes.pop(); padDraw(); padUI(); };
   if ($('waWipe')) $('waWipe').onclick = () => { strokes = []; draft = ''; render(); };
   padBind();
-  if ($('waNext')) $('waNext').onclick = () => next();
+  if ($('waNext')) $('waNext').onclick = goNext;
   if ($('waQ')) $('waQ').oninput = () => { qdraft = $('waQ').value; };
   if ($('waAsk')) $('waAsk').onclick = ask;
   if ($('waRetry')) $('waRetry').onclick = () => { st = null; err = ''; render(); if ($('waIn')) $('waIn').focus(); };
@@ -403,8 +442,10 @@ async function ask() {
 }
 function next(fresh) {
   if (H.cur) H.back = [...H.back, snap()].slice(-30);
-  if (fresh) H.fwd = [];
+  if (fresh) { H.fwd = []; H.que = []; }
   if (H.fwd.length) { show(H.fwd.pop()); return; }
+  while (H.que.length && !byId.has(H.que[0])) H.que.shift();
+  if (H.que.length) { show({id: H.que.shift()}); return; }
   show({id: nextQ()});
 }
 function prev() {
