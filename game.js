@@ -51,6 +51,7 @@ window.GateGame = (() => {
     return c.find(x => WSET.has(x)) || '';
   };
   function pool(o) {
+    if (o.pool) return o.pool();   // ゲームタブ:出題元ごとに用意した問題
     const out = (window.GAME_Q[o.unit] || []).slice();
     for (const w of o.words) {
       const e = (window.EXAM || [])[w.i];
@@ -93,6 +94,7 @@ window.GateGame = (() => {
   ].join('\n');
 
   async function aiSet(o) {
+    if (o.gen) return aiFree(o);
     const key = getKey();
     if (!key) throw new Error('APIキーが入っていません。');
     const m = model(), seen = seenGet(o.unit).slice(-30);
@@ -137,6 +139,55 @@ window.GateGame = (() => {
     if (ok.length < 5) throw new Error('AIの問題がうまく作れませんでした。');
     seenAdd(o.unit, ok.map(q => q[0]));
     return ok.length < N_Q ? ok.concat(pickSet(pool(o), N_Q - ok.length, used)) : ok;   // 足りない分はアプリの問題で補う
+  }
+
+  // ゲームタブの「文法」「難問」:AIが問題文・正解・まちがいの選択肢・一言解説を作る
+  const FSCHEMA = {type: 'object', additionalProperties: false, required: ['questions'], properties: {questions: {type: 'array', items: {
+    type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'wrong', 'ja', 'note'], properties: {
+      sentence: {type: 'string', description: 'One English sentence with exactly one blank written as ( ).'},
+      answer: {type: 'string', description: 'What fills the blank correctly: 1 to 3 words.'},
+      wrong: {type: 'string', description: 'A tempting wrong choice of the same kind: 1 to 3 words. It must make the sentence wrong.'},
+      ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'},
+      note: {type: 'string', description: 'Why the answer is right, in simple Japanese, about 30 characters.'}}}}}};
+  async function aiFree(o) {
+    const key = getKey();
+    if (!key) throw new Error('APIキーが入っていません。');
+    const m = model(), seen = seenGet(o.unit).slice(-30);
+    const body = {model: m, max_tokens: 4000, output_config: {effort: 'low', format: {type: 'json_schema', schema: FSCHEMA}}, system: o.gen.sys,
+      messages: [{role: 'user', content: o.gen.user + `\n\nWrite ${N_Q} questions, each testing something different. Exactly one blank "( )" per sentence. Only the answer may be correct.` +
+        (seen.length ? `\n\nThese sentences were used before. Write new ones that are clearly different:\n${seen.join('\n')}` : '')}]};
+    const headers = {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true'};
+    if (m === 'claude-opus-5-5') { headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+    let res, j;
+    try {
+      res = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal});
+      j = await res.json().catch(() => ({}));
+    } catch (e) { throw new Error(e.name === 'AbortError' ? '時間がかかりすぎたので中止しました。' : '通信できませんでした。ネットの接続を確かめてください。'); }
+    finally { clearTimeout(timer); }
+    if (!res.ok) {
+      const msg = (j.error && j.error.message) || ('HTTP ' + res.status);
+      if (res.status === 401) throw new Error('APIキーが正しくないか、期限切れです。');
+      if (/credit balance/i.test(msg)) throw new Error('クレジット残高が足りません。');
+      if (res.status === 429 || res.status === 529) throw new Error('混み合っています。少し待ってからもう一度試してください。');
+      throw new Error(msg);
+    }
+    if (j.stop_reason === 'refusal') throw new Error('問題を作れませんでした(AIが応答を断りました)。');
+    if (j.stop_reason === 'max_tokens') throw new Error('問題を最後まで作れませんでした。もう一度試してください。');
+    let data;
+    try { data = JSON.parse((j.content || []).filter(b => b.type === 'text').map(b => b.text).join('')); } catch { throw new Error('作った問題を読み取れませんでした。'); }
+    const ok = [], seenS = new Set();
+    for (const x of (data && Array.isArray(data.questions) ? data.questions : [])) {
+      const s = String(x.sentence || '').replace(/\(\s*\)|_{2,}/g, '( )').trim(), a = String(x.answer || '').trim(), w = String(x.wrong || '').trim();
+      if ((s.match(/\( \)/g) || []).length !== 1 || seenS.has(s)) continue;
+      const fine = t => t && t.length <= 28 && t.split(/\s+/).length <= 3 && /^[a-z0-9][a-z0-9' .,-]*$/i.test(t);
+      if (!fine(a) || !fine(w) || a.toLowerCase() === w.toLowerCase()) continue;
+      seenS.add(s); ok.push([s, a, w, String(x.ja || ''), a, w, String(x.note || '').slice(0, 90)]);
+      if (ok.length === N_Q) break;
+    }
+    if (ok.length < 5) throw new Error('AIの問題がうまく作れませんでした。');
+    seenAdd(o.unit, ok.map(q => q[0]));
+    return ok.length < N_Q ? ok.concat(pickSet(pool(o), N_Q - ok.length, new Set(ok.map(q => q[4])))) : ok;
   }
 
   // ai: true ならAIで作る。失敗したら理由を出して、アプリの問題で遊べるようにする
@@ -186,12 +237,12 @@ window.GateGame = (() => {
         <li>動かし方:画面を左右になぞる/◀ ▶ ボタン/キーボードの ← →</li>
       </ul>
       <div class="gg-key">${key
-        ? `<p><b>AIモード</b>:スタートのたびに、Claude がこのユニットの単語で<b>新しい問題</b>を作ります。</p><p class="gg-small">使うモデル:${esc(model())}(「翻訳の設定」で変更)・1回ごとに少し料金がかかります</p>`
+        ? `<p><b>AIモード</b>:スタートのたびに、Claude が${o.aiNote || 'このユニットの単語'}で<b>新しい問題</b>を作ります。</p><p class="gg-small">使うモデル:${esc(model())}(「翻訳の設定」で変更)・1回ごとに少し料金がかかります</p>`
         : `<label for="ggKey"><b>Claude の APIキー</b>(入れると、毎回AIが新しい問題を作ります)</label>
            <input id="ggKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…">
            <p class="gg-small">キーはこの端末にだけ保存し、Anthropic以外には送りません(英会話・和英と共通)。入れなくても、アプリに入っている問題で遊べます。</p>`}</div>
       <p class="gg-best">スタート時の仲間 <b class="num">${START}</b>人・最高記録 <b class="num">${o.best || 0}</b>人</p>
-      <div class="rbtn"><button class="pri gg-go" id="ggGo">${key ? 'AIの新しい問題でスタート' : 'スタート'}</button>${key ? '<button id="ggLocal">AIを使わずに遊ぶ</button>' : ''}<button id="ggBack">トレーニングへ</button></div></div>`;
+      <div class="rbtn"><button class="pri gg-go" id="ggGo">${key ? 'AIの新しい問題でスタート' : 'スタート'}</button>${key ? '<button id="ggLocal">AIを使わずに遊ぶ</button>' : ''}<button id="ggBack">${esc(o.backLabel || 'トレーニングへ')}</button></div></div>`;
     const k = o.el.querySelector('#ggKey');
     if (k) k.oninput = () => { setKeyUI(k.value.trim()); };
     const setKeyUI = v => { o.el.querySelector('#ggGo').textContent = v ? 'AIの新しい問題でスタート' : 'スタート'; };
@@ -212,7 +263,7 @@ window.GateGame = (() => {
       <div class="gg-ctl"><button id="ggL"></button><button id="ggR"></button></div></div>`;
     const q = s => o.el.querySelector(s), cv = q('#ggCv'), cx = cv.getContext('2d');
     o.last = qs;
-    const items = shuffle(qs).map(([s, a, w, j, ab, wb]) => ({s, a, w, j, ab: ab || a, wb: wb || w, left: Math.random() < .5}));
+    const items = shuffle(qs).map(([s, a, w, j, ab, wb, nt]) => ({s, a, w, j, ab: ab || a, wb: wb || w, nt, left: Math.random() < .5}));
     const S = R = {o, items, i: 0, n: START, X: 0, tX: 0, phase: 'run', t: 0, scroll: 0, travel: 0, spawn: 0, v: 0, fx: [], parts: [], shake: 0,
       res: [], log: [], raf: 0, last: 0, paused: false, hp: bossHP(items.length), bossMax: bossHP(items.length), geo: null};
 
@@ -274,8 +325,9 @@ window.GateGame = (() => {
       const m = q('#ggM');
       m.className = 'gg-mean ' + (right ? 'gg-good' : 'gg-bad');
       m.innerHTML = `<p class="h">${right ? '正解! 仲間×2' : '不正解… 仲間÷2'}</p>
-        <p class="w"><b lang="en">${esc(it.ab)}</b><span>${esc(meaning(it.ab))}</span></p>
-        ${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.wb)}</b><span>${esc(meaning(it.wb))}</span></p>`}`;
+        ${it.nt || !meaning(it.ab) ? `<p class="w"><b lang="en">${esc(it.a)}</b><span>${esc(it.nt || it.j)}</span></p>${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.w)}</b></p>`}`
+        : `<p class="w"><b lang="en">${esc(it.ab)}</b><span>${esc(meaning(it.ab))}</span></p>
+        ${right ? '' : `<p class="w sub"><span class="tag">選んだ語</span><b lang="en">${esc(it.wb)}</b><span>${esc(meaning(it.wb))}</span></p>`}`}`;
       m.hidden = false;
       S.phase = 'show'; S.t = right ? SHOW_OK : SHOW_NG;
       dots();
@@ -509,8 +561,8 @@ window.GateGame = (() => {
       ${newBest ? '<p class="stamp">新記録</p>' : ''}
       ${S.win ? '' : `<p class="muted">あと${Math.max(1, Math.ceil(Math.log2(S.bossMax / Math.max(1, power))))}回 ×2 できれば勝てました。間違えた問題を見直そう</p>`}
       <ol class="gg-list">${S.log.map(l => `<li class="${l.right ? 'gg-o' : 'gg-x'}"><span class="mk">${l.right ? '○' : '×'}</span><div><p lang="en">${esc(l.it.s).replace('( )', `<b>${esc(l.it.a)}</b>`)}</p>
-        <p class="muted">${l.right ? '' : `選んだのは ${esc(l.it.w)}・`}${esc(l.it.j)}</p></div></li>`).join('')}</ol>
-      <div class="rbtn"><button class="pri" id="ggAgain">${o.ai ? 'AIの新しい問題でもう一度' : '新しい問題でもう一度'}</button><button id="ggSame">同じ問題でもう一度</button><button id="ggBack">トレーニングへ</button></div></div>`;
+        <p class="muted">${l.right ? '' : `選んだのは ${esc(l.it.w)}・`}${esc(l.it.j)}${l.it.nt ? `<br>💡 ${esc(l.it.nt)}` : ''}</p></div></li>`).join('')}</ol>
+      <div class="rbtn"><button class="pri" id="ggAgain">${o.ai ? 'AIの新しい問題でもう一度' : '新しい問題でもう一度'}</button><button id="ggSame">同じ問題でもう一度</button><button id="ggBack">${esc(o.backLabel || 'トレーニングへ')}</button></div></div>`;
     o.el.querySelector('#ggAgain').onclick = () => prepare(o, o.ai && !!getKey());
     o.el.querySelector('#ggSame').onclick = () => play(o, o.last);
     o.el.querySelector('#ggBack').onclick = () => o.onBack();

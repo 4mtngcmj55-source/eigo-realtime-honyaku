@@ -128,6 +128,7 @@ function se(kind) {
 let tt;
 function toast(h) { const e = $('toast'); e.innerHTML = h; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); }
 function popXP(n) { const e = document.createElement('div'); e.className = 'pop'; e.textContent = '+' + n + ' XP'; document.body.append(e); setTimeout(() => e.remove(), 1000); }
+window.SFX = {se: k => se(k), confetti: () => confetti()};   // ゲームタブからも効果音・紙吹雪を使う
 function confetti() {
   if (window.SAFE || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const c = $('fx'), x = c.getContext('2d'), W = c.width = innerWidth * devicePixelRatio, H = c.height = innerHeight * devicePixelRatio;

@@ -284,7 +284,14 @@ function keyBox() {
     <div class="row"><button class="pri" id="waKeySave">保存</button>${getKey() ? '<button id="waKeyClose">閉じる</button>' : ''}</div>
     <p>翻訳・英会話タブと共通のキーです。APIを使うのは「添削する」と質問のときだけで、問題と模範解答はキーなしで使えます。</p></div>`;
 }
+let lvOpen = false;
 function render() {
+  // レベルのボタンは最初だけ。選んだあとは「超基礎 ▾」の小さいボタンで開く
+  const lvShow = !H.lvSet || lvOpen;
+  $('waLv').hidden = !lvShow;
+  $('waLvBtn').hidden = !H.lvSet;
+  $('waLvBtn').textContent = (LVN[H.lv] || '') + (lvOpen ? ' ▴' : ' ▾');
+  $('waLvBtn').setAttribute('aria-expanded', String(lvOpen));
   $('waLv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === H.lv)));
   $('waStat').textContent = H.n ? `添削 ${H.n}回 📅` : 'AIが添削します 📅';
   if (!H.cur || !byId.has(H.cur)) { H.cur = nextQ(); st = null; save(); }
@@ -304,34 +311,35 @@ function render() {
     <div class="waq">${esc(q.ja)}</div>
     <div class="wahint">${hint || done ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     ${done ? '' : `<div class="wamode" role="group" aria-label="書き方"><button data-hw="0" aria-pressed="${!H.hw}">⌨️ キーボード</button><button data-hw="1" aria-pressed="${!!H.hw}">✍️ 手書き</button></div>`}
-    ${H.hw && !done ? `<canvas id="waPad" class="wapad" aria-label="手書きで英語を書く欄"></canvas>
-      <div class="wapadbar"><span>${strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'}</span>${H.penSeen ? `<button id="waPen" aria-pressed="${penOnly()}">${penOnly() ? '✏️ ペンのみ' : '☝️ 指でも書ける'}</button>` : ''}<button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
+    ${H.hw && !done ? `<div class="wapadbar"><span>${strokes.length ? '' : penOnly() ? 'Apple Pencil で書いてね' : 'Apple Pencil や指で英語を書いてね'}</span>${H.penSeen ? `<button id="waPen" aria-pressed="${penOnly()}">${penOnly() ? '✏️ ペンのみ' : '☝️ 指でも書ける'}</button>` : ''}<button id="waUndo"${strokes.length ? '' : ' disabled'}>↶ 1つ戻す</button><button id="waWipe"${strokes.length ? '' : ' disabled'}>全部消す</button></div>
+      <canvas id="waPad" class="wapad" aria-label="手書きで英語を書く欄"></canvas>
       ${draft ? `<p class="waread">読み取り：<span lang="en">${esc(draft)}</span></p>` : ''}`
     : `<textarea id="waIn" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英語で書いてみよう" aria-label="英語の答え"${done || busy ? ' disabled' : ''}>${esc(draft)}</textarea>`}
     ${done ? '' : `<div class="waact"><button id="waModel">答えを見る</button><button class="pri" id="waGo"${busy ? ' disabled' : ''}>${busy ? (busy === 'read' ? '読み取り中…' : '添削中…') : H.hw ? '読み取って添削' : '添削する'}</button></div>`}
   </div>`;
   if (err) h += `<div class="waerr">${esc(err)}</div>`;
   if (showKey || (err && !getKey())) h += keyBox();
+  const main = h; h = '';
   if (done) {
     const g = st.mode === 'graded' ? st.g : null;
     if (g) for (const k of ['fixes', 'grammar', 'words', 'typos']) g[k] = g[k] || [];
-    // 1. 答え
+    // ① 答え ② 添削(文法・単語・スペルもここにまとめる)
     h += `<div class="wacard wares"><div class="wasec">① 答え</div>
       <div class="waen" lang="en"><span>${esc(q.en)}</span><button class="wasay" data-say="${esc(q.en)}" aria-label="読み上げ">${SPK}</button></div>`;
     if (g) {
       const [vd, c] = verdict(g.score), same = g.corrected.trim() === st.ans.trim();
-      // 2. 添削(直した文と、大事な直しだけ)
+      const li = [
+        ...g.fixes.slice(0, 3).map(f => `<li><b lang="en">${esc(f.from || '＋')} → ${esc(f.to || '(削除)')}</b>：${esc(f.why)}</li>`),
+        ...g.grammar.slice(0, 1).map(x => `<li class="g"><b>${esc(x.title)}</b>：${esc(x.text)}</li>`),
+        ...g.words.slice(0, 2).map(x => `<li class="w"><b lang="en">${esc(x.en)}</b> ${esc(x.ja)}${x.note ? `<span>(${esc(x.note)})</span>` : ''}</li>`),
+        ...(g.typos.length ? [`<li class="t">スペル：${g.typos.map(x => `<del>${esc(x.from || '(なし)')}</del>→<b lang="en">${esc(x.to)}</b>`).join('、')}</li>`] : [])];
       h += `<div class="wasec">② 添削 <span class="vd" style="color:${c}">${vd}</span></div>
         ${same ? `<div class="wamine" lang="en">${esc(st.ans)}</div><p class="wanote">直すところはありません ✓${g.good ? ' ' + esc(g.good) : ''}</p>` : `<div class="waen wadiff sm" lang="en"><span>${diff(st.ans, g.corrected)}</span><button class="wasay sm" data-say="${esc(g.corrected)}" aria-label="読み上げ">${SPK}</button></div>`}
-        ${g.fixes.length ? '<ul class="wapts">' + g.fixes.slice(0, 3).map(f => `<li><b lang="en">${esc(f.from || '＋')} → ${esc(f.to || '(削除)')}</b>：${esc(f.why)}</li>`).join('') + '</ul>' : ''}`;
-      // 3. 文法 / 4. 単語
-      if (g.grammar.length) h += '<div class="wasec">③ 文法</div><ul class="wapts">' + g.grammar.slice(0, 2).map(x => `<li><b>${esc(x.title)}</b>：${esc(x.text)}</li>`).join('') + '</ul>';
-      if (g.words.length) h += '<div class="wasec">④ 単語</div><ul class="wapts">' + g.words.slice(0, 2).map(x => `<li><b lang="en">${esc(x.en)}</b> ${esc(x.ja)}${x.note ? `<span>(${esc(x.note)})</span>` : ''}</li>`).join('') + '</ul>';
-      // 5. 誤字・脱字(1行にまとめる)
-      h += '<div class="wasec">⑤ 誤字・脱字</div>' + (g.typos.length ? '<p class="watypo">' + g.typos.map(x => `<span><del>${esc(x.from || '(なし)')}</del>→<b>${esc(x.to)}</b></span>`).join('') + '</p>' : '<p class="wanote">なし ✓</p>');
+        ${li.length ? '<ul class="wapts">' + li.join('') + '</ul>' : ''}`;
     } else {
-      if (q.pt) h += `<div class="wasec">文法</div><ul class="wapts"><li><b>${esc(q.pt)}</b>：${esc(q.tip)}</li></ul>`;
-      if (st.ans) h += `<div class="wasec">あなたの答え(添削なし)</div><div class="wamine" lang="en">${esc(st.ans)}</div>`;
+      h += `<div class="wasec">② 添削</div>`;
+      if (q.pt) h += `<ul class="wapts"><li class="g"><b>${esc(q.pt)}</b>：${esc(q.tip)}</li></ul>`;
+      h += st.ans ? `<div class="wamine" lang="en">${esc(st.ans)}</div><p class="wanote">「添削する」を押さなかったので、添削はありません。</p>` : '<p class="wanote">答えだけ表示しています。</p>';
     }
     // 質問
     const qa = st.qa || [];
@@ -340,9 +348,9 @@ function render() {
       ${qerr ? `<div class="waerr">${esc(qerr)}</div>` : ''}
       ${qa.length >= 20 ? '<p class="wanote">この問題での質問はここまでです。</p>' : `<div class="waqin"><textarea id="waQ" rows="2" placeholder="なんでこうなるの？など質問できます" aria-label="質問">${esc(qdraft)}</textarea><button class="pri" id="waAsk"${qbusy ? ' disabled' : ''}>送る</button></div>`}
       <div class="waact"><button id="waRetry">もう一度書く</button><button class="hot" id="waNext">次の問題</button></div></div>`;
-  }
+  } else h += `<div class="wacard waph"><div class="wasec">① 答え ② 添削</div><p class="wanote">${H.hw ? '右の欄に英語を手書きして「読み取って添削」' : '英語を書いて「添削する」'}を押すと、ここに答えと添削(文法・単語の説明つき)が出ます。<br>「答えを見る」はAPIを使わずに答えだけ出します。</p></div>`;
+  h = `<div class="wagrid"><div class="wamain">${main}</div><div class="waside">${h}</div></div>`;
   if (H.list.length) h += `<div class="walb">これまでの答案<button id="waClr">消す</button></div>` + H.list.slice(0, 20).map((r, k) => `<button class="waold" data-k="${k}"><span>${esc(r.ja)}</span><b>${esc(r.c)}</b></button>`).join('');
-  else if (!done) h += '<p class="wanote">日本語の文を英語で書いて「添削する」を押すと、AIがどこをどう直せばいいか、文法・単語・誤字脱字まで教えてくれます。<br>「答えを見る」はAPIを使わずに模範解答を表示します。</p>';
   $('waOut').innerHTML = h;
   bind();
 }
@@ -354,7 +362,7 @@ function bind() {
   if ($('waHint')) $('waHint').onclick = () => { hint = true; render(); if ($('waIn')) $('waIn').focus({preventScroll: true}); };
   if ($('waSkip')) $('waSkip').onclick = () => next();
   if ($('waPrev')) $('waPrev').onclick = prev;
-  if ($('waModel')) $('waModel').onclick = () => { st = {mode: 'model', ans: draft.trim()}; if (st.ans || strokes.length) CAL.bump('s'); err = ''; render(); };
+  if ($('waModel')) $('waModel').onclick = () => { H.lvSet = true; st = {mode: 'model', ans: draft.trim()}; if (st.ans || strokes.length) CAL.bump('s'); err = ''; render(); };
   if ($('waPt')) $('waPt').onchange = () => { H.pt = H.pt || {}; H.pt[H.lv] = $('waPt').value; next(true); };
   if ($('waGo')) $('waGo').onclick = go;
   o.querySelectorAll('[data-hw]').forEach(b => b.onclick = () => { const v = b.dataset.hw === '1'; if (!!H.hw === v) return; H.hw = v; save(); err = ''; render(); });
@@ -406,6 +414,7 @@ function prev() {
 }
 async function go() {
   if (busy) return;
+  H.lvSet = true; lvOpen = false;
   const hw = !!H.hw;
   if (hw ? !strokes.length : !draft.trim()) { err = hw ? '英語を手書きしてから押してください。' : '英語を書いてから「添削する」を押してください。'; render(); return; }
   if (!getKey()) { err = '添削にはAPIキーが必要です。下に入れてください(「答えを見る」はキーなしで使えます)。'; showKey = true; render(); return; }
@@ -428,6 +437,7 @@ async function go() {
   busy = false; render();
 }
 $('waStat').onclick = () => CAL.open();
-$('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { if (H.lv === b.dataset.l) return; H.lv = b.dataset.l; next(true); });
+$('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { const same = H.lv === b.dataset.l; H.lvSet = true; lvOpen = false; if (same) { save(); render(); return; } H.lv = b.dataset.l; next(true); });
+$('waLvBtn').onclick = () => { lvOpen = !lvOpen; render(); };
 render();
 }

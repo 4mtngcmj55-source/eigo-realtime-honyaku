@@ -27,7 +27,7 @@ button.sub{background:#fff;color:#132123;border:1px solid #cfd8d5}
 <div id="msg"></div>
 <script>
 (function () {
-  var NAMES = {css: '見た目(CSS)の読み込み', body: '画面の部品', cal: 'カレンダー(cal.js)', words: '単語データ(words.js)', grammar: '文法データ(grammar.js)',
+  var NAMES = {gametab: 'ゲームタブ(gametab.js)', css: '見た目(CSS)の読み込み', body: '画面の部品', cal: 'カレンダー(cal.js)', words: '単語データ(words.js)', grammar: '文法データ(grammar.js)',
     exam: '入試データ(exam.js)', game: 'ゲーム(game.js)', vocab: '単語画面(vocab.js)', chat: '英会話(chat.js)', wae: '和英(wae.js)', load: '読み込み完了の直後', ok: '最後まで正常に開けた'};
   var ls = function (k) { try { return localStorage.getItem(k); } catch (e) { return '(読めない: ' + e.name + ')'; } };
   var st = ls('stage'), boot = ls('boot');

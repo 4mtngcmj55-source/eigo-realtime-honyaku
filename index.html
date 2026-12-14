@@ -161,6 +161,30 @@ em.mw{background:var(--mint)}em.ms{background:#2f6fe0}em.mc{background:#b07cff}
 .wastyle button{min-height:44px;line-height:1.15;padding:0 2px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--bandink)}
 .wastyle button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#12201f}
 #waOut{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 28px}
+.wachips{display:flex;gap:6px;align-items:center}
+#gmOut{max-width:860px;margin:0 auto;padding:14px max(4vw,16px) 28px}
+.gmlead{margin:0 0 12px;font-size:14px;color:var(--sub);line-height:1.6}
+.gmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gmcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:150px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.gmcard .ic{font-size:30px;line-height:1}
+.gmcard b{font-size:19px}
+.gmcard small{font-size:12.5px;color:var(--sub);font-weight:500;line-height:1.5;flex:1}
+.gmcard .bt{font-size:12px;color:var(--mint);font-weight:800}
+.gmcard:disabled{opacity:.55}
+.gmnote{margin:14px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media(min-width:900px){.gmgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wagrid{display:flex;flex-direction:column}
+.waph{display:none}
+@media(min-width:900px){
+  #vWa .band .in{max-width:1180px}
+  #waOut{max-width:1180px}
+  .wagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .waside{order:-1}
+  .waph{display:block}
+  .wagrid .wares{animation:none}
+}
+.wapts li.g b{color:var(--mint)}
+.wapts li.t del{color:var(--coral)}
 .wacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
 .wacard.wares{animation:rise .3s ease-out}
 .watop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
@@ -638,11 +662,20 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <section id="vWa" class="view" hidden>
   <header class="band">
     <div class="in">
-      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>日本語を英語で書く練習</small></h1><button class="chip" id="waStat" aria-label="学習カレンダーを開く"></button></div>
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">和英<small>日本語を英語で書く練習</small></h1><span class="wachips"><button class="chip" id="waLvBtn" aria-expanded="false" hidden></button><button class="chip" id="waStat" aria-label="学習カレンダーを開く"></button></span></div>
       <div class="wastyle" id="waLv" role="group" aria-label="出題の範囲"><button data-l="0">超基礎<small>中学文法</small></button><button data-l="1">基礎</button><button data-l="2">標準</button><button data-l="3">発展</button><button data-l="g">文法<small>高校・入試</small></button><button data-l="k">覚えた語</button></div>
     </div>
   </header>
   <div id="waOut" aria-live="polite"></div>
+</section>
+
+<section id="vGm" class="view" hidden>
+  <header class="band">
+    <div class="in">
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">ゲーム<small>選んで進む英語ゲーム</small></h1></div>
+    </div>
+  </header>
+  <div id="gmOut" aria-live="polite"></div>
 </section>
 
 <section id="vCo" class="view" hidden>
@@ -741,6 +774,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
   <button role="tab" id="tVo" aria-selected="false" data-v="vVo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M9 7h7M9 11h5"/></svg>単語</button>
   <button role="tab" id="tCo" aria-selected="false" data-v="vCo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>英会話</button>
   <button role="tab" id="tWa" aria-selected="false" data-v="vWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>和英</button>
+  <button role="tab" id="tGm" aria-selected="false" data-v="vGm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>ゲーム</button>
 </nav>
 <script>try{localStorage.setItem('stage','body')}catch(e){}</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -750,7 +784,7 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 'use strict';
 {
 // ---------- タブの切り替え ----------
-const views = ['vTr', 'vVo', 'vCo', 'vWa'];
+const views = ['vTr', 'vVo', 'vCo', 'vWa', 'vGm'];
 function showTab(v) {
   for (const id of views) document.getElementById(id).hidden = id !== v;
   document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
@@ -1114,7 +1148,7 @@ if (window.SAFE) {
 }
 }
 </script>
-<script>window.APPV = 'v28 (12/14)';</script>
+<script>window.APPV = 'v30 (12/14)';</script>
 <script>try{localStorage.setItem('stage','cal')}catch(e){}</script>
 <script src="cal.js"></script>
 <script>try{localStorage.setItem('stage','words')}catch(e){}</script>
@@ -1131,5 +1165,7 @@ if (window.SAFE) {
 <script src="chat.js"></script>
 <script>try{localStorage.setItem('stage','wae')}catch(e){}</script>
 <script src="wae.js"></script>
+<script>try{localStorage.setItem('stage','gametab')}catch(e){}</script>
+<script src="gametab.js"></script>
 </body>
 </html>
