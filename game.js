@@ -30,6 +30,15 @@ window.GateGame = (() => {
   // 難しさごとの倍率 [正解のとき×, まちがえたとき÷]。難しいほど高配当・低リスク。b は宝箱(サービス問題)
   const RATE = {1: [1.5, 2], 2: [2, 2], 3: [3, 1.5], 4: [4, 2], b: [3, 1]};
   const STARS = {1: '★', 2: '★★', 3: '★★★', 4: '★★★★'};
+  // ゲートが来るまでの秒数:文の長さ(読む量)と難しさで決める。AIが秒数を考えたときはそれを使う(極端な値はならす)
+  const readSec = it => {
+    const words = it.s.replace('( )', ' ').split(/\s+/).filter(Boolean).length, jp = (it.s.match(/[\u3000-\u9fff]/g) || []).length;
+    const ch = (it.a + it.w).length;
+    let t = 3 + words * .32 + jp * .12 + ch * .04 + ({1: 0, 2: .8, 3: 2, 4: 3, b: 0}[it.lv] || .8);
+    return Math.max(4, Math.min(14, t));
+  };
+  const secOf = (it, ai) => { const h = readSec(it), a = Number(ai); return a >= 3 && a <= 15 ? Math.max(h * .7, Math.min(h * 1.4, a)) : h; };
+  const pace = s => s <= 5 ? 'はやい' : s <= 8 ? 'ふつう' : 'ゆっくり';
   const fmt = v => String(v).replace(/\.0+$/, '');
   let WIDX = null;
   const lvOf = w => { WIDX = WIDX || new Map((window.WORDS || []).map((r, k) => [r[0], k])); const k = WIDX.get(String(w).toLowerCase()); return k == null ? 2 : k < 400 ? 1 : k < 800 ? 2 : 3; };
@@ -97,14 +106,15 @@ window.GateGame = (() => {
   const QSCHEMA = {
     type: 'object', additionalProperties: false, required: ['questions'],
     properties: {questions: {type: 'array', items: {
-      type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'answer_base', 'wrong', 'wrong_base', 'ja'],
+      type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'answer_base', 'wrong', 'wrong_base', 'ja', 'seconds'],
       properties: {
         sentence: {type: 'string', description: 'One English sentence with exactly one blank written as ( ).'},
         answer: {type: 'string', description: 'The word that fills the blank, in the form the sentence needs.'},
         answer_base: {type: 'string', description: 'Dictionary form of answer, exactly as in the target word list.'},
         wrong: {type: 'string', description: 'The wrong choice: another target word in the same grammatical form as answer.'},
         wrong_base: {type: 'string', description: 'Dictionary form of wrong, exactly as in the target word list.'},
-        ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'}
+        ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'},
+        seconds: {type: 'integer', minimum: 3, maximum: 15, description: 'Seconds a Japanese high school student needs to read the sentence and choose: short and easy about 4, long or hard up to 12-15.'}
       }}}}
   };
   const QSYS = [
@@ -113,7 +123,8 @@ window.GateGame = (() => {
     'The wrong choice is a different target word written in the same grammatical form as the answer (same tense, person, -ing or -ed form) that clearly does not fit the meaning of the sentence. Only the answer may make the sentence correct and natural.',
     'Give enough context that a student who knows the meaning of the answer word can choose it.',
     'Use everyday topics such as school, family, travel, health, work and technology. Write original sentences: do not quote textbooks, songs, books, films or famous sayings. Do not use real people\'s names or sensitive topics.',
-    'ja is a natural Japanese translation of the completed sentence. answer_base and wrong_base are the dictionary forms exactly as they appear in the target word list.'
+    'ja is a natural Japanese translation of the completed sentence. answer_base and wrong_base are the dictionary forms exactly as they appear in the target word list.',
+    'seconds is how long a student needs to read the sentence and choose: about 4-5 for short easy sentences, 10-14 for long or tricky ones. Vary it to match each sentence.'
   ].join('\n');
 
   async function aiSet(o) {
@@ -156,7 +167,7 @@ window.GateGame = (() => {
       if ((s.match(/\( \)/g) || []).length !== 1 || !bases.has(ab) || !bases.has(wb) || ab === wb || used.has(ab)) continue;
       if (!/^[a-z][a-z' -]*$/i.test(a) || !/^[a-z][a-z' -]*$/i.test(w) || a.toLowerCase() === w.toLowerCase()) continue;
       if (!a.toLowerCase().startsWith(ab.slice(0, 3)) || !w.toLowerCase().startsWith(wb.slice(0, 3))) continue;
-      used.add(ab); ok.push([s, a, w, String(x.ja || ''), ab, wb]);
+      used.add(ab); ok.push([s, a, w, String(x.ja || ''), ab, wb, '', 0, x.seconds]);
       if (ok.length === N_Q) break;
     }
     if (ok.length < 5) throw new Error('AIの問題がうまく作れませんでした。');
@@ -166,12 +177,13 @@ window.GateGame = (() => {
 
   // ゲームタブの「文法」「難問」:AIが問題文・正解・まちがいの選択肢・一言解説を作る
   const FSCHEMA = {type: 'object', additionalProperties: false, required: ['questions'], properties: {questions: {type: 'array', items: {
-    type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'wrong', 'ja', 'note', 'level'], properties: {
+    type: 'object', additionalProperties: false, required: ['sentence', 'answer', 'wrong', 'ja', 'note', 'level', 'seconds'], properties: {
       sentence: {type: 'string', description: 'One English sentence with exactly one blank written as ( ).'},
       answer: {type: 'string', description: 'What fills the blank correctly: 1 to 3 words.'},
       wrong: {type: 'string', description: 'A tempting wrong choice of the same kind: 1 to 3 words. It must make the sentence wrong.'},
       ja: {type: 'string', description: 'Natural Japanese translation of the completed sentence.'},
       note: {type: 'string', description: 'Why the answer is right, in simple Japanese, about 30 characters.'},
+      seconds: {type: 'integer', minimum: 3, maximum: 15, description: 'Seconds a Japanese high school student needs to read the sentence and choose: short and easy about 4, long or hard up to 12-15.'},
       level: {type: 'integer', enum: [1, 2, 3, 4], description: 'Difficulty for a Japanese high school student: 1 easy (junior high), 2 standard, 3 hard (university entrance), 4 very hard (top universities).'}}}}}};
   async function aiFree(o) {
     const key = getKey();
@@ -206,7 +218,7 @@ window.GateGame = (() => {
       if ((s.match(/\( \)/g) || []).length !== 1 || seenS.has(s)) continue;
       const fine = t => t && t.length <= 28 && t.split(/\s+/).length <= 3 && /^[a-z0-9][a-z0-9' .,-]*$/i.test(t);
       if (!fine(a) || !fine(w) || a.toLowerCase() === w.toLowerCase()) continue;
-      seenS.add(s); ok.push([s, a, w, String(x.ja || ''), a, w, String(x.note || '').slice(0, 90), [1, 2, 3, 4].includes(x.level) ? x.level : 2]);
+      seenS.add(s); ok.push([s, a, w, String(x.ja || ''), a, w, String(x.note || '').slice(0, 90), [1, 2, 3, 4].includes(x.level) ? x.level : 2, x.seconds]);
       if (ok.length === N_Q) break;
     }
     if (ok.length < 5) throw new Error('AIの問題がうまく作れませんでした。');
@@ -288,11 +300,13 @@ window.GateGame = (() => {
       <div class="gg-ctl"><button id="ggL"></button><button id="ggR"></button></div></div>`;
     const q = s => o.el.querySelector(s), cv = q('#ggCv'), cx = cv.getContext('2d');
     o.last = qs;
-    const items = shuffle(qs).map(([s, a, w, j, ab, wb, nt, lv]) => {
+    const items = shuffle(qs).map(([s, a, w, j, ab, wb, nt, lv, sec]) => {
       lv = RATE[lv] ? lv : lvOf(ab || a);
-      return {s, a, w, j, ab: ab || a, wb: wb || w, nt, lv, ok: RATE[lv][0], ng: RATE[lv][1], left: Math.random() < .5};
+      const it = {s, a, w, j, ab: ab || a, wb: wb || w, nt, lv, ok: RATE[lv][0], ng: RATE[lv][1], left: Math.random() < .5};
+      it.sec = secOf(it, sec);
+      return it;
     });
-    if (o.bonus !== false) { const b = bonusItem(); if (b) items.splice(3 + (Math.random() * Math.max(1, items.length - 5) | 0), 0, b); }   // 途中に宝箱を1つ
+    if (o.bonus !== false) { const b = bonusItem(); if (b) b.sec = secOf(b); if (b) items.splice(3 + (Math.random() * Math.max(1, items.length - 5) | 0), 0, b); }   // 途中に宝箱を1つ
     const hp0 = bossHP(items);
     const S = R = {o, items, i: 0, n: START, X: 0, tX: 0, phase: 'run', t: 0, scroll: 0, travel: 0, spawn: 0, v: 0, fx: [], parts: [], shake: 0,
       res: [], log: [], raf: 0, last: 0, paused: false, hp: hp0, bossMax: hp0, geo: null};
@@ -307,8 +321,9 @@ window.GateGame = (() => {
         : `<span class="gg-tag lv${it.lv}">${STARS[it.lv]} 正解×${fmt(it.ok)}・まちがい÷${fmt(it.ng)}</span>`;
       q('#ggM').hidden = true;
       // ゲートが奥から手前まで来る時間。道も同じ速さ(奥行き/ミリ秒)で流れる
-      S.dur = Math.max(6500, 10000 - S.i * 350);
+      S.dur = it.sec * 1000 * Math.max(.8, 1 - S.i * .02);   // 問題ごとの速さ。後半ほど少しずつ速くなる
       S.v = GATE_D / S.dur; S.spawn = S.travel; S.phase = 'run'; S.hit = null;
+      q('#ggJ').insertAdjacentHTML('beforeend', ` <span class="gg-tag gg-spd">⏱ ${pace(S.dur / 1000)}</span>`);
       const [l, r] = it.left ? [it.a, it.w] : [it.w, it.a];
       q('#ggL').innerHTML = `<span aria-hidden="true">◀</span> <span lang="en">${esc(l)}</span>`;
       q('#ggR').innerHTML = `<span lang="en">${esc(r)}</span> <span aria-hidden="true">▶</span>`;

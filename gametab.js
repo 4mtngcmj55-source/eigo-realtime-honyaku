@@ -85,6 +85,7 @@ const SYS_GRAM = [
   'Each question is one short, natural English sentence (6-15 words) with exactly one blank "( )". answer correctly fills it; wrong is a tempting choice that a learner might pick (wrong tense, wrong form, wrong relative word, wrong preposition, -ing vs to, etc.) but makes the sentence ungrammatical.',
   'Test grammar, not vocabulary. answer and wrong are each 1 to 3 words.',
   'note explains in simple Japanese (about 30 characters) why the answer is right. ja is a natural Japanese translation.',
+  'seconds: think how long a student needs to read the sentence and decide (short easy ones about 4-5, long or tricky ones 10-14). Vary it.',
   'Write original sentences about everyday topics. No real people\'s names, no sensitive topics.'
 ].join('\n');
 const SYS_HARD = [
@@ -93,6 +94,7 @@ const SYS_HARD = [
   'Each question is one natural English sentence (10-20 words) with exactly one blank "( )". answer correctly fills it; wrong is a strong distractor of the same part of speech or form that does not fit. Each is 1 to 3 words.',
   'note explains in simple Japanese (about 30 characters) why the answer is right. ja is a natural Japanese translation.',
   'Set level to 3 or 4 (4 for the hardest ones).',
+  'seconds: time needed to read and decide (8-14 for long or tricky ones, 5-7 for short ones). Vary it.',
   'Write original sentences. No real people\'s names, no sensitive topics.'
 ].join('\n');
 
