@@ -22,11 +22,11 @@ W.forEach((r, i) => {
 const byId = new Map(Q.map(q => [q.id, q]));
 const PTS = lv => [...new Set(Q.filter(q => String(q.lv) === lv && q.pt).map(q => q.pt))];
 
-const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: [], back: [], fwd: [], cq: {}, que: []});
+const blank = () => ({lv: '1', pt: {}, cur: null, seen: [], n: 0, sum: 0, list: [], back: [], fwd: [], cq: {}, que: [], gb: {}});
 let H = blank();
 try { const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if (v && typeof v === 'object') H = Object.assign(blank(), v); } catch {}
 // AIに質問したあとに作る「質問した内容の練習問題」。端末に保存して、問題一覧にも加える
-const addCQ = c => byId.set(c.id, Object.assign({lv: H.lv, fu: true}, c));
+const addCQ = c => byId.set(c.id, Object.assign({lv: H.lv}, c.gen ? {} : {fu: true}, c));
 for (const c of Object.values(H.cq || {})) addCQ(c);
 const save = () => { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch {} };
 const getKey = () => { try { return localStorage.getItem('ckey') || ''; } catch { return ''; } };
@@ -271,6 +271,41 @@ async function followUps(q, st) {
   return (o.items || []).filter(x => x && x.ja && x.en).slice(0, 3);
 }
 let fubusy = false;
+// 古いAIの問題は60問まで残す(出番待ちのものは消さない)
+function trimCQ() {
+  const keep = new Set([...H.que, ...Object.values(H.gb || {}).flat(), H.cur, ...H.back.map(b => b.id), ...H.fwd.map(b => b.id)]);
+  const keys = Object.keys(H.cq);
+  for (const k of keys.slice(0, Math.max(0, keys.length - 60))) if (!keep.has(k)) delete H.cq[k];
+}
+// ---------- 選んだ文法項目の問題を、次へ進むたびにAIが新しく作る ----------
+const GSCHEMA = {type: 'object', additionalProperties: false, required: ['items'], properties: {items: {type: 'array', items: {
+  type: 'object', additionalProperties: false, required: ['ja', 'en'], properties: {
+    ja: {type: 'string', description: 'A natural Japanese sentence for the student to translate into English.'},
+    en: {type: 'string', description: 'A natural model English translation that clearly uses the target grammar point.'}}}}}};
+const ptKey = () => { const pt = H.pt && H.pt[H.lv]; return (H.lv === '0' || H.lv === 'g') && pt ? H.lv + '|' + pt : ''; };
+async function genPoint(pk, n) {
+  const [lv, pt] = pk.split('|'), base = Q.filter(q => String(q.lv) === lv && q.pt === pt), tip = base.length ? base[0].tip : '';
+  const used = base.map(q => q.ja).concat(Object.values(H.cq).filter(c => c.gen && c.pt === pt).map(c => c.ja)).slice(-40);
+  const text = await call({max_tokens: 1200, output_config: {format: {type: 'json_schema', schema: GSCHEMA}},
+    system: 'You make Japanese-to-English writing exercises for a Japanese high school student. Every exercise must practice the given grammar point, so that the natural English answer clearly uses it. One sentence each, ' + (lv === '0' ? 'junior high school level, 5-12 English words, basic everyday words.' : 'high school to university entrance exam level, 8-18 English words.') + ' Vary situations (school, family, hobbies, travel, food, weather, friends) and sentence types (statement, question, negative). Write original sentences; no real people\'s names, no sensitive topics. Never repeat the sentences already used.',
+    messages: [{role: 'user', content: `Grammar point: ${pt}\nExplanation for students: ${tip}\n\nExamples already used (do not repeat; write clearly different ones):\n${used.map(x => '- ' + x).join('\n')}\n\nMake ${n} new exercises.`}]});
+  let o; try { o = JSON.parse(text); } catch { throw new Error('問題を作れませんでした。'); }
+  const ids = [];
+  (o.items || []).filter(x => x && x.ja && x.en && !used.includes(x.ja)).slice(0, n).forEach((x, k) => {
+    const id = 'n' + Date.now().toString(36) + k, c = {id, ja: String(x.ja), en: String(x.en), pt, tip, lv: lv === '0' ? 0 : 'g', gen: true};
+    H.cq[id] = c; addCQ(c); ids.push(id);
+  });
+  if (!ids.length) throw new Error('問題を作れませんでした。');
+  return ids;
+}
+let genBusy = false;
+// 出番待ちが少なくなったら、裏で先に作っておく(次へを押したときに待たなくてよいように)
+function refill(pk) {
+  const buf = H.gb[pk] = H.gb[pk] || [];
+  if (genBusy || buf.length >= 2 || !getKey()) return;
+  genBusy = 'bg';
+  genPoint(pk, 3).then(ids => { (H.gb[pk] = H.gb[pk] || []).push(...ids); trimCQ(); save(); }).catch(() => {}).finally(() => { genBusy = false; });
+}
 async function goNext() {
   const qa = st && st.qa ? st.qa.filter(m => m.r === 'u') : [];
   if (fubusy) return;
@@ -280,9 +315,9 @@ async function goNext() {
     try {
       const q = byId.get(H.cur), xs = await followUps(q, st), ids = [];
       st.fu = true;
-      xs.forEach((x, k) => { const id = 'f' + Date.now().toString(36) + k; const c = {id, ja: x.ja, en: x.en, pt: x.point, tip: x.tip}; H.cq[id] = c; addCQ(c); ids.push(id); });
+      xs.forEach((x, k) => { const id = 'f' + Date.now().toString(36) + k; const c = {id, ja: x.ja, en: x.en, pt: x.point, tip: x.tip, fu: true}; H.cq[id] = c; addCQ(c); ids.push(id); });
       // 古い練習問題は30問まで残す
-      const keys = Object.keys(H.cq); if (keys.length > 30) for (const k of keys.slice(0, keys.length - 30)) { if (!H.que.includes(k) && k !== H.cur) delete H.cq[k]; }
+      trimCQ();
       H.que = ids.concat(H.que).slice(0, 9);
     } catch (e) { fail = '質問の練習問題を作れませんでした:' + (e.message || e); }
     fubusy = false;
@@ -346,7 +381,7 @@ function render() {
   const hintHTML = q.pt ? `<span class="hw"><b>${esc(q.pt)}</b>：${esc(q.tip)}</span>` : `<span class="hw">使う単語：<b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</span>`;
   h += `<div class="wacard">
     ${pts ? `<select id="waPt" class="wapt" aria-label="文法の項目"><option value="">すべての文法項目(${pts.length})</option>${pts.map(p => `<option${p === cpt ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
-    <div class="watop"><span>${q.fu ? `<b class="wafu">💬 質問した内容の練習${H.que.length ? `(あと${H.que.length}問)` : ''}</b>` : ''}</span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
+    <div class="watop"><span>${q.fu ? `<b class="wafu">💬 質問した内容の練習${H.que.length ? `(あと${H.que.length}問)` : ''}</b>` : q.gen ? '<b class="wafu">🤖 AIが作った新しい問題</b>' : ''}</span><span class="wanav"><button class="back" id="waPrev"${H.back.length ? '' : ' disabled'}>← 前の問題</button><button class="back" id="waSkip">${H.fwd.length ? '次の問題 →' : '別の問題'}</button></span></div>
     <div class="waq">${esc(q.ja)}</div>
     <div class="wahint">${hint || done || q.lv === 0 || q.fu ? hintHTML : `<button id="waHint">ヒント(${q.pt ? '文法のポイント' : '使う単語'})</button>`}</div>
     ${done ? '' : `<div class="wamode" role="group" aria-label="書き方"><button data-hw="0" aria-pressed="${!H.hw}">⌨️ キーボード</button><button data-hw="1" aria-pressed="${!!H.hw}">✍️ 手書き</button></div>`}
@@ -440,12 +475,33 @@ async function ask() {
   qbusy = false;
   if (st === me) { render(); const a = $('waQa').lastElementChild; if (a) a.scrollIntoView({block: 'start', behavior: 'smooth'}); }
 }
-function next(fresh) {
+async function next(fresh) {
+  if (genBusy === true) return;
   if (H.cur) H.back = [...H.back, snap()].slice(-30);
   if (fresh) { H.fwd = []; H.que = []; }
   if (H.fwd.length) { show(H.fwd.pop()); return; }
   while (H.que.length && !byId.has(H.que[0])) H.que.shift();
   if (H.que.length) { show({id: H.que.shift()}); return; }
+  // 文法項目を選んでいて、APIキーがあれば、AIが作った新しい問題を出す
+  const pk = ptKey();
+  if (pk && getKey()) {
+    H.gb = H.gb || {};
+    let buf = H.gb[pk] = (H.gb[pk] || []).filter(id => byId.has(id));
+    if (!buf.length) {
+      while (genBusy === 'bg') await new Promise(r => setTimeout(r, 200));   // 裏で作っている途中なら、それを待つ
+      buf = H.gb[pk] = (H.gb[pk] || []).filter(id => byId.has(id));
+    }
+    if (!buf.length) {
+      genBusy = true;
+      $('waOut').innerHTML = `<div class="wacard waload" role="status"><div class="wasec">🤖 新しい問題を作っています…</div><p class="wanote">「${esc(pk.split('|')[1])}」の問題をAIが作っています(数秒)</p></div>`;
+      try { buf.push(...await genPoint(pk, 3)); trimCQ(); }
+      catch (e) { genBusy = false; show({id: nextQ()}); err = 'AIで新しい問題を作れなかったので、アプリの問題を出しました(' + (e.message || e) + ')'; render(); return; }
+      genBusy = false;
+    }
+    show({id: buf.shift()});
+    refill(pk);
+    return;
+  }
   show({id: nextQ()});
 }
 function prev() {
