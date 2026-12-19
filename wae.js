@@ -433,6 +433,8 @@ function go() {
 $('waStat').onclick = () => CAL.open();
 $('waLv').querySelectorAll('button').forEach(b => b.onclick = () => { const same = H.lv === b.dataset.l; H.lvSet = true; lvOpen = false; if (same) { save(); render(); return; } H.lv = b.dataset.l; next(true); });
 $('waLvBtn').onclick = () => { lvOpen = !lvOpen; render(); };
+// 文法タブから「この項目を練習」で呼ばれる
+(window.WAEI = window.WAEI || {})[cfg.root] = {focus(lv, pt) { H.lv = String(lv); H.lvSet = true; lvOpen = false; H.pt = H.pt || {}; H.pt[H.lv] = pt; st = null; draft = ''; strokes = []; next(true); }};
 render();
 };
 WAE({root: 'vWa', key: 'wae2', dir: 'je'});

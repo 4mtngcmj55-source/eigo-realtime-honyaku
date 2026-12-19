@@ -9,6 +9,7 @@ const files = {
   '/chat.js': ['chat.js', 'text/javascript; charset=utf-8'],
   '/wae.js': ['wae.js', 'text/javascript; charset=utf-8'],
   '/gametab.js': ['gametab.js', 'text/javascript; charset=utf-8'],
+  '/gramlearn.js': ['gramlearn.js', 'text/javascript; charset=utf-8'],
   '/cal.js': ['cal.js', 'text/javascript; charset=utf-8'],
   '/grammar.js': ['grammar.js', 'text/javascript; charset=utf-8'],
   '/check.html': ['check.html', 'text/html; charset=utf-8'],

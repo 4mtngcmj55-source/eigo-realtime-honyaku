@@ -59,6 +59,45 @@ button.chip{min-height:0;border:0;color:inherit;cursor:pointer}
 .safenote{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* ---- 上の小さいタブ(インプット・アウトプットの中の画面) ---- */
+:root{--subh:52px}
+.subnav{position:sticky;top:0;z-index:15;display:flex;justify-content:center;gap:6px;background:var(--band);padding:calc(8px + env(safe-area-inset-top)) max(4vw,12px) 6px}
+.subnav button{flex:1;max-width:170px;min-height:38px;padding:0 4px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.06);color:var(--bandink);font-size:14px;font-weight:600;opacity:.8}
+.subnav button[aria-selected=true]{background:var(--bandink);color:var(--band);border-color:var(--bandink);opacity:1}
+body.hassub .band{padding-top:12px}
+body.hassub #vCo{height:calc(100dvh - var(--tabh) - var(--subh) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.hassub .head{margin-top:14px}
+/* ---- 文法(インプット) ---- */
+#grOut{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 28px}
+.grlead{color:var(--sub);font-size:14px;margin:4px 0 12px}
+.grgh{display:flex;align-items:baseline;gap:8px;margin:18px 2px 8px}.grgh b{font-size:17px}.grgh small{color:var(--sub);font-size:12px}.grgh span{margin-left:auto;font:600 13px var(--num);color:var(--mint)}
+.grlist{display:grid;gap:8px}@media(min-width:700px){.grlist{grid-template-columns:1fr 1fr}}
+.gritem{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;line-height:1.4}
+.gritem span{flex:1}.gritem i{font-style:normal;color:var(--sub);font-weight:700}
+.gritem.gok i{color:var(--mint)}.gritem.last{border-color:var(--coral)}
+.grtop,.grnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 10px;color:var(--sub);font-size:13px}
+.grnav{margin-top:14px}
+.grcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.grcard h2{margin:0 0 6px;font-size:20px;line-height:1.4}
+.grsec{font-size:12px;font-weight:700;color:var(--mint);letter-spacing:.06em;margin:12px 0 4px}
+.grrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.grrow button{min-height:32px;font-size:12px;padding:0 12px}
+.grtip{margin:0;font-size:16px;line-height:1.7}
+.grform{margin:0;font:600 16px/1.6 var(--serif);background:var(--mintsoft);border-radius:12px;padding:8px 12px}
+.grnote{margin:0;padding-left:1.2em;font-size:15px;line-height:1.7}
+.grmiss{margin:0;display:grid;gap:4px;font:16px/1.5 var(--serif)}.grmiss .x{color:var(--err);text-decoration:line-through;text-decoration-thickness:1px}.grmiss .o{color:var(--mint);font-weight:600}
+.grex{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.grex:first-of-type{border-top:0}
+.grex .wasay{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px}.grex .wasay svg{width:18px;height:18px;margin:0}
+.grex p{margin:0;font:600 17px/1.5 var(--serif)}
+.grja{border:0;background:none;padding:2px 0;min-height:0;font-size:14px;color:var(--sub);text-align:left}.grja:not(.on){color:var(--mint);text-decoration:underline dotted}
+.grqja{font:600 17px/1.6 var(--ja);margin:4px 0 8px}
+.grans{min-height:52px;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;font:600 17px/1.6 var(--serif)}.grans em{font:14px var(--ja);color:var(--sub)}
+.grchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.grchips button{min-height:44px;padding:0 14px;border-radius:12px;font:600 17px var(--serif)}.grchips button:disabled{opacity:.25}
+.grres{font-weight:700;font-size:17px;margin:10px 0 4px}.grres.gok{color:var(--mint)}.grres.gng{color:var(--err)}
+.grcorr{font:600 16px/1.5 var(--serif);margin:0 0 8px}
+.grstart{width:100%;min-height:48px;margin-top:8px}
+.gract{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gract button{min-height:46px}
+.grdone{width:100%;min-height:46px;margin-top:10px}.grdone.on{background:var(--mintsoft);color:var(--mint);border-color:var(--mint);font-weight:700}
+
 /* ---- 下のタブ ---- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
 .tabbar button{flex:1;max-width:220px;min-height:52px;border:0;background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--sub);padding:0}
@@ -625,6 +664,17 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 <body>
 
 <!-- ================= 翻訳 ================= -->
+<nav class="subnav" id="subnav" role="tablist" aria-label="メニュー" hidden></nav>
+
+<section id="vGr" class="view" hidden>
+  <header class="band">
+    <div class="in">
+      <div class="brand"><h1><img class="logo" src="logo.svg" alt="" width="34" height="34">文法<small>品詞・文法を学ぶ</small></h1><button class="chip" id="grStat" aria-label="文法項目の一覧へ"></button></div>
+    </div>
+  </header>
+  <div id="grOut" aria-live="polite"></div>
+</section>
+
 <section id="vTr" class="view" hidden>
   <header class="band">
     <div class="in">
@@ -792,12 +842,9 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 </section>
 
 <nav class="tabbar" role="tablist" aria-label="画面の切り替え">
-  <button role="tab" id="tTr" aria-selected="false" data-v="vTr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>翻訳</button>
-  <button role="tab" id="tVo" aria-selected="false" data-v="vVo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M9 7h7M9 11h5"/></svg>単語</button>
-  <button role="tab" id="tCo" aria-selected="false" data-v="vCo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>英会話</button>
-  <button role="tab" id="tWa" aria-selected="false" data-v="vWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></svg>和英</button>
-  <button role="tab" id="tJa" aria-selected="false" data-v="vJa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-9 4 9M4.3 8h5.4"/><path d="M14 15h7M17.5 13v2M15.5 15c0 3 2 5 5 6M19.5 15c-.5 3-2.5 5-5.5 6"/><path d="M8 15v3a2 2 0 0 0 2 2h1M10 18l1 2-1 2"/></svg>日訳</button>
-  <button role="tab" id="tGm" aria-selected="false" data-v="vGm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>ゲーム</button>
+  <button role="tab" id="tIn" aria-selected="false" data-g="gIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M12 6v8M8.5 10.5 12 14l3.5-3.5"/></svg>インプット</button>
+  <button role="tab" id="tOut" aria-selected="false" data-g="gOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>アウトプット</button>
+  <button role="tab" id="tTr" aria-selected="false" data-g="gTr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>英語翻訳</button>
 </nav>
 <script>try{localStorage.setItem('stage','body')}catch(e){}</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -807,18 +854,35 @@ button svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 'use strict';
 {
 // ---------- タブの切り替え ----------
-const views = ['vTr', 'vVo', 'vCo', 'vWa', 'vJa', 'vGm'];
+// 下のタブは「インプット・アウトプット・英語翻訳」の3つ。インプットとアウトプットは上の小さいタブで画面を選ぶ
+const GROUPS = {gIn: ['vVo', 'vGr'], gOut: ['vWa', 'vJa', 'vCo', 'vGm'], gTr: ['vTr']};
+const NAMES = {vVo: '単語', vGr: '文法', vWa: '和英', vJa: '日訳', vCo: '英会話', vGm: 'ゲーム', vTr: '翻訳'};
+const views = Object.values(GROUPS).flat();
+const groupOf = v => Object.keys(GROUPS).find(g => GROUPS[g].includes(v));
+const sub = document.getElementById('subnav');
 function showTab(v) {
+  if (!views.includes(v)) v = 'vVo';
+  const g = groupOf(v), vs = GROUPS[g];
   for (const id of views) document.getElementById(id).hidden = id !== v;
-  document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
-  try { localStorage.setItem('tab', v); } catch {}
+  document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === g)));
+  sub.hidden = vs.length < 2;
+  document.body.classList.toggle('hassub', vs.length > 1);
+  sub.innerHTML = vs.length < 2 ? '' : vs.map(x => `<button role="tab" data-v="${x}" aria-selected="${x === v}">${NAMES[x]}</button>`).join('');
+  sub.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.v !== v) showTab(b.dataset.v); });
+  try { localStorage.setItem('tab', v); localStorage.setItem('tab_' + g, v); } catch {}
   window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('tabchange', {detail: v}));
 }
-document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => showTab(b.dataset.v));
+window.showTab = showTab;
+document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => {
+  const g = b.dataset.g;
+  let v = GROUPS[g][0];
+  try { const last = localStorage.getItem('tab_' + g); if (GROUPS[g].includes(last)) v = last; } catch {}
+  showTab(v);
+});
 let first = 'vVo';
 try { first = localStorage.getItem('tab') || 'vVo'; } catch {}
-showTab(views.includes(first) ? first : 'vVo');
+showTab(first);
 }
 </script>
 
@@ -1171,7 +1235,7 @@ if (window.SAFE) {
 }
 }
 </script>
-<script>window.APPV = 'v38 (12/17)';</script>
+<script>window.APPV = 'v39 (12/19)';</script>
 <script>try{localStorage.setItem('stage','cal')}catch(e){}</script>
 <script src="cal.js"></script>
 <script>try{localStorage.setItem('stage','words')}catch(e){}</script>
@@ -1190,5 +1254,7 @@ if (window.SAFE) {
 <script src="wae.js"></script>
 <script>try{localStorage.setItem('stage','gametab')}catch(e){}</script>
 <script src="gametab.js"></script>
+<script>try{localStorage.setItem('stage','gramlearn')}catch(e){}</script>
+<script src="gramlearn.js"></script>
 </body>
 </html>
