@@ -368,7 +368,36 @@ function setMode(m) {
   if (window.speechSynthesis) speechSynthesis.cancel();
   stopListen();
   if (window.GateGame) GateGame.stop();
-  ({card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true), train: trainMenu, exam: examGate, game: gameStart})[m]();
+  ({list: listStart, card: cardStart, quiz: () => quizStart(false), spell: spellStart, listen: listenStart, test: () => quizStart(true), train: trainMenu, exam: examGate, game: gameStart})[m]();
+}
+// ---- 単語一覧(このユニットの単語をまとめて見る) ----
+let LF = {f: 'all', hide: ''};
+function listStart() {
+  const ws = cur.ws, cnt = [0, 0, 0];
+  ws.forEach(w => cnt[P(w).s]++);
+  const show = ws.filter(w => LF.f === 'all' || String(P(w).s) === LF.f);
+  const mk = {2: '<b class="vlk">✓</b>', 1: '<b class="vlng">まだ</b>', 0: '<b class="vl0">・</b>'};
+  $('sBody').innerHTML = `<div class="vlbar">
+      <div class="vlf" role="group" aria-label="しぼりこみ">${[['all', '全部', ws.length], ['2', '覚えた', cnt[2]], ['1', 'まだ', cnt[1]], ['0', '未学習', cnt[0]]].map(([k, t, n]) => `<button data-f="${k}" aria-pressed="${LF.f === k}">${t} ${n}</button>`).join('')}</div>
+      <div class="vlf" role="group" aria-label="かくす">${[['', 'ぜんぶ表示'], ['m', '意味をかくす'], ['w', '英語をかくす']].map(([k, t]) => `<button data-h="${k}" aria-pressed="${LF.hide === k}">${t}</button>`).join('')}</div>
+    </div>
+    <p class="vlnote">${LF.hide ? 'かくした所はタップで表示。' : ''}行をタップすると詳しく見られます。</p>
+    <ol class="vlist">${show.map(w => `<li><button class="vlrow" data-w="${esc(w.w)}">${mk[P(w).s]}<span class="vlno num">${w.i + 1}</span>
+      <span class="vlw${LF.hide === 'w' ? ' vlh' : ''}" lang="en">${esc(w.w)}</span>
+      <span class="vlm${LF.hide === 'm' ? ' vlh' : ''}"><small>${esc(w.pos)}</small>${esc(w.m)}</span></button>
+      <button class="vlsp" data-sp="${esc(w.w)}" aria-label="${esc(w.w)} を読み上げ">${SPK}</button></li>`).join('') || '<li class="muted" style="padding:14px 4px">この条件の単語はありません</li>'}</ol>`;
+  const b = $('sBody');
+  b.querySelectorAll('[data-f]').forEach(x => x.onclick = () => { LF.f = x.dataset.f; listStart(); });
+  b.querySelectorAll('[data-h]').forEach(x => x.onclick = () => { LF.hide = x.dataset.h; listStart(); });
+  b.querySelectorAll('[data-sp]').forEach(x => x.onclick = () => speak(x.dataset.sp));
+  b.querySelectorAll('.vlrow').forEach(x => x.onclick = e => {
+    const h = e.target.closest('.vlh');
+    if (h) { h.classList.remove('vlh'); return; }
+    const w = byW.get(x.dataset.w); if (!w) return;
+    sheet(w);
+    const sc = document.querySelector('.scrim:last-of-type');
+    if (sc) new MutationObserver((_, o) => { if (!sc.isConnected) { o.disconnect(); if (cur && cur.mode === 'list' && !$('study').hidden) { const y = scrollY; listStart(); scrollTo(0, y); } } }).observe(document.body, {childList: true});
+  });
 }
 // ---- ゲーム(左右のゲートで単語を選ぶ。中身は game.js) ----
 function gameStart() {
