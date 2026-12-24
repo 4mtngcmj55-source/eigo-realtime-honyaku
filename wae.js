@@ -322,7 +322,7 @@ function render() {
       ${EJ ? `<div class="waen waja">${esc(q.ja)}</div>` : `<div class="waen" lang="en"><span>${esc(q.en)}</span><button class="wasay" data-say="${esc(q.en)}" aria-label="読み上げ">${SPK}</button></div>`}`;
     const pts2 = [];
     if (q.pt) pts2.push(`<li class="g"><b>${esc(q.pt)}</b>：${esc(q.tip)}</li>`);
-    else if (w) pts2.push(`<li class="w"><b lang="en">${esc(w[0])}</b> ${esc(w[2])}</li>`);
+    else if (w) pts2.push(`<li class="w"><b lang="en">${esc(w[0])}</b> ${esc(w[2].split('；')[0])}</li>`);
     if (pts2.length) h += '<ul class="wapts">' + pts2.join('') + '</ul>';
     h += `<div class="wasec">② あなたの答え</div>` + (st.ans ? `<div class="wamine"${EJ ? '' : ' lang="en"'}>${esc(st.ans)}</div><p class="wanote">答えと見比べてみよう。</p>`
       : st.sk ? '<p class="wanote">手書きした答えと見比べてみよう。</p>' : '<p class="wanote">答えだけ表示しています。</p>');

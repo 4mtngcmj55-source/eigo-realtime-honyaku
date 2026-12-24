@@ -8,7 +8,7 @@ const pick = (a, n) => shuffle(a).slice(0, n);
 
 // ---------- 単語データ ----------
 const words = (window.WORDS || []).map((r, i) => ({
-  i, w: r[0], pos: r[1], m: r[2], m1: r[2].split('；')[0], ipa: r[3], ex: r[4], exj: r[5], nt: r[6],
+  i, w: r[0], pos: r[1], m: r[2].split('；')[0].trim(), m1: r[2].split('；')[0].trim(), mAll: r[2], ipa: r[3], ex: r[4], exj: r[5], nt: r[6],
   lv: i < 400 ? 1 : i < 800 ? 2 : 3, d: Math.floor(i / 112) + 1
 }));
 const byW = new Map(words.map(w => [w.w, w]));
@@ -315,7 +315,7 @@ $('bSrch').onclick = () => {
 $('q').oninput = () => {
   const q = $('q').value.trim().toLowerCase();
   if (!q) { $('hits').innerHTML = ''; return; }
-  const hits = words.filter(w => w.w.startsWith(q)).concat(words.filter(w => !w.w.startsWith(q) && (w.w.includes(q) || w.m.includes(q)))).slice(0, 30);
+  const hits = words.filter(w => w.w.startsWith(q)).concat(words.filter(w => !w.w.startsWith(q) && (w.w.includes(q) || w.mAll.includes(q)))).slice(0, 30);
   $('hits').innerHTML = hits.length ? hits.map(w => `<li><button data-w="${esc(w.w)}"><b>${esc(w.w)}</b><span>${known(w) ? '✓ ' : ''}${esc(w.m)}</span></button></li>`).join('') : '<li class="muted" style="padding:10px 2px">見つかりませんでした</li>';
 };
 $('hits').onclick = e => { const b = e.target.closest('[data-w]'); if (b) sheet(byW.get(b.dataset.w)); };
@@ -330,6 +330,7 @@ function sheet(w) {
     <div class="en" style="margin-top:6px">${esc(w.w)}</div>
     <div class="ipa">/${esc(w.ipa)}/</div>
     <div class="ja"><span class="pos">${esc(w.pos)}</span>${esc(w.m)}</div>
+    ${w.mAll !== w.m ? `<details class="mmore"><summary>ほかの意味(余裕があれば)</summary><p>${esc(w.mAll.split('；').slice(1).join('；'))}</p></details>` : ''}
     <p class="ex">${hi(w.ex)}</p><p class="exj">${esc(w.exj)}</p>
     ${w.nt ? `<p class="nt">${esc(w.nt)}</p>` : ''}
     <div class="row"><button data-sw>${SPK} 単語</button><button data-se>${SPK} 例文</button></div>

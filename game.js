@@ -24,7 +24,7 @@ window.GateGame = (() => {
   const ease = t => 1 - (1 - t) ** 3;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const START = 10;
-  const meaning = b => { const r = (window.WORDS || []).find(r => r[0] === b); return r ? r[2] : ''; };
+  const meaning = b => { const r = (window.WORDS || []).find(r => r[0] === b); return r ? r[2].split('；')[0] : ''; };
   const GATE_D = 1.5;          // ゲートが現れる奥行き
   const SHOW_OK = 3000, SHOW_NG = 4200;   // 通過後に意味を見せる時間(ミリ秒)
   // 難しさごとの倍率 [正解のとき×, まちがえたとき÷]。難しいほど高配当・低リスク。b は宝箱(サービス問題)
