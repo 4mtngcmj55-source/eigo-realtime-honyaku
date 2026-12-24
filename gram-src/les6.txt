@@ -1,0 +1,344 @@
+// 文法(高校・入試):使役・知覚・慣用表現・強調・倒置・否定・譲歩
+@ 使役動詞
+> 使役動詞(make / let / have)は「人に〜させる・〜してもらう」という意味を表します。後ろは「人 + 動詞の原形」で、to はつけません。
+> 3つの動詞は「させ方」が違います。強制なのか、許可なのか、お願いなのかで使い分けます。
+# 形と意味
+| make + 人 + 原形 | (無理に)〜させる
+| let + 人 + 原形 | (望みどおり)〜させてやる・〜させておく
+| have + 人 + 原形 | (頼んで・当然のこととして)〜してもらう・〜させる
+| get + 人 + to 原形 | (説得して)〜してもらう
+| have / get + もの + 過去分詞 | 〜してもらう・〜される
+## make / let / have + 人 + 原形
+- My mother made me clean my room. | 母は私に部屋をそうじさせた。
+- My father let me use his car. | 父は私に車を使わせてくれた。
+- I had the mechanic check my bike. | 整備士に自転車を点検してもらった。
+* Let me 〜.(私に〜させて)は会話でよく使う:Let me help you.(手伝わせて)
+## get + 人 + to 原形
+get だけは to が必要です。
+- I got my brother to help me with my homework. | 兄に宿題を手伝ってもらった。
+## have / get + もの + 過去分詞
+「ものが〜される」関係なので過去分詞を使います。「〜してもらう」のほか、「(被害を)〜される」の意味にもなります。
+- I had my hair cut yesterday. | 昨日髪を切ってもらった。
+- She had her bag stolen on the train. | 彼女は電車でかばんを盗まれた。
+## 受け身にすると to が出る
+- I was made to wait for an hour. | 私は1時間待たされた。
+! My mother made me to clean my room. | My mother made me clean my room. | make の後ろは原形
+! I got him help me. | I got him to help me. | get は to が必要
+! I had my hair cutting. | I had my hair cut. | 髪は「切られる」ので過去分詞
+? The teacher made us ( ) the whole page. | read | to read ; reading ; reads | make + 人 + 原形。
+? Please let me ( ) myself. | introduce | to introduce ; introducing ; introduced | let + 人 + 原形。
+? I'll have my sister ( ) the package. | send | to send ; sent ; sending | have + 人 + 原形「〜してもらう」。
+? I had my watch ( ) at the shop. | repaired | repair ; repairing ; to repair | 時計は「修理される」ので過去分詞。
+? I couldn't get him ( ) the truth. | to tell | tell ; telling ; told | get + 人 + to 原形。
+= make(強制)/ let(許可)/ have(依頼)+ 人 + 原形。get は to 原形。have + もの + 過去分詞 は「〜してもらう・される」。
+
+@ 知覚動詞
+> 知覚動詞(see / watch / hear / listen to / feel / notice)は、「人・ものが〜するのを見る・聞く・感じる」という形をとります。後ろに置く動詞の形で、意味が少し変わります。
+# 形と意味
+| 知覚動詞 + O + 原形 | O が〜するのを(最初から最後まで)
+| 知覚動詞 + O + 〜ing | O が〜しているのを(途中の一部)
+| 知覚動詞 + O + 過去分詞 | O が〜されるのを
+| 受け身 | be seen / heard + to 原形
+## O + 原形:最初から最後まで
+- I saw him cross the street. | 彼が通りを渡るのを見た。(渡りきるまで)
+- I heard someone call my name. | 誰かが私の名前を呼ぶのが聞こえた。
+## O + 〜ing:している途中
+- I saw a boy running in the park. | 男の子が公園で走っているのを見た。
+- I felt the ground shaking. | 地面がゆれているのを感じた。
+## O + 過去分詞:〜されるのを
+- I heard my name called. | 私の名前が呼ばれるのが聞こえた。
+- She saw her car towed away. | 彼女は自分の車がレッカー移動されるのを見た。
+## 受け身では to が出る
+- He was seen to enter the building. | 彼はその建物に入るところを見られた。
+* 使役動詞と同じく、受け身になると原形の前に to が必要になる。
+! I heard him to sing. | I heard him sing. | 知覚動詞の後ろは原形
+! I heard my name calling. | I heard my name called. | 名前は「呼ばれる」ので過去分詞
+! She was seen enter the room. | She was seen to enter the room. | 受け身では to が必要
+? I saw the man ( ) into the car. | get | to get ; got ; gets | see + O + 原形。
+? Can you hear the birds ( )? | singing | sung ; to sing ; sings | 「今鳴いているのが聞こえる」。〜ing。
+? I felt something ( ) my arm. | touch | to touch ; touched ; touches | feel + O + 原形。
+? I heard my name ( ) from behind. | called | calling ; call ; to call | 名前は「呼ばれる」ので過去分詞。
+? He was heard ( ) a song in the bathroom. | to sing | sing ; sang ; sung | 知覚動詞の受け身では to 原形。
+= see / hear / feel + O + 原形(全部)/ 〜ing(途中)/ 過去分詞(される)。受け身では to 原形。
+
+@ too 〜 to … / enough to …
+> too + 形容詞・副詞 + to 〜 は「…すぎて〜できない」、形容詞・副詞 + enough to 〜 は「〜できるほど十分…」という意味です。
+> どちらも so 〜 that … の文に書きかえる問題がよく出ます。
+# 形と意味
+| too + 形 + to 〜 | …すぎて〜できない(= so … that 主語 can't 〜)
+| too + 形 + for 人 + to 〜 | 人にとって…すぎて〜できない
+| 形 + enough to 〜 | 〜できるほど十分…(= so … that 主語 can 〜)
+| enough + 名詞 + to 〜 | 〜するのに十分な名詞
+## too 〜 to …
+- This bag is too heavy to carry. | このかばんは重すぎて運べない。
+- The question was too difficult for me to answer. | その問題は私には難しすぎて答えられなかった。
+* = The question was so difficult that I couldn't answer it.(so 〜 that の文では it が必要)
+## enough to …
+enough は形容詞・副詞の後ろに置きます。名詞のときは前に置きます。
+- He is old enough to drive. | 彼は車を運転できる年齢だ。
+- She was kind enough to help me. | 彼女は親切にも私を手伝ってくれた。
+- I don't have enough money to buy it. | それを買うのに十分なお金がない。
+## so 〜 that … への書きかえ
+- I was too tired to walk. | 私は疲れすぎて歩けなかった。
+- I was so tired that I couldn't walk. | 私はとても疲れていたので歩けなかった。
+! He is enough old to drive. | He is old enough to drive. | enough は形容詞の後ろ
+! This box is too heavy to carry it. | This box is too heavy to carry. | too 〜 to の後ろに目的語をくり返さない
+! I have money enough. (ふつうは) | I have enough money. | 名詞の前に enough
+? This tea is ( ) hot to drink. | too | so ; very ; enough | 「熱すぎて飲めない」は too 〜 to。
+? She is tall ( ) to reach the top shelf. | enough | too ; so ; very | 「届くほど十分背が高い」。形容詞 + enough to。
+? This book is too difficult ( ) to read. | for me | to me ; of me ; me | to 〜 をする人は for 人。
+? He ran so fast that I couldn't catch up with him. = He ran ( ) fast for me to catch up with. | too | so ; enough ; very | so 〜 that … can't = too 〜 to。
+? Do you have ( ) time to help me? | enough | too ; so ; very | 名詞の前に enough。
+= too + 形 + to 〜(…すぎて〜できない)/ 形 + enough to 〜(〜できるほど…)。enough は形容詞の後ろ、名詞の前。
+
+@ 動名詞の慣用表現
+> 動名詞(〜ing)を使った決まった言い方は、入試によく出ます。特に、to の後ろなのに 〜ing を置くもの(前置詞の to)に注意しましょう。
+# 前置詞の to + 〜ing
+| look forward to 〜ing | 〜するのを楽しみにする
+| be used to 〜ing | 〜するのに慣れている
+| object to 〜ing | 〜することに反対する
+| when it comes to 〜ing | 〜することとなると
+# そのほかの慣用表現
+| How about 〜ing? | 〜するのはどう？
+| be worth 〜ing | 〜する価値がある
+| cannot help 〜ing | 〜せずにはいられない
+| It is no use 〜ing | 〜してもむだだ
+| feel like 〜ing | 〜したい気がする
+| on 〜ing | 〜するとすぐに
+## 前置詞の to + 〜ing
+- I'm looking forward to seeing you. | あなたに会えるのを楽しみにしています。
+- I'm used to getting up early. | 私は早起きに慣れている。
+* used to + 原形(以前はよく〜した)と be used to 〜ing(〜に慣れている)は別物:I used to live here.(以前ここに住んでいた)
+## よく出る慣用表現
+- This book is worth reading. | この本は読む価値がある。
+- I couldn't help laughing. | 笑わずにはいられなかった。
+- It is no use crying over spilt milk. | こぼれたミルクを嘆いてもむだだ(覆水盆に返らず)。
+- I don't feel like going out today. | 今日は出かける気分じゃない。
+- On arriving at the station, he called me. | 駅に着くとすぐに、彼は私に電話した。
+! I look forward to see you. | I look forward to seeing you. | look forward to の to は前置詞
+! I'm used to get up early. | I'm used to getting up early. | be used to 〜ing
+! This movie is worth to see. | This movie is worth seeing. | be worth 〜ing
+? I'm looking forward to ( ) from you. | hearing | hear ; heard ; be heard | look forward to + 〜ing。
+? She is used to ( ) in front of people. | speaking | speak ; spoke ; be speaking | be used to + 〜ing「〜に慣れている」。
+? I ( ) play the piano when I was a child. | used to | was used to ; am used to ; use to | 「以前はよく〜した」は used to + 原形。
+? I couldn't help ( ) when I heard the joke. | laughing | laugh ; to laugh ; laughed | cannot help 〜ing「〜せずにはいられない」。
+? It's no use ( ) about the past. | worrying | worry ; to worrying ; worried | It is no use 〜ing「〜してもむだだ」。
+= look forward to・be used to の to は前置詞なので 〜ing。be worth 〜ing、cannot help 〜ing、It is no use 〜ing。
+
+@ 比較の慣用表現
+> 比較級・最上級・as 〜 as を使った決まった言い方です。「最上級を使わずに最上級の意味を表す」形は特によく出ます。
+# おもな表現
+| The + 比較級 〜, the + 比較級 … | 〜すればするほど…
+| 比較級 and 比較級 | ますます〜
+| X times as 〜 as / X times 比較級 than | …の X 倍〜
+| 比較級 than any other + 単数名詞 | ほかのどの〜よりも…(最上級の意味)
+| No other + 単数名詞 + is as 〜 as / 比較級 than | ほかのどの〜も…ほど〜ない
+| not so much A as B | A というよりむしろ B
+| no more than / no less than | わずか〜 / 〜も(多くの)
+## The + 比較級, the + 比較級
+- The more you practice, the better you will play. | 練習すればするほど上手になる。
+- The older he grew, the wiser he became. | 年をとるにつれて彼は賢くなった。
+* 名詞が一緒なら前に出す:The more books you read, the more you learn.
+## ますます〜
+- It is getting warmer and warmer. | ますます暖かくなってきている。
+- The story became more and more interesting. | 物語はますますおもしろくなった。
+## 最上級の意味を表す比較
+- Mt. Fuji is higher than any other mountain in Japan. | 富士山は日本のほかのどの山よりも高い。
+- No other mountain in Japan is as high as Mt. Fuji. | 日本のほかのどの山も富士山ほど高くない。
+## そのほか
+- He is not so much a teacher as a friend. | 彼は先生というよりむしろ友だちだ。
+- I have no more than 500 yen. | 私はわずか500円しか持っていない。
+! He is taller than any other students. | He is taller than any other student. | any other の後ろは単数
+! More you study, more you learn. | The more you study, the more you learn. | the が必要
+! It is getting colder and more cold. | It is getting colder and colder. | 同じ比較級をくり返す
+? The ( ) you climb, the colder it gets. | higher | high ; highest ; more high | The + 比較級, the + 比較級。
+? Our city is becoming ( ) and more crowded. | more | most ; much ; very | more and more + 形容詞。
+? Tokyo is larger than any other ( ) in Japan. | city | cities ; one cities ; the city | any other の後ろは単数名詞。
+? ( ) other student in the class is as tall as Ken. | No | Any ; Not ; None | No other + 単数名詞 + as 〜 as「ほかのどの〜も…ほど〜ない」。
+? This river is three times ( ) than that one. | longer | long ; longest ; as long | X times + 比較級 + than。
+= The 比較級 〜, the 比較級 …(すればするほど)、比較級 and 比較級(ますます)、than any other + 単数 = 最上級の意味。
+
+@ 強調構文
+> 強調構文 It is(was)〜 that … は、文の中のある部分(主語・目的語・時・場所など)を〜に入れて、「…なのは〜だ」と強調する形です。
+> It is と that を取り去ると、元の文に戻るのが見分けるコツです。
+# 形
+| 基本 | It is / was + 強調する語句 + that + 残りの部分
+| 人を強調 | It was Ken who(that)broke the window.
+| 疑問詞を強調 | What is it that you want?
+| 否定 | It was not until 〜 that …(〜して初めて…した)
+## いろいろな部分を強調する
+元の文:Ken met Yumi in the park yesterday.
+- It was Ken that met Yumi in the park yesterday. | 昨日公園でユミに会ったのはケンだった。
+- It was Yumi that Ken met in the park yesterday. | 昨日ケンが公園で会ったのはユミだった。
+- It was in the park that Ken met Yumi yesterday. | 昨日ケンがユミに会ったのは公園だった。
+- It was yesterday that Ken met Yumi in the park. | ケンが公園でユミに会ったのは昨日だった。
+## 人なら who も使える
+- It was my mother who taught me to cook. | 私に料理を教えてくれたのは母だった。
+## 形式主語の It との見分け方
+It is 〜 that … の形でも、It is と that を取って文が完成しなければ「形式主語」の文です。
+- It is strange that he didn't come. | 彼が来なかったのは不思議だ。(strange he didn't come は文にならない → 形式主語)
+* 強調構文では、過去のことなら It was を使う。
+! It is in 2020 when I met him. | It was in 2020 that I met him. | 強調構文は It was 〜 that
+! It was Tom which broke the cup. | It was Tom who (that) broke the cup. | 人なら who か that
+! It is yesterday that I lost my key. | It was yesterday that I lost my key. | 過去のことは It was
+? It was in Kyoto ( ) I first saw her. | that | which ; where ; what | 強調構文は It was 〜 that。
+? It was my brother ( ) ate my cake. | who | which ; whom ; what | 人を強調するときは who(that)。
+? It ( ) last Sunday that we went to the zoo. | was | is ; has been ; will be | 過去のことなので It was。
+? What was it ( ) you saw last night? | that | what ; which ; when | 疑問詞を強調するときは What is it that 〜?
+? It is this book ( ) I want to read. | that | where ; who ; what | 目的語 this book を強調。It is 〜 that。
+= It is / was + 強調したい語句 + that 〜。It is と that を取ると元の文に戻る。人は who も可。過去なら It was。
+
+@ 倒置
+> 倒置とは、ふつうの語順(主語 + 動詞)が入れかわることです。否定の語を文の初めに出して強調すると、その後ろは疑問文と同じ語順になります。
+# よく出る形
+| Never + 助動詞 + 主語 + 動詞 | 決して〜ない
+| Little + do / did + 主語 + 動詞 | ほとんど〜ない・少しも〜ない
+| Not until 〜 + do / did + 主語 + 動詞 | 〜して初めて…した
+| Hardly(Scarcely)+ had + 主語 + 過去分詞 + when 〜 | …するとすぐに〜
+| No sooner + had + 主語 + 過去分詞 + than 〜 | …するとすぐに〜
+| So / Neither + 助動詞 + 主語 | 〜もそうだ / 〜もそうではない
+## 否定語 + 疑問文の語順
+- Never have I seen such a beautiful sunset. | こんなに美しい夕日は見たことがない。
+- Little did I dream that I would win. | 自分が勝つとは夢にも思わなかった。
+- Not until I lost my health did I realize its value. | 健康を失って初めて、その大切さに気づいた。
+## …するとすぐに〜
+- No sooner had I got home than it began to rain. | 家に着くとすぐに雨が降り始めた。
+- Hardly had he left when the phone rang. | 彼が出ていくとすぐに電話が鳴った。
+## So / Neither + 助動詞 + 主語
+- I like cats. ― So do I. | 私はねこが好き。― 私も。
+- I can't swim. ― Neither can I. | 私は泳げない。― 私も泳げない。
+## 仮定法の if の省略
+- Had I known it, I would have told you. | もしそれを知っていたら、あなたに言っただろう。(= If I had known it)
+! Never I have seen such a thing. | Never have I seen such a thing. | 否定語の後ろは疑問文の語順
+! Little I knew the truth. | Little did I know the truth. | do / did を前に出す
+! I'm tired. ― So I am. (私も疲れた) | So am I. | 「私も」は So + 助動詞 + 主語
+? Never ( ) such a delicious cake. | have I eaten | I have eaten ; I ate ; ate I | Never の後ろは疑問文の語順。
+? Little ( ) that he was a famous actor. | did I know | I knew ; I did know ; knew I | Little の後ろは did + 主語 + 原形。
+? Not until yesterday ( ) the news. | did I hear | I heard ; heard I ; I did hear | Not until 〜 の後ろは倒置。
+? No sooner had I gone to bed ( ) the phone rang. | than | when ; then ; that | No sooner 〜 than …「〜するとすぐに…」。
+? I don't like horror movies. ― ( ) do I. | Neither | So ; Either ; Too | 否定の文に「私も」は Neither + 助動詞 + 主語。
+= 否定語(Never / Little / Not until / No sooner / Hardly)を文頭に出すと疑問文の語順。So do I / Neither do I も倒置。
+
+@ 否定の表現(部分否定・not until など)
+> 英語の否定には、「全部ではない(部分否定)」「まったく〜ない(全部否定)」など、日本語とずれやすい表現があります。決まった形として覚えましょう。
+# おもな表現
+| not always | いつも〜とは限らない(部分否定)
+| not all / not every | すべてが〜とは限らない(部分否定)
+| not 〜 at all / never | まったく〜ない(全部否定)
+| not 〜 until … | …して初めて〜する
+| never fail to 〜 | 必ず〜する
+| cannot 〜 too … | いくら〜してもしすぎることはない
+| far from 〜 | 決して〜ではない
+| anything but 〜 | 決して〜ではない
+## 部分否定と全部否定
+- The rich are not always happy. | お金持ちがいつも幸せだとは限らない。
+- Not all students like math. | すべての生徒が数学を好きなわけではない。
+- None of the students like math. | 数学を好きな生徒は1人もいない。(全部否定)
+* all / every / always / both に not がつくと「全部が〜とは限らない」になる。
+## not 〜 until …
+- I didn't know the truth until he told me. | 彼が話してくれて初めて真実を知った。
+- It was not until I came to Japan that I ate sushi. | 日本に来て初めて寿司を食べた。
+## 二重否定・強い否定
+- He never fails to call me on my birthday. | 彼は私の誕生日に必ず電話をくれる。
+- You cannot be too careful when you drive. | 運転するときは、いくら注意してもしすぎることはない。
+- His explanation was far from clear. | 彼の説明は決して分かりやすくなかった。
+! All students don't like math. (一部の生徒は好き、のつもり) | Not all students like math. | 部分否定は Not all
+! Every student didn't pass. (全員が不合格、のつもり) | No student passed. | 「1人も〜ない」は No / None で表す
+! He always doesn't come. (いつも来るとは限らない、のつもり) | He doesn't always come. | not always の語順
+? Expensive things are ( ) good. | not always | always not ; never always ; not never | 「高いものが必ずよいとは限らない」は not always。
+? ( ) of my friends knew the answer. Nobody could answer it. | None | Not all ; Some ; All | 「1人も知らない」は None。
+? I didn't notice the mistake ( ) my teacher pointed it out. | until | by ; when ; since | not 〜 until …「…して初めて〜」。
+? She never ( ) to keep her promises. | fails | forgets keep ; stops ; misses | never fail to 〜「必ず〜する」。
+? You cannot be ( ) careful when crossing the street. | too | so ; very ; enough | cannot 〜 too …「いくら〜してもしすぎることはない」。
+= not always / not all は部分否定(〜とは限らない)。not 〜 until …(…して初めて)、never fail to(必ず〜する)。
+
+@ 形式目的語 it
+> find / make / think / consider などの文で、目的語が to 〜 や that 節のように長いとき、仮の目的語 it を置いて、本当の目的語を後ろに回します。これを形式目的語の it といいます。
+# 形
+| 動詞 + it + 形容詞 + to 〜 | 〜することを…だと思う・…にする
+| 動詞 + it + 形容詞 + that 〜 | 〜ということを…だと思う
+| 人を入れる | find it + 形容詞 + for 人 + to 〜
+| 慣用 | make it a rule to 〜(〜することにしている)/ take it for granted that 〜(〜を当然と思う)
+## find / think / make + it + 形容詞 + to 〜
+- I found it difficult to answer the question. | その質問に答えるのは難しいと分かった。
+- I think it important to learn foreign languages. | 外国語を学ぶことは大切だと思う。
+- The computer makes it easy to find information. | コンピューターは情報を見つけるのを簡単にする。
+## 人を入れる・that 節を受ける
+- I found it hard for me to sleep. | 私には眠るのが難しかった。
+- I think it strange that he didn't call me. | 彼が電話してこなかったのは変だと思う。
+## 慣用表現
+- I make it a rule to walk for 30 minutes every day. | 毎日30分歩くことにしている。
+- We take it for granted that we have clean water. | 私たちはきれいな水があることを当然だと思っている。
+* it を省いて × I found difficult to 〜 とは言えない。
+! I found difficult to answer. | I found it difficult to answer. | it が必要
+! I think that important to study. | I think it important to study. | 仮の目的語は it
+! He made it a rule getting up early. | He made it a rule to get up early. | make it a rule to 〜
+? I found ( ) easy to solve the puzzle. | it | that ; this ; what | 仮の目的語 it。本当の目的語は to 以下。
+? The new train makes it possible ( ) there in an hour. | to get | get ; getting ; got | make it + 形容詞 + to 〜。
+? I think it strange ( ) she left without saying goodbye. | that | what ; which ; it | that 節を受ける形式目的語。
+? My father makes it a rule ( ) a walk every morning. | to take | taking ; take ; took | make it a rule to 〜「〜することにしている」。
+? We take ( ) for granted that we can use the internet. | it | that ; this ; them | take it for granted that 〜。
+= find / think / make + it + 形容詞 + to 〜 / that 〜。it は仮の目的語。make it a rule to 〜、take it for granted that 〜。
+
+@ 譲歩(no matter / however / whatever)
+> 譲歩とは「たとえ〜でも」「どんなに〜でも」と、ある条件をみとめたうえで、それでも結果は変わらないと言う表現です。no matter + 疑問詞、または 疑問詞 + ever の形で表します。
+# 形と意味
+| however + 形容詞・副詞 + S + V | どんなに〜でも(= no matter how)
+| whatever + S + V | 何を〜しても(= no matter what)
+| whoever + V | 誰が〜しても(= no matter who)
+| wherever / whenever + S + V | どこへ〜しても / いつ〜しても
+| whichever + S + V | どちらを〜しても
+| even if / even though | たとえ〜でも / 〜ではあるけれども
+## however + 形容詞・副詞
+however のすぐ後ろに形容詞・副詞を置くのがポイントです。
+- However tired you are, you must finish your homework. | どんなに疲れていても、宿題は終えなければならない。
+- No matter how hard I tried, I couldn't open the door. | どんなにがんばっても、ドアは開けられなかった。
+## whatever / whoever / wherever
+- Whatever happens, I will support you. | 何が起ころうとも、私はあなたを応援する。
+- You can invite whoever you like. | 好きな人を誰でも招待していいよ。
+- Wherever you go, I'll go with you. | あなたがどこへ行こうと、私も一緒に行く。
+* whatever / whoever は「〜するものは何でも」「〜する人は誰でも」の意味(名詞節)にもなる。
+## even if と even though
+even if は「(実際はどうか分からないが)たとえ〜でも」、even though は「(実際に)〜だけれども」です。
+- Even if it rains, we'll go. | たとえ雨が降っても行く。
+- Even though he was sick, he came to school. | 彼は病気だったけれど学校に来た。
+! However you are tired, you must go. | However tired you are, you must go. | however の直後に形容詞
+! No matter what happen, I'll help you. | No matter what happens, I'll help you. | what が主語なので三単現の s
+! Even I am busy, I'll come. | Even if I am busy, I'll come. | 「たとえ〜でも」は even if
+? ( ) hard it may be, I will never give up. | However | Whatever ; Whenever ; Though | 「どんなに大変でも」は however + 形容詞。
+? ( ) you do, do your best. | Whatever | However ; Whoever ; Wherever | 「何をするにしても」は whatever。
+? You can sit ( ) you like. | wherever | whatever ; however ; whoever | 「好きなところどこにでも」は wherever。
+? No matter ( ) you are, you must follow the rules. | who | whom ; whose ; how | 「あなたが誰であっても」は no matter who。
+? ( ) though she was tired, she kept working. | Even | If ; However ; Whatever | 「疲れていたけれども」は even though。
+= however + 形容詞(どんなに〜でも)、whatever(何を〜しても)、wherever(どこへ〜しても)= no matter + 疑問詞。even if / even though。
+
+@ 提案・要求の that 節 / It is time
+> suggest(提案する)、insist(主張する)、demand(要求する)、recommend(すすめる)などの後ろの that 節では、動詞は(should +)原形になります。主語が he でも s をつけないのがポイントです。
+> It is time 〜 は「もう〜する時間だ」で、後ろに文を続けるときは過去形を使います(仮定法の一種)。
+# 形
+| 提案・要求の動詞 + that + S + (should) + 原形 | suggest / propose / insist / demand / require / recommend
+| It is + 形容詞 + that + S + (should) + 原形 | important / necessary / essential など
+| It is time + S + 過去形 | もう〜する時間だ(〜していないのはおかしい)
+| It is time + to 原形 / for 人 + to 原形 | 〜する時間だ
+## 提案・要求の that 節
+- I suggested that he take a rest. | 私は彼に休むように提案した。
+- The teacher insisted that we should be on time. | 先生は私たちが時間を守るべきだと強く言った。
+- They demanded that the plan be changed. | 彼らは計画を変更するよう要求した。
+* that 節の動詞は原形(should を省略した形)。be動詞なら be。前の動詞が過去でも時制の一致はしない。
+## It is important that 〜
+- It is important that everyone be honest. | 全員が正直であることが大切だ。
+- It is necessary that you should see a doctor. | あなたは医者にみてもらう必要がある。
+## It is time + 過去形
+- It's time you went to bed. | もう寝る時間ですよ。
+- It's high time we started. | もうとっくに出発する時間だ。
+- It's time to go home. | 家に帰る時間だ。
+* high time / about time にすると「とっくに〜すべき時間だ」と強調になる。
+! I suggested that he goes home. | I suggested that he (should) go home. | 提案の that 節は原形
+! He demanded that I am there. | He demanded that I (should) be there. | be動詞は be
+! It's time you go to bed. | It's time you went to bed. | It is time + 過去形
+? The doctor suggested that my father ( ) smoking. | stop | stops ; stopped ; stopping | 提案の that 節は(should +)原形。
+? She insisted that he ( ) present at the meeting. | be | is ; was ; being | 要求・主張の that 節は原形 be。
+? It is important that every student ( ) the rules. | follow | follows ; followed ; following | It is important that + (should) + 原形。
+? It's already ten. It's time you ( ) home. | went | go ; going ; will go | It is time + 主語 + 過去形。
+? It's time ( ) dinner. | to have | have ; having ; had | It is time to + 原形。
+= suggest / insist / demand that + S + (should) + 原形(s をつけない)。It is time + S + 過去形 / to 原形。

@@ -84,7 +84,32 @@ body.hassub .head{margin-top:14px}
 .grtip{margin:0;font-size:16px;line-height:1.7}
 .grform{margin:0;font:600 16px/1.6 var(--serif);background:var(--mintsoft);border-radius:12px;padding:8px 12px}
 .grnote{margin:0;padding-left:1.2em;font-size:15px;line-height:1.7}
-.grmiss{margin:0;display:grid;gap:4px;font:16px/1.5 var(--serif)}.grmiss .x{color:var(--err);text-decoration:line-through;text-decoration-thickness:1px}.grmiss .o{color:var(--mint);font-weight:600}
+.grmiss{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line);font:16px/1.5 var(--serif)}.grmiss:first-of-type{border-top:0}
+.grmiss .x{color:var(--err)}.grmiss .o{color:var(--mint);font-weight:600;display:flex;align-items:center;gap:8px}.grmiss .why{font:13px/1.5 var(--ja);color:var(--sub)}
+.grmiss .wasay,.grexp .wasay{flex:none;width:32px;height:32px;min-height:32px;padding:0;border-radius:10px}.grmiss .wasay svg,.grexp .wasay svg{width:15px;height:15px;margin:0}
+#grOut .grcard{scroll-margin-top:calc(var(--subh) + env(safe-area-inset-top) + 10px)}
+.grtopact{display:grid;gap:8px;margin:0 0 6px}.grtopact button{min-height:50px;font-size:15px}
+.gritem em{font:600 12px var(--num);color:var(--sub);font-style:normal;min-width:1.4em}.gritem small{font:600 12px var(--num);color:var(--sub)}
+.grhead{margin:0 0 12px}.grhead h2{margin:4px 0 8px;font-size:22px;line-height:1.35}
+.grsteps{display:flex;flex-wrap:wrap;gap:6px}.grsteps a{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--mintsoft);color:var(--mint);text-decoration:none}
+.grstat2{margin:8px 0 0;font-size:13px;color:var(--sub)}.grstat2 b{margin-right:8px}.gok{color:var(--mint)}
+.grstep{font-size:13px;font-weight:800;color:var(--coral);letter-spacing:.04em;margin:0 0 8px}
+.grintro{margin:0 0 8px;font-size:16px;line-height:1.8}
+.grtbl{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}.grtbl div{display:grid;grid-template-columns:minmax(7.5em,38%) 1fr;border-top:1px solid var(--line)}.grtbl div:first-child{border-top:0}
+.grtbl b{background:var(--mintsoft);padding:8px 10px;font-size:13px;line-height:1.5}.grtbl span{padding:8px 10px;font:15px/1.5 var(--serif)}
+.gruse{margin:0 0 6px;font-size:17px;line-height:1.45}
+.grtxt{margin:0 0 8px;font-size:15px;line-height:1.8}
+.grtipbox{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--yel) 18%,var(--card));font-size:14px;line-height:1.7}
+.grsum{background:var(--mintsoft);border-color:var(--mint)}.grsum p{margin:0;font-weight:600;line-height:1.8}
+.grfrom{margin:0 0 4px;font-size:12px;color:var(--sub)}
+.grtq{font:600 19px/1.6 var(--serif);margin:6px 0 12px}
+.grblank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--ink)}
+.grfill{padding:0 4px;border-radius:6px}.grfill.gok{background:var(--mintsoft)}.grfill.gng{background:var(--corsoft);color:var(--err)}
+.gropts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gropts button{min-height:50px;padding:6px 10px;border-radius:14px;font:600 16px/1.3 var(--serif)}
+.gropts button.right{background:var(--mintsoft);border-color:var(--mint);color:var(--mint);opacity:1}.gropts button.wrong{background:var(--corsoft);border-color:var(--err);color:var(--err);opacity:1}
+.grexp{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--bg)}.grexp b{font-size:16px;margin-right:8px}.grexp.gok b{color:var(--mint)}.grexp.gng b{color:var(--err)}.grexp p{margin:6px 0 0;font-size:15px;line-height:1.7}
+.grexp .wasay,.grmiss .wasay{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.grscore{color:var(--mint);font:700 13px var(--num)}
 .grex{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.grex:first-of-type{border-top:0}
 .grex .wasay{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px}.grex .wasay svg{width:18px;height:18px;margin:0}
 .grex p{margin:0;font:600 17px/1.5 var(--serif)}
@@ -1235,7 +1260,7 @@ if (window.SAFE) {
 }
 }
 </script>
-<script>window.APPV = 'v39 (12/19)';</script>
+<script>window.APPV = 'v40 (12/24)';</script>
 <script>try{localStorage.setItem('stage','cal')}catch(e){}</script>
 <script src="cal.js"></script>
 <script>try{localStorage.setItem('stage','words')}catch(e){}</script>
@@ -1255,6 +1280,7 @@ if (window.SAFE) {
 <script>try{localStorage.setItem('stage','gametab')}catch(e){}</script>
 <script src="gametab.js"></script>
 <script>try{localStorage.setItem('stage','gramlearn')}catch(e){}</script>
+<script src="gramlesson.js"></script>
 <script src="gramlearn.js"></script>
 </body>
 </html>

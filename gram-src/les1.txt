@@ -1,0 +1,334 @@
+// 習得:品詞・文の形
+@ 名詞と冠詞(a / an / the)
+> 名詞は「人・もの・ことがら」の名前です。英語では名詞を使うたびに「数えられるか」「1つか2つ以上か」「どれのことか決まっているか」を気にします。
+> その目じるしが a / an / the(冠詞)と、複数形の -s です。日本語にはないしくみなので、最初はまちがえて当然。1つずつ覚えていこう。
+# 名詞の形
+| 数えられる・1つ | a book / an apple
+| 数えられる・2つ以上 | books / apples / two dogs
+| 数えられない | water / money / music(a も -s もつけない)
+| どれか決まっている | the book / the books / the water
+## a と an のちがい
+次の語の「最初の音」が母音(ア・イ・ウ・エ・オに近い音)なら an、それ以外は a を使います。つづりではなく「音」で決めるのがポイントです。
+- I ate an apple and a banana. | 私はりんごを1つとバナナを1本食べた。
+- She waited for an hour. | 彼女は1時間待った。
+* hour は h を読まない(アワー)ので an hour。university は「ユ」の音で始まるので a university。
+## 数えられない名詞
+形が決まっていないもの(water, milk, rice)、ひとまとまりで考えるもの(money, homework, furniture)、目に見えないこと(information, advice, music)は数えられません。量は some / much / a lot of で表し、数えたいときは a glass of water のように入れ物や単位を使います。
+- Can I have a glass of water? | 水を1杯もらえますか。
+- He gave me some good advice. | 彼は私によいアドバイスをくれた。
+## the を使うとき
+話し手にも聞き手にも「どれのことか分かる」ときに the を使います。
+- I bought a bag. The bag is red. | 私はかばんを買った。そのかばんは赤い。
+- Please open the window. | (この部屋の)窓を開けてください。
+- The sun rises in the east. | 太陽は東から昇る。
+* 初めて話に出るときは a、2回目からは the。世界に1つのもの(the sun, the world)や、楽器をひくとき(play the piano)にも the。
+## 冠詞をつけない決まった言い方
+- I go to school by bus. | 私はバスで学校に行く。
+- We have lunch at noon. | 私たちは正午に昼食をとる。
+* go to school / go to bed / by bus / by train / 食事(breakfast・lunch・dinner)/ スポーツ(play soccer)には冠詞をつけない。
+! I have dog. | I have a dog. | 数えられる名詞が1つなら a が必要
+! I want a water. | I want some water. | water は数えられないので a をつけない
+! I play piano every day. | I play the piano every day. | 楽器をひくときは the
+? I saw ( ) elephant at the zoo. | an | a ; the ; some | elephant は母音の音で始まるので an。初めて話題に出たものなので the ではない。
+? I need some ( ) about the trip. | information | informations ; an information ; a information | information は数えられない名詞なので -s も a もつかない。
+? Look at ( ) moon. It's so beautiful. | the | a ; an ; one | 世界に1つしかないものには the をつける。
+? My sister plays ( ) violin very well. | the | a ; an ; some | 楽器を演奏するときは the。
+? I usually go to school by ( ). | bike | a bike ; the bike ; bikes | 交通手段を表す by の後ろには冠詞をつけない。
+? She is ( ) university student. | a | an ; the ; some | university は「ユ」の音で始まるので a。つづりではなく音で決める。
+= 1つなら a / an(音で決める)、2つ以上は -s、決まっているものは the、数えられない名詞には a も -s もつけない。
+
+@ 代名詞(I / my / me / mine)
+> 代名詞は、名詞のくり返しをさけるために使う語です。「私」なら I / my / me / mine のように、文の中での役割によって形が変わります。
+> 主語の位置なのか、「〜の」なのか、目的語(動詞や前置詞の後ろ)なのかを見分けるのがコツです。
+# 代名詞の変化
+| 〜は(主格) | I / you / he / she / it / we / they
+| 〜の(所有格) | my / your / his / her / its / our / their
+| 〜を・〜に(目的格) | me / you / him / her / it / us / them
+| 〜のもの(所有代名詞) | mine / yours / his / hers / ― / ours / theirs
+## 主格と目的格
+文の主語には主格、動詞や前置詞(with, for, to など)の後ろには目的格を使います。
+- She likes him very much. | 彼女は彼のことがとても好きだ。
+- Can you come with us? | 私たちと一緒に来られますか。
+## 所有格と所有代名詞
+所有格(my など)は必ず後ろに名詞が来ます。所有代名詞(mine など)は「〜のもの」で、1語で名詞の役割をします。
+- This is my pen. | これは私のペンです。
+- This pen is mine. | このペンは私のものです。
+- Is this bag yours or hers? | このかばんはあなたのですか、それとも彼女のですか。
+## it と they
+もの・動物1つには it、2つ以上には they(人にもものにも使う)を使います。it は天気・時間・距離の文の主語にもなります。
+- I have a cat. It is very cute. | 私はねこを飼っている。とてもかわいい。
+- It is sunny today. | 今日は晴れている。
+* its(それの)と it's(= it is)はちがう語。The dog wagged its tail.(その犬はしっぽをふった)
+! Please help I. | Please help me. | 動詞の後ろは目的格
+! This is my. | This is mine. | 後ろに名詞がないときは所有代名詞
+! Me and Ken went there. | Ken and I went there. | 主語は主格。自分は後ろに置くのがていねい
+? I often play tennis with ( ). | him | he ; his ; himself | 前置詞 with の後ろは目的格。
+? Whose umbrella is this? ― It's ( ). | hers | her ; she ; her's | 後ろに名詞がないので「彼女のもの」= hers。
+? My brother and ( ) are on the same team. | I | me ; my ; mine | 主語の一部なので主格の I。
+? The bird is building ( ) nest. | its | it's ; it ; their | 「それの」は its。it's は it is の短縮形。
+? These books are ( ). Please don't take them. | ours | our ; us ; we | 後ろに名詞がないので「私たちのもの」= ours。
+= 主語は I・he、「〜の」は my・his + 名詞、動詞・前置詞の後ろは me・him、「〜のもの」は mine・hers。
+
+@ 形容詞
+> 形容詞は、名詞のようす(大きさ・色・気持ち・性質など)を表す語です。big, new, happy, interesting などがそうです。
+> 使い方は2つ。名詞の前に置いて説明する使い方と、be動詞などの後ろに置いて主語を説明する使い方です。
+# 形容詞の置き場所
+| 名詞の前 | a big dog / an interesting book
+| be動詞の後ろ | The dog is big.
+| look / feel / become などの後ろ | You look tired. / She became famous.
+| -thing の後ろ | something cold / nothing special
+## 名詞の前に置く
+- She has a beautiful voice. | 彼女は美しい声をしている。
+- We stayed at an old hotel. | 私たちは古いホテルに泊まった。
+* 2つ以上並べるときは「大きさ → 新旧 → 色」の順が自然:a big old black car。
+## 主語を説明する(be動詞・look など)
+look(〜に見える)、feel(〜と感じる)、sound(〜に聞こえる)、become / get(〜になる)の後ろには、副詞ではなく形容詞を置きます。
+- This soup tastes good. | このスープはおいしい。
+- I felt sad when I heard the news. | その知らせを聞いて悲しくなった。
+## something + 形容詞
+something / anything / nothing / someone などは、形容詞を後ろに置きます。
+- I want something cold to drink. | 何か冷たい飲み物がほしい。
+- Is there anything interesting in the paper? | 新聞に何かおもしろいことはある？
+## -ing の形容詞と -ed の形容詞
+感情を表す形容詞は2種類あります。-ing は「(人を)〜させる」ものの性質、-ed は「(人が)〜させられた」気持ちです。
+- The game was exciting. | その試合はわくわくするものだった。
+- I was excited about the game. | 私はその試合にわくわくした。
+* interesting / interested、surprising / surprised、boring / bored、tiring / tired も同じ。
+! I want cold something. | I want something cold. | something の形容詞は後ろ
+! She looks happily. | She looks happy. | look の後ろは形容詞
+! I am boring in class. | I am bored in class. | 自分の気持ちは -ed(boring だと「私は退屈な人間だ」)
+? Is there ( ) in today's news? | anything new | new anything ; anything newly ; new something | anything の形容詞は後ろに置く。
+? You look ( ). Did you sleep well? | tired | tiredly ; tiring ; tire | look の後ろは形容詞。自分が疲れた気持ちなので -ed。
+? The movie was very ( ). I almost fell asleep. | boring | bored ; bore ; boringly | 映画が「退屈させる」性質なので -ing。
+? This cake smells ( ). | sweet | sweetly ; sweetness ; sweeten | smell(〜のにおいがする)の後ろは形容詞。
+? We were ( ) to hear the news. | surprised | surprising ; surprise ; surprisingly | 人が驚いた気持ちなので -ed。
+= 形容詞は名詞の前か、be動詞・look・become の後ろ。something は後ろから。気持ちは -ed、ものの性質は -ing。
+
+@ 副詞
+> 副詞は、動詞・形容詞・ほかの副詞・文全体に「どのように」「どのくらい」「いつ」「どこで」の情報を足す語です。
+> 形容詞 + ly の形が多いですが、very, well, fast, here, soon なども副詞です。形容詞との区別が大切です。
+# 副詞のはたらき
+| 動詞をくわしく | She speaks slowly.
+| 形容詞をくわしく | It's very cold.
+| 副詞をくわしく | He runs really fast.
+| 文全体をくわしく | Luckily, I caught the train.
+## 形容詞 + ly
+- Please speak slowly. | ゆっくり話してください。
+- He answered the question easily. | 彼はその質問に簡単に答えた。
+* happy → happily、easy → easily のように y は i にかえて ly。gentle → gently。
+## 形容詞と副詞のちがい
+名詞を説明するのは形容詞、動詞を説明するのは副詞です。good(よい)の副詞は well(上手に)です。
+- She is a good singer. | 彼女はよい歌い手だ。(形容詞)
+- She sings well. | 彼女は上手に歌う。(副詞)
+## 形が同じもの・意味が変わるもの
+fast / hard / early / late は形容詞と副詞が同じ形です。ly をつけると意味が変わる語があるので注意。
+- He works hard. | 彼は一生けんめい働く。
+- I could hardly hear you. | あなたの声がほとんど聞こえなかった。
+* hard(一生けんめい)と hardly(ほとんど〜ない)、late(遅く)と lately(最近)は意味がちがう。
+## 副詞の位置
+「様子・場所・時」の副詞はふつう文の後ろに、その順で置きます。very / really / too は説明する語のすぐ前に置きます。
+- We played happily in the park yesterday. | 私たちは昨日公園で楽しく遊んだ。
+- This box is too heavy for me. | この箱は私には重すぎる。
+! He runs very fastly. | He runs very fast. | fast は副詞も fast
+! She plays the piano good. | She plays the piano well. | 動詞をくわしくするのは副詞 well
+! I studied hardly yesterday. | I studied hard yesterday. | hardly は「ほとんど〜ない」
+? Please write your name ( ). | carefully | careful ; care ; carefulness | 動詞 write をくわしくするので副詞。
+? My father can cook very ( ). | well | good ; nice ; better | 動詞 cook をくわしくするのは副詞 well。
+? He was so tired that he could ( ) walk. | hardly | hard ; harder ; hardest | 「ほとんど歩けなかった」なので hardly。
+? The train arrived ( ) because of the snow. | late | lately ; latest ; lateness | 「遅く」は late。lately は「最近」。
+? It was ( ) cold this morning. | very | many ; much more ; a lot of | 形容詞 cold を強めるのは very。
+= 動詞・形容詞をくわしくするのが副詞。good の副詞は well、fast・hard は同じ形、hardly は「ほとんど〜ない」。
+
+@ 頻度の副詞(always / usually / often / sometimes / never)
+> 頻度の副詞は「どのくらいの回数で〜するか」を表します。習慣を話すときによく使い、置く場所に決まりがあります。
+# 回数の目安
+| always | いつも(100%)
+| usually | たいてい(80〜90%)
+| often | よく(60〜70%)
+| sometimes | ときどき(30〜50%)
+| never | 一度も〜ない(0%)
+## 一般動詞の前に置く
+- I usually get up at six. | 私はたいてい6時に起きる。
+- She often goes to the library. | 彼女はよく図書館に行く。
+## be動詞・助動詞の後ろに置く
+- He is always kind to everyone. | 彼はいつもみんなに親切だ。
+- I will never forget this day. | 私はこの日を決して忘れない。
+* 合言葉は「一般動詞の前、be動詞・助動詞の後ろ」。
+## 回数をたずねる・答える
+How often 〜? で回数をたずねます。once(1回)、twice(2回)、three times(3回)と a week / a month を組み合わせて答えます。
+- How often do you play tennis? | どのくらいテニスをしますか。
+- I play it twice a week. | 週に2回します。
+* never はそれだけで否定の意味。not と一緒に使わない。
+! I go always to school by bus. | I always go to school by bus. | 一般動詞の前に置く
+! She always is busy. | She is always busy. | be動詞の後ろに置く
+! I don't never eat meat. | I never eat meat. | never に not はつけない
+? I ( ) walk to school. | usually | usually am ; am usually ; usual | 一般動詞 walk の前に置く。
+? My sister ( ) late for school. | is never | never is ; never ; is not never | be動詞の後ろに never を置く。
+? ( ) do you go to the movies? ― About once a month. | How often | How long ; How many ; How much | 回数をたずねるのは How often。
+? I can ( ) understand his jokes. | never | not never ; never not ; ever not | 助動詞 can の後ろ。never だけで否定。
+? We ( ) have pizza on Fridays. | sometimes | sometime ; some times ; are sometimes | 「ときどき」は sometimes。一般動詞の前に置く。
+= 頻度の副詞は一般動詞の前、be動詞・助動詞の後ろ。回数は How often 〜? / once・twice・〜 times a week。
+
+@ 前置詞(時の at / on / in)
+> 前置詞は名詞の前に置いて「時」「場所」などを表す語です。時を表す at / on / in は、時間の「せまさ」で使い分けます。
+> 点のようにせまい時刻は at、1日単位は on、それより長い期間は in と覚えましょう。
+# せまい → 広い
+| at(時刻・一点) | at 7:30 / at noon / at night
+| on(曜日・日付・特定の日) | on Monday / on May 5 / on my birthday
+| in(月・年・季節・午前・午後) | in April / in 2025 / in summer / in the morning
+## at:時刻
+- The class starts at nine. | 授業は9時に始まる。
+- I usually go to bed at eleven. | 私はたいてい11時に寝る。
+* at night(夜に)、at noon(正午に)も at。
+## on:曜日・日付
+- We have a test on Friday. | 金曜日にテストがある。
+- She was born on July 10. | 彼女は7月10日に生まれた。
+* 特定の日の朝・夜は on:on Sunday morning(日曜日の朝に)。
+## in:月・年・季節・朝昼晩
+- School starts in April in Japan. | 日本では学校は4月に始まる。
+- It snows a lot here in winter. | ここは冬にたくさん雪が降る。
+## 前置詞をつけないとき
+this / next / last / every がつくと前置詞はいりません。
+- I'll see you next week. | 来週会いましょう。
+- We met last Sunday. | 私たちはこの前の日曜日に会った。
+* in + 時間で「(今から)〜後に」:I'll be back in ten minutes.(10分後に戻ります)
+! I was born on 2008. | I was born in 2008. | 年は in
+! See you at Monday. | See you on Monday. | 曜日は on
+! I'll visit him on next Sunday. | I'll visit him next Sunday. | next の前に前置詞はいらない
+? The concert begins ( ) 6:30. | at | on ; in ; by | 時刻は at。
+? My birthday is ( ) March 3. | on | in ; at ; for | 日付は on。
+? We usually go skiing ( ) winter. | in | on ; at ; for | 季節は in。
+? What did you do ( ) Saturday night? | on | in ; at ; for | 特定の日の夜は on。
+? I'll call you back ( ) five minutes. | in | after ; on ; at | 「(今から)5分後に」は in five minutes。
+= 時刻は at、曜日・日付は on、月・年・季節は in。this / next / last / every には前置詞をつけない。
+
+@ 前置詞(場所の at / on / in / under など)
+> 場所を表す前置詞は、ものと場所の「位置関係」を表します。日本語の「〜に」「〜で」が英語ではいろいろな前置詞に分かれます。
+> 頭の中で絵を思いうかべながら覚えるのがコツです。
+# 位置関係
+| at | 地点(〜で):at the station / at the door
+| on | 表面にくっついて:on the desk / on the wall
+| in | 中に:in the box / in Tokyo
+| under / over | 〜の下に / 〜の上の方に
+| near / by | 〜の近くに / 〜のすぐそばに
+| between A and B | AとBの間に
+| in front of / behind | 〜の前に / 〜の後ろに
+## at と in
+at は「地点」として見るとき、in は「中・広い場所」として見るときに使います。
+- Let's meet at the station. | 駅で会おう。
+- He lives in Osaka. | 彼は大阪に住んでいる。
+## on:くっついている
+on は「上」だけでなく、表面に接していればどこでも使えます。
+- There is a clock on the wall. | 壁に時計がかかっている。
+- Your phone is on the table. | あなたの電話はテーブルの上にある。
+## そのほかの位置
+- The cat is sleeping under the bed. | ねこはベッドの下で寝ている。
+- The bank is between the hotel and the park. | 銀行はホテルと公園の間にある。
+- There is a big tree in front of my house. | 私の家の前に大きな木がある。
+* 乗り物:電車・バスは on(get on the bus)、車・タクシーは in(get in the car)。
+! There is a picture in the wall. | There is a picture on the wall. | 壁にくっついているので on
+! I live at Tokyo. | I live in Tokyo. | 都市など広い場所の中は in
+! The post office is between the bank or the hotel. | The post office is between the bank and the hotel. | between A and B
+? Your keys are ( ) the table. | on | in ; at ; into | テーブルの表面にあるので on。
+? I'll wait for you ( ) the bus stop. | at | in ; on ; into | 待ち合わせの地点は at。
+? There are many fish ( ) this river. | in | on ; at ; over | 川の中なので in。
+? Kenta sits ( ) Mika and Yui. | between | among ; in ; on | 2人の間は between A and B。
+? The cat is hiding ( ) the bed. I can only see its tail. | under | on ; between ; at | ベッドの「下に」隠れているので under。
+= at は地点、on は表面にくっついて、in は中・広い場所。between A and B、in front of、under も覚えよう。
+
+@ 前置詞(with / for / by / about)
+> with / for / by / about は、どれも意味がたくさんある前置詞です。代表的な意味をおさえておくと、長い文も読みやすくなります。
+# おもな意味
+| with | 〜と一緒に / 〜を使って / 〜を持った
+| for | 〜のために / 〜に向かって / 〜の間(期間)
+| by | 〜で(手段)/ 〜までに(期限)/ 〜のそばに / 〜によって
+| about | 〜について / およそ
+## with
+- I went shopping with my mother. | 母と買い物に行った。
+- Please write with a pen. | ペンで書いてください。
+- I know a girl with long hair. | 長い髪の女の子を知っている。
+## for
+- I made a cake for my friend. | 友だちのためにケーキを作った。
+- We stayed in Kyoto for three days. | 私たちは3日間京都に滞在した。
+- This train is for Osaka. | この電車は大阪行きだ。
+## by
+- I go to school by train. | 私は電車で学校に行く。
+- Please finish it by Friday. | 金曜日までにそれを終えてください。
+* by(〜までに:期限)と until(〜までずっと:継続)はちがう。I'll wait until five.(5時までずっと待つ)
+## about
+- Let's talk about the school trip. | 修学旅行について話そう。
+- It takes about ten minutes. | 約10分かかる。
+! I go to school by a bike. | I go to school by bike. | 手段の by には冠詞をつけない
+! Please come back until six. | Please come back by six. | 期限は by
+! I cut the paper by scissors. | I cut the paper with scissors. | 道具は with
+? I'll stay here ( ) a week. | for | by ; with ; about | 期間を表す「〜の間」は for。
+? You must hand in the report ( ) next Monday. | by | until ; for ; with | 期限の「〜までに」は by。
+? He opened the box ( ) a knife. | with | by ; for ; about | 道具を使って、は with。
+? What is the book ( )? ― It's about animals. | about | for ; by ; with | 「何について」= about。
+? We waited for him ( ) noon, but he didn't come. | until | by ; for ; at | 「正午までずっと」待ったので until。
+= with は「一緒に・道具」、for は「ために・期間」、by は「手段・期限」、about は「について・およそ」。
+
+@ 接続詞(and / but / or / so)
+> 接続詞は、語と語・文と文をつなぐ語です。and / but / or / so は、つなぐ前後の関係を表します。
+# つなぎ方
+| and | AそしてB(付け加え)
+| but | AしかしB(反対)
+| or | AまたはB(選択)
+| so | AだからB(結果)
+## and と but
+- I like dogs and cats. | 私は犬とねこが好きだ。
+- I was tired, but I finished my homework. | 疲れていたが、宿題を終えた。
+## or
+- Do you want tea or coffee? | 紅茶とコーヒー、どちらがいいですか。
+- Hurry up, or you'll miss the bus. | 急ぎなさい、さもないとバスに乗り遅れるよ。
+* 命令文, and 〜(そうすれば〜)/ 命令文, or 〜(さもないと〜)。
+## so
+so の前が「理由」、後ろが「結果」です。because とは前後が逆になります。
+- It was raining, so we stayed home. | 雨が降っていたので、家にいた。
+- We stayed home because it was raining. | 雨が降っていたので、家にいた。
+## 2つセットの言い方
+- Both Tom and Ken are my friends. | トムもケンも私の友だちだ。
+- You can choose either this one or that one. | これかあれのどちらかを選べる。
+* both A and B(AもBも)、either A or B(AかBのどちらか)、not A but B(AではなくB)。
+! Because it was raining. | It was raining, so we stayed home. | Because 〜 だけで文を終えない
+! Study hard, or you'll pass the test. | Study hard, and you'll pass the test. | 「そうすれば」は and
+! It was cold, but I wore a coat. | It was cold, so I wore a coat. | 理由→結果は so
+? Get up now, ( ) you'll be late. | or | and ; so ; but | 「さもないと遅れる」なので or。
+? I studied hard, ( ) I passed the test. | so | but ; or ; because | 理由→結果なので so。
+? I wanted to go out, ( ) it was too cold. | but | so ; and ; or | 前後が反対の内容なので but。
+? Turn right, ( ) you'll see the station. | and | or ; but ; so | 命令文, and 〜「そうすれば〜」。
+? ( ) my father and my mother like coffee. | Both | Either ; Neither ; Not | both A and B「AもBも」。
+= and は付け加え、but は反対、or は選択、so は結果。命令文, and(そうすれば)/ or(さもないと)。
+
+@ 文の形(SVC / SVOO / SVOC)
+> 英語の文は、主語(S)・動詞(V)・目的語(O)・補語(C)の並び方でいくつかの「型」に分かれます。型が分かると、長い文でも意味がつかめます。
+> 補語(C)は主語や目的語が「何か・どんなか」を説明する語で、名詞か形容詞です。
+# 文の5つの型
+| SV | Birds fly.(鳥は飛ぶ)
+| SVC(S = C) | She is a nurse. / He looks happy.
+| SVO | I like music.
+| SVOO(人に 物を) | He gave me a book.
+| SVOC(O = C) | The news made me happy.
+## SVC:S = C
+be動詞のほか、look(〜に見える)、become(〜になる)、feel、sound、get などがこの型を作ります。C には形容詞か名詞が入ります。
+- You look tired today. | 今日は疲れているように見える。
+- She became a doctor. | 彼女は医者になった。
+## SVOO:人に物を〜する
+give / show / tell / teach / send / buy / make などは「人 + 物」の順に目的語を2つとれます。
+- My aunt gave me a watch. | おばが私に時計をくれた。
+- Could you show me the way? | 道を教えてくれませんか。
+* 物を先にすると to か for が必要:give a watch to me / buy a cake for her(buy・make・cook は for)。
+## SVOC:O を C にする・C と呼ぶ
+make(OをCにする)、call(OをCと呼ぶ)、name(OをCと名づける)、keep(OをCのままにしておく)などです。O = C の関係があります。
+- The song made me sad. | その歌は私を悲しくさせた。
+- We call him Ken. | 私たちは彼をケンと呼ぶ。
+- Please keep the door open. | ドアを開けたままにしておいてください。
+! She looks happily. | She looks happy. | C は形容詞
+! He gave a present me. | He gave me a present. | 人 → 物の順(または a present to me)
+! The news made me sadly. | The news made me sad. | C は形容詞
+? The flowers smell ( ). | nice | nicely ; nicer than ; niceness | SVC の C は形容詞。
+? My teacher told ( ) an interesting story. | us | to us ; our ; we | SVOO は「人(目的格)+ 物」。
+? My mother bought a new bag ( ) me. | for | to ; with ; at | buy は物を先にすると for。
+? Please keep the room ( ). | clean | cleanly ; cleaning ; to cleaning | SVOC。the room = clean の関係。
+? What do you ( ) this flower in English? | call | say ; speak ; tell | 「OをCと呼ぶ」は call O C。
+= SVC は S = C(look・become + 形容詞)、SVOO は「人に物を」、SVOC は O = C(make・call・keep)。

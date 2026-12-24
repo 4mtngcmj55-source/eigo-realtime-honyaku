@@ -1,0 +1,212 @@
+// 習得:動詞の基本・時制
+@ be動詞
+> be動詞(am / is / are / was / were)は「〜です」「〜にいる・ある」を表す動詞です。主語と、後ろの語をイコールでつなぐはたらきをします。
+> 主語によって形が変わるので、まずは主語との組み合わせをしっかり覚えましょう。
+# 主語とbe動詞
+| I | am(過去 was)
+| he / she / it / 単数の名詞 | is(過去 was)
+| you / we / they / 複数の名詞 | are(過去 were)
+## 「〜です」「〜にいる」
+- I am a high school student. | 私は高校生です。
+- My parents are in the kitchen. | 両親は台所にいる。
+- It was very hot yesterday. | 昨日はとても暑かった。
+## 否定文と疑問文
+否定文は be動詞のあとに not、疑問文は be動詞を主語の前に出します。
+- I'm not hungry now. | 私は今おなかがすいていない。
+- Are you from Canada? ― Yes, I am. | あなたはカナダ出身ですか。― はい、そうです。
+* 短縮形:I'm / you're / he's / isn't / aren't / wasn't / weren't(am not の短縮形はない)。
+## 一般動詞と一緒に使わない
+be動詞と一般動詞(like, play など)は、ふつう1つの文で並べません(進行形・受け身は別)。
+- I like music. | 私は音楽が好きだ。
+- She is kind. | 彼女は親切だ。
+! I am like music. | I like music. | 一般動詞があるときは be動詞はいらない
+! My brother and I is students. | My brother and I are students. | 主語が複数なら are
+! Do you happy? | Are you happy? | 形容詞の文は be動詞で疑問文を作る
+? Tom and his sister ( ) in the same class. | are | is ; am ; be | 主語が2人(複数)なので are。
+? ( ) your mother a teacher? | Is | Does ; Are ; Do | 主語が単数で、be動詞の文なので Is。
+? We ( ) at home last night. | were | was ; are ; did | 過去で、主語が we なので were。
+? I ( ) not sleepy at all. | am | is ; are ; do | 主語 I には am。
+? This question ( ) very difficult for me yesterday. | was | were ; is ; did | 主語が単数で過去なので was。
+= I は am、he・she・it は is、you・複数は are。過去は was / were。否定は not、疑問は be動詞を前に。
+
+@ 一般動詞(三単現)
+> be動詞以外の動詞(play, like, go, have など)を一般動詞といいます。主語が「3人称・単数」で現在の文のとき、動詞に s / es をつけます。これを三単現の s といいます。
+> 3人称とは、I(1人称)と you(2人称)以外のすべて。he / she / it / Tom / my dog などです。
+# s のつけ方
+| ふつう | play → plays / like → likes
+| s, sh, ch, x, o で終わる | watch → watches / go → goes
+| 子音字 + y | study → studies / cry → cries
+| 不規則 | have → has
+## 主語が3人称単数のとき
+- My father works at a bank. | 父は銀行で働いている。
+- She has two brothers. | 彼女には兄弟が2人いる。
+- The shop opens at ten. | その店は10時に開く。
+## 否定文:doesn't + 原形
+否定文は do not / does not を動詞の前に置きます。does を使ったら動詞は原形(s をつけない)です。
+- He doesn't eat breakfast. | 彼は朝食を食べない。
+- I don't know her name. | 私は彼女の名前を知らない。
+## 疑問文:Does + 主語 + 原形
+- Does your sister play the guitar? ― Yes, she does. | お姉さんはギターをひきますか。― はい、ひきます。
+- Do you like math? ― No, I don't. | 数学は好きですか。― いいえ。
+* s は「do か does のどちらか1か所だけ」。does を使ったら動詞には s をつけない。
+! He don't likes fish. | He doesn't like fish. | does not + 原形
+! My mother cook dinner every day. | My mother cooks dinner every day. | 3人称単数なので s
+! Does she studies English? | Does she study English? | Does の文では原形
+? My brother ( ) soccer every Sunday. | plays | play ; playing ; is play | 主語が3人称単数で現在なので plays。
+? Emi ( ) a lot of books. | has | have ; haves ; is have | have の三単現は has。
+? ( ) your father drive a car? | Does | Do ; Is ; Are | 主語が3人称単数の一般動詞の疑問文は Does。
+? Ken doesn't ( ) coffee. | drink | drinks ; drinking ; to drink | doesn't の後ろは原形。
+? The baby ( ) every night. | cries | crys ; cry ; crying | 子音字 + y は y を i にかえて es。
+= 主語が he・she・it など1人・1つで現在なら動詞に s / es。否定・疑問は does + 原形。
+
+@ 現在進行形
+> 現在進行形は「(今)〜しているところだ」と、まさに今進んでいる動作を表します。形は be動詞 + 動詞の ing 形です。
+# 形
+| 肯定 | 主語 + am / is / are + 〜ing
+| 否定 | 主語 + am / is / are + not + 〜ing
+| 疑問 | Am / Is / Are + 主語 + 〜ing?
+## 今している動作
+- I'm watching TV now. | 私は今テレビを見ている。
+- Look! The children are dancing. | 見て！子どもたちが踊っているよ。
+## 否定文・疑問文
+- She isn't sleeping. She is reading. | 彼女は寝ていない。本を読んでいる。
+- What are you doing? ― I'm making lunch. | 何をしているの？― 昼ごはんを作っているところ。
+## ing 形の作り方
+- He is writing a letter. | 彼は手紙を書いている。
+- They are swimming in the sea. | 彼らは海で泳いでいる。
+* e で終わる → e をとって ing(make → making)。短母音 + 子音 → 子音を重ねる(run → running, sit → sitting)。ie → ying(lie → lying)。
+## 進行形にしない動詞
+like / love / know / want / have(持っている)など「状態」を表す動詞は、ふつう進行形にしません。
+- I know his phone number. | 私は彼の電話番号を知っている。
+- She has a new bike. | 彼女は新しい自転車を持っている。
+* have が「食べる」(have lunch)の意味なら進行形にできる:We are having lunch.
+! I am know him. | I know him. | know は進行形にしない
+! He is play tennis now. | He is playing tennis now. | be動詞 + ing
+! They are runing. | They are running. | run は n を重ねる
+? Be quiet. The baby ( ). | is sleeping | sleeps ; sleeping ; is sleep | 「今寝ているところ」なので現在進行形。
+? What ( ) you doing now? | are | do ; is ; does | 主語が you の進行形の疑問文は Are。
+? I ( ) the answer to this question. | know | am knowing ; knowing ; am know | know は状態の動詞なので進行形にしない。
+? Look at that man. He ( ) across the river. | is swimming | is swiming ; swimming ; swims now | swim は m を重ねて swimming。
+? My sister is ( ) a cake in the kitchen. | making | makeing ; make ; makes | e で終わる語は e をとって ing。
+= 「今〜しているところ」は be動詞 + 〜ing。know・like・want など状態の動詞は進行形にしない。
+
+@ 過去形・過去進行形
+> 過去のことは動詞を過去形にして表します。規則動詞は -ed をつけ、不規則動詞は1つずつ形を覚えます。
+> 過去のある時点で「〜しているところだった」は過去進行形(was / were + 〜ing)で表します。
+# 形
+| 規則動詞 | play → played / study → studied / stop → stopped
+| 不規則動詞 | go → went / see → saw / buy → bought / take → took
+| 否定・疑問 | did not + 原形 / Did + 主語 + 原形?
+| 過去進行形 | was / were + 〜ing
+## 過去形
+- I visited my grandmother last Sunday. | この前の日曜日に祖母を訪ねた。
+- We went to the beach yesterday. | 私たちは昨日海に行った。
+## 否定文・疑問文:did + 原形
+- I didn't watch TV last night. | 昨夜はテレビを見なかった。
+- Did you finish your homework? ― Yes, I did. | 宿題は終わった？― うん、終わったよ。
+* did を使ったら動詞は原形。過去の印は did の1か所だけ。
+## 過去進行形
+過去のある時点で進んでいた動作を表します。when 〜(〜したとき)と一緒によく使います。
+- I was taking a bath at nine last night. | 昨夜9時にはお風呂に入っていた。
+- When you called me, I was studying. | あなたが電話したとき、私は勉強していた。
+! Did you went there? | Did you go there? | Did の後ろは原形
+! I goed to the park. | I went to the park. | go は不規則動詞
+! I was study when he came. | I was studying when he came. | 過去進行形は was + 〜ing
+? I ( ) a new dictionary last week. | bought | buyed ; buy ; was buy | buy の過去形は bought(不規則)。
+? Did your brother ( ) the game? | win | won ; wins ; winning | Did の後ろは原形。
+? What ( ) you doing at seven yesterday? | were | did ; are ; was | 過去進行形の疑問文。主語 you には were。
+? When I got home, my mother ( ) dinner. | was cooking | cooks ; is cooking ; cooking | 「〜したとき…していた」は過去進行形。
+? The bus ( ) suddenly. | stopped | stoped ; stops ; was stop | stop は p を重ねて stopped。
+= 過去は -ed か不規則な過去形。否定・疑問は did + 原形。「〜していた」は was / were + 〜ing。
+
+@ 未来(will / be going to)
+> これからのことは will か be going to で表します。どちらも後ろは動詞の原形です。
+> will は「〜だろう(予想)」「〜しよう(その場で決めた意志)」、be going to は「〜するつもりだ(前から決めていた予定)」「(今の様子から)〜しそうだ」です。
+# 形
+| will | 主語 + will + 原形 / 否定 won't + 原形 / Will + 主語 + 原形?
+| be going to | 主語 + am / is / are going to + 原形
+## will:予想・その場での決定
+- It will be sunny tomorrow. | 明日は晴れるだろう。
+- The phone is ringing. ― I'll get it. | 電話が鳴ってるよ。― 私が出るよ。
+* Will you 〜?(〜してくれませんか)は依頼の言い方にもなる。
+## be going to:前からの予定
+- I'm going to visit Kyoto this summer. | この夏、京都を訪れるつもりだ。
+- Are you going to join the club? | その部に入るつもりですか。
+## be going to:今の様子からの予測
+- Look at those clouds. It's going to rain. | あの雲を見て。雨が降りそうだ。
+## 否定文
+- I won't tell anyone. | 誰にも言わないよ。
+- She isn't going to come to the party. | 彼女はパーティーに来ない予定だ。
+! I will going to visit him. | I am going to visit him. | will と be going to は一緒に使わない
+! She will comes tomorrow. | She will come tomorrow. | will の後ろは原形
+! I'm going to tennis tomorrow. | I'm going to play tennis tomorrow. | going to の後ろには動詞の原形が必要
+? I ( ) going to stay home this weekend. | am | will ; do ; was going | be going to は be動詞 + going to。
+? He will ( ) in Osaka next year. | be | is ; being ; to be | will の後ろは原形。be動詞の原形は be。
+? I forgot my pencil. ― Don't worry. I ( ) lend you one. | will | am going ; going to ; was | その場で決めたことは will。
+? Look at the sky! It's ( ) to snow. | going | will ; go ; went | 今の様子からの予測は be going to。
+? I ( ) be late again. I promise. | won't | don't ; am not ; not will | 「もう遅れません」は will not = won't。
+= will は予想・その場で決めたこと、be going to は前からの予定・今の様子からの予測。後ろはどちらも原形。
+
+@ 助動詞
+> 助動詞は、動詞の前に置いて「できる」「しなければならない」「すべきだ」などの気持ちを加える語です。後ろの動詞は必ず原形になります。
+# おもな助動詞
+| can | 〜できる / 〜してもよい(= be able to)
+| must | 〜しなければならない(= have to)/ 〜にちがいない
+| should | 〜すべきだ・〜したほうがよい
+| may | 〜してもよい / 〜かもしれない
+| will / would | 〜だろう / Would you 〜?(〜していただけませんか)
+## can と may
+- She can speak three languages. | 彼女は3か国語を話せる。
+- Can I use your pen? | ペンを使ってもいい？
+- It may rain this afternoon. | 午後は雨が降るかもしれない。
+## must と have to
+- You must finish this by tomorrow. | 明日までにこれを終えなければならない。
+- He has to get up early tomorrow. | 彼は明日早く起きなければならない。
+* must not は「〜してはいけない(禁止)」、don't have to は「〜しなくてよい(不必要)」。意味が大きくちがう。
+- You must not run in the hallway. | 廊下を走ってはいけない。
+- You don't have to bring lunch. | 弁当を持ってこなくてよい。
+## should
+- You should see a doctor. | 医者にみてもらったほうがいい。
+## 助動詞を2つ重ねたいとき
+助動詞は2つ並べられません。will can とは言わず will be able to、will must とは言わず will have to を使います。
+- You will be able to swim soon. | すぐに泳げるようになるよ。
+! She can swims. | She can swim. | 助動詞の後ろは原形
+! You don't must eat here. | You must not eat here. | must の否定は must not
+! I will can go. | I will be able to go. | 助動詞は2つ並べない
+? You ( ) not take pictures in this museum. It's a rule. | must | should to ; don't have ; can be | 規則による禁止は must not。
+? It's Sunday, so you ( ) get up early. | don't have to | must not ; can't to ; should not to | 「早起きしなくてよい」は don't have to。
+? My brother can ( ) very fast. | run | runs ; running ; to run | can の後ろは原形。
+? You look sick. You ( ) go home and rest. | should | must not ; may not ; can't | 「〜したほうがいい」は should。
+? I'm sure you will ( ) pass the exam. | be able to | can ; able ; can be | will の後ろに can は置けないので be able to。
+= 助動詞 + 原形。must not は禁止、don't have to は不必要。助動詞を重ねるときは be able to / have to。
+
+@ 命令文・Let's
+> 命令文は「〜しなさい」「〜して」と相手に指示する文です。主語を言わず、動詞の原形で文を始めます。
+# 形
+| 〜しなさい | 原形 〜.
+| 〜しないで | Don't + 原形 〜.
+| 〜しよう | Let's + 原形 〜.
+| 〜でいなさい | Be + 形容詞 〜.
+## 〜しなさい・〜して
+- Open your textbook to page ten. | 教科書の10ページを開きなさい。
+- Please sit down. | どうぞ座ってください。
+* please を前か後ろにつけるとていねいになる(後ろならコンマをつける:Sit down, please.)。
+## Don't 〜
+- Don't touch the painting. | その絵にさわらないで。
+- Don't be afraid. | こわがらないで。
+## Be 〜
+形容詞を使う命令文は Be で始めます。
+- Be careful. The floor is wet. | 気をつけて。床がぬれているよ。
+- Be quiet in the library. | 図書館では静かにしなさい。
+## Let's 〜
+- Let's go to the park. ― Yes, let's. | 公園に行こう。― うん、そうしよう。
+- Let's not talk about it. | その話はやめておこう。
+! Don't noisy. | Don't be noisy. | 形容詞の前には be が必要
+! You open the door. (命令のつもりで) | Open the door. | 命令文は主語を言わない
+! Let's going to the park. | Let's go to the park. | Let's の後ろは原形
+? ( ) kind to your friends. | Be | Are ; Do ; Being | 形容詞の命令文は Be で始める。
+? ( ) eat too much candy. | Don't | Not ; Doesn't ; No | 「〜しないで」は Don't + 原形。
+? Let's ( ) lunch together. | have | having ; to have ; has | Let's の後ろは原形。
+? Please ( ) your name here. | write | writes ; writing ; to write | 命令文は原形で始める。please は前に置ける。
+? Don't ( ) late for the meeting. | be | is ; are ; being | late は形容詞なので Don't be late。
+= 命令文は原形で始める。禁止は Don't + 原形、形容詞なら Be 〜、誘うときは Let's + 原形。

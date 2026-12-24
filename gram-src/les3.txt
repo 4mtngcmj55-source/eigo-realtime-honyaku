@@ -1,0 +1,273 @@
+// 習得:There is・不定詞・動名詞・比較・受け身・現在完了
+@ There is / There are
+> There is / There are 〜 は「(ある場所に)〜がある・いる」と、そこに何かが存在することを伝える文です。there に「そこに」の意味はほとんどありません。
+> be動詞は、すぐ後ろの名詞が単数か複数かで決まります。
+# 形
+| 単数 | There is + 単数名詞 + 場所.
+| 複数 | There are + 複数名詞 + 場所.
+| 過去 | There was / There were 〜.
+| 疑問 | Is there 〜? / Are there 〜?
+## 〜がある・いる
+- There is a cat under the table. | テーブルの下にねこがいる。
+- There are thirty students in my class. | 私のクラスには30人の生徒がいる。
+- There was a big earthquake last year. | 去年大きな地震があった。
+## 否定文・疑問文
+- There aren't any shops near my house. | 私の家の近くには店が1軒もない。
+- Is there a bank around here? ― Yes, there is. | このあたりに銀行はありますか。― はい、あります。
+- How many people are there in your family? | あなたの家族は何人ですか。
+## There is を使わないとき
+the / my / Tom's など「どれか決まっているもの」には使いません。
+- My bag is on the chair. | 私のかばんはいすの上にある。
+* 「私には兄が2人いる」は I have two brothers. の方が自然。
+! There is two books on the desk. | There are two books on the desk. | 後ろが複数なら are
+! There is my bike in front of the house. | My bike is in front of the house. | 決まったものには使わない
+! Are there a park near here? | Is there a park near here? | a park は単数なので Is
+? There ( ) some milk in the fridge. | is | are ; be ; have | milk は数えられない名詞なので単数扱い。
+? ( ) there many people at the festival yesterday? | Were | Was ; Did ; Are | 過去で、many people は複数なので Were。
+? How many books ( ) on the shelf? | are there | there are ; is there ; there is | How many の疑問文は How many + 名詞 + are there?
+? There ( ) no buses after ten. | are | is ; has ; have | buses は複数。no は「1つも〜ない」。
+? Is there a convenience store near here? ― No, there ( ). | isn't | aren't ; doesn't ; not | Is there 〜? には there is / there isn't で答える。
+= 「〜がある・いる」は There is + 単数 / There are + 複数。決まったもの(the・my)には使わない。
+
+@ 不定詞(名詞的)
+> to + 動詞の原形 を不定詞といいます。名詞的用法は「〜すること」という意味で、名詞と同じように目的語・主語・補語になります。
+# 形と働き
+| 目的語 | I want to travel.(旅行することを望む)
+| 補語 | My dream is to be a doctor.
+| 主語 | To learn English is fun.(It is fun to learn English. が自然)
+## want to / like to / decide to
+want(〜したい)、hope(〜することを望む)、decide(〜することに決める)、plan(〜するつもり)、try(〜しようとする)などの後ろに to 〜 を置きます。
+- I want to be a pilot. | 私はパイロットになりたい。
+- We decided to go camping. | 私たちはキャンプに行くことに決めた。
+- She started to cry. | 彼女は泣き始めた。
+## 補語・主語になる
+- My plan is to study abroad. | 私の計画は留学することだ。
+- It is important to sleep well. | よく眠ることは大切だ。
+## 疑問詞 + to 〜
+what to do(何をすべきか)、how to 〜(〜のしかた)、where to 〜(どこへ〜すべきか)のように、疑問詞と組み合わせることもできます。
+- I don't know what to say. | 何と言えばいいか分からない。
+- Could you tell me how to get to the station? | 駅への行き方を教えていただけますか。
+* enjoy / finish / stop / mind の後ろは to 〜 ではなく 〜ing。
+! I want to playing soccer. | I want to play soccer. | to の後ろは原形
+! I enjoyed to swim. | I enjoyed swimming. | enjoy の後ろは 〜ing
+! I don't know how use this. | I don't know how to use this. | how to + 原形
+? I hope ( ) you again soon. | to see | seeing ; see ; to seeing | hope の後ろは to + 原形。
+? My dream is ( ) a singer. | to become | become ; became ; to becoming | 補語になる名詞的用法。to + 原形。
+? I didn't know ( ) to do next. | what | how ; where to ; which to | 「次に何をすべきか」= what to do。
+? He finished ( ) the report. | writing | to write ; write ; wrote | finish の後ろは 〜ing。
+? It is fun ( ) with my friends. | to talk | talk ; talked ; to talking | It is 〜 to … の形。to + 原形。
+= to + 原形 で「〜すること」。want・hope・decide の後ろは to 〜、enjoy・finish は 〜ing。疑問詞 + to 〜 も便利。
+
+@ 不定詞(副詞的・形容詞的)
+> 不定詞には「〜するために(目的)」「〜して(感情の原因)」の副詞的用法と、名詞を後ろから説明する「〜するための・〜すべき」の形容詞的用法があります。
+# 3つの意味
+| 目的(副詞的) | I went to the store to buy milk.
+| 感情の原因(副詞的) | I'm happy to see you.
+| 名詞の説明(形容詞的) | I have a lot of homework to do.
+## 〜するために(目的)
+動詞の後ろに to 〜 を置き、「何のためにそうしたか」を表します。Why 〜? の答えにもなります。
+- She went to Canada to study English. | 彼女は英語を勉強するためにカナダに行った。
+- Why did you get up early? ― To catch the first train. | なぜ早起きしたの？― 始発に乗るためです。
+* 目的をはっきり言うときは in order to 〜 も使う。
+## 〜して(感情の原因)
+happy / glad / sad / sorry / surprised などの後ろに to 〜 を置き、「何をしてそう感じたか」を表します。
+- I was surprised to hear the news. | その知らせを聞いて驚いた。
+- I'm glad to meet you. | お会いできてうれしいです。
+## 〜するための・〜すべき(名詞の説明)
+名詞の後ろに to 〜 を置き、その名詞を説明します。
+- I want something to drink. | 何か飲むものがほしい。
+- Kyoto has many places to visit. | 京都には訪れるべき場所がたくさんある。
+- I have no time to play games. | ゲームをする時間がない。
+* a house to live in(住むための家)のように、前置詞が残ることがある。
+! I went to the library for study. | I went to the library to study. | 目的は to + 原形
+! I want something drink. | I want something to drink. | 名詞を説明するときは名詞の後ろに to + 原形
+! I was sad to heard that. | I was sad to hear that. | to の後ろは原形
+? I went to the post office ( ) some stamps. | to buy | for buy ; buying ; buy | 目的「〜するために」は to + 原形。
+? We were very happy ( ) the game. | to win | winning ; win ; won | 感情の原因「〜して」は to + 原形。
+? Do you have anything ( )? | to eat | eating ; eat ; to eating | 名詞を後ろから説明する形容詞的用法。
+? I need a pen ( ) with. | to write | writing ; to write it ; write | 「それで書くためのペン」。with が残る。
+? Why are you saving money? ― ( ) a new bike. | To buy | For buying ; Buy ; Because buy | Why の答えとして目的の to 〜。
+= 不定詞は「〜するために」「〜して(感情)」「〜するための(名詞の説明)」。どれも to + 原形。
+
+@ 動名詞
+> 動詞の ing 形を名詞として使うものを動名詞といい、「〜すること」という意味になります。不定詞の名詞的用法と似ていますが、使える動詞がちがいます。
+# 動名詞の働き
+| 目的語 | I enjoy reading.
+| 主語 | Reading is fun.
+| 補語 | My hobby is collecting stamps.
+| 前置詞の目的語 | I'm good at swimming.
+## 〜ing を目的語にとる動詞
+enjoy / finish / stop / mind / give up / practice などの後ろは 〜ing です。
+- I enjoyed talking with you. | あなたと話せて楽しかった。
+- Stop using your phone in class. | 授業中に携帯電話を使うのをやめなさい。
+- Would you mind opening the window? | 窓を開けていただけませんか。
+## 前置詞の後ろ
+前置詞(at, in, of, for, about, without など)の後ろに動詞を置くときは、必ず 〜ing にします。
+- She is good at playing the piano. | 彼女はピアノをひくのが得意だ。
+- Thank you for helping me. | 手伝ってくれてありがとう。
+- He left without saying goodbye. | 彼はさよならも言わずに去った。
+## 主語・補語
+- Swimming in the sea is fun. | 海で泳ぐのは楽しい。
+- My hobby is taking pictures. | 私の趣味は写真を撮ることだ。
+## to 〜 と 〜ing で意味が変わる動詞
+- He stopped smoking. | 彼はたばこをやめた。
+- He stopped to smoke. | 彼はたばこを吸うために立ち止まった。
+* remember 〜ing(〜したことを覚えている)/ remember to 〜(忘れずに〜する)。like・begin・start はどちらでもよい。
+! I finished to do my homework. | I finished doing my homework. | finish は 〜ing
+! I'm interested in learn Spanish. | I'm interested in learning Spanish. | 前置詞の後ろは 〜ing
+! Thank you for invite me. | Thank you for inviting me. | for の後ろは 〜ing
+? My sister enjoys ( ) movies. | watching | to watch ; watch ; watched | enjoy の後ろは 〜ing。
+? How about ( ) to the zoo? | going | go ; to go ; went | about(前置詞)の後ろは 〜ing。
+? He gave up ( ) the mountain. | climbing | to climb ; climb ; climbed | give up の後ろは 〜ing。
+? Please remember ( ) this letter tomorrow. | to send | sending ; send ; sent | 「忘れずに送る(これからのこと)」は remember to 〜。
+? ( ) English every day is important. | Studying | Study ; Studied ; Studies | 主語になる動名詞。
+= 〜ing で「〜すること」。enjoy・finish・stop・give up と前置詞の後ろは必ず 〜ing。stop・remember は to 〜 と意味がちがう。
+
+@ 比較(比較級・最上級)
+> 2つを比べて「…より〜」は比較級、3つ以上の中で「一番〜」は最上級で表します。形容詞・副詞の形を変えて作ります。
+# 形の変え方
+| ふつう | tall - taller - tallest
+| e で終わる | large - larger - largest
+| 子音字 + y | easy - easier - easiest
+| 短母音 + 子音 | big - bigger - biggest
+| 長い語 | difficult - more difficult - most difficult
+| 不規則 | good / well - better - best、bad - worse - worst、many / much - more - most
+## 比較級 + than
+- My brother is taller than my father. | 兄は父より背が高い。
+- This book is more interesting than that one. | この本はあの本よりおもしろい。
+* 差の大きさは much で強める:much bigger(ずっと大きい)。very bigger とは言わない。
+## the + 最上級 + in / of
+in の後ろは場所・グループ(in Japan, in my class)、of の後ろは複数(of the three, of all)です。
+- Mt. Fuji is the highest mountain in Japan. | 富士山は日本で一番高い山だ。
+- She runs the fastest of the five. | 彼女は5人の中で一番速く走る。
+## どちらが〜か・好み
+- Which is bigger, the sun or the earth? | 太陽と地球ではどちらが大きいですか。
+- I like summer better than winter. | 私は冬より夏が好きだ。
+- What sport do you like the best? | 何のスポーツが一番好きですか。
+! This is more bigger. | This is bigger. | more と -er を一緒に使わない
+! She is the tallest of her class. | She is the tallest in her class. | 場所・グループは in
+! This problem is very easier. | This problem is much easier. | 比較級を強めるのは much
+? This bag is ( ) than that one. | heavier | heavyer ; more heavy ; heaviest | 子音字 + y は y を i にかえて -er。
+? This is the ( ) movie I have ever seen. | most exciting | excitingest ; more exciting ; much exciting | 長い語は most で最上級。
+? Tom is the youngest ( ) the four boys. | of | in ; than ; at | 「4人の中で」は of + 複数。
+? My English is ( ) than last year. | better | gooder ; more good ; best | good の比較級は better。
+? Which do you like ( ), spring or fall? | better | more good ; well ; best of | 2つのうちどちらが好きかは like 〜 better。
+= 比較級 + than、the + 最上級 + in(場所)/ of(複数)。長い語は more / most、good は better / best。
+
+@ as 〜 as
+> as + 形容詞・副詞の原級 + as で「…と同じくらい〜」と、2つが同じ程度であることを表します。否定にすると「…ほど〜ない」になります。
+# 形
+| 同じくらい〜 | A is as + 原級 + as B.
+| …ほど〜ない | A is not as + 原級 + as B.
+| …の X 倍〜 | twice / three times as + 原級 + as B
+| できるだけ〜 | as + 原級 + as possible / as + 原級 + as 主語 can
+## 同じくらい〜
+- Ken is as tall as his father. | ケンは父親と同じくらいの背の高さだ。
+- I can run as fast as you. | 私はあなたと同じくらい速く走れる。
+## …ほど〜ない
+not as 〜 as は「同じではない」ではなく「…ほど〜ない」です。
+- This box is not as heavy as that one. | この箱はあの箱ほど重くない。
+* = That box is heavier than this one.(あの箱の方が重い)
+## 倍数・できるだけ
+- This room is twice as large as mine. | この部屋は私の部屋の2倍の広さだ。
+- Please come as soon as possible. | できるだけ早く来てください。
+- He ran as fast as he could. | 彼はできるだけ速く走った。
+! He is as taller as me. | He is as tall as me. | as と as の間は原級
+! This is not so big than that. | This is not as big as that. | as 〜 as と than を混ぜない
+! I'll come as soon as I possible. | I'll come as soon as possible. | as 〜 as possible
+? My cat is as ( ) as yours. | big | bigger ; biggest ; more big | as と as の間は原級。
+? This question is not as ( ) as it looks. | difficult | more difficult ; most difficult ; difficulter | not as 〜 as も間は原級。
+? Please answer as quickly as ( ). | possible | possibly ; can ; you possible | 「できるだけ〜」= as 〜 as possible。
+? Your house is three ( ) as large as mine. | times | time ; twice ; more | 「3倍」は three times as 〜 as。
+? My bike is not as new as yours. = Your bike is ( ) than mine. | newer | older ; as new ; newest | 「私の自転車はあなたのほど新しくない」= あなたの方が新しい。
+= as + 原級 + as で「同じくらい」、not as 〜 as で「…ほど〜ない」。twice as 〜 as、as 〜 as possible も覚えよう。
+
+@ 受け身
+> 受け身(受動態)は「〜される・〜された」と、動作を受ける側を主語にした言い方です。形は be動詞 + 過去分詞です。
+> 誰がしたかを言うときは by 〜 をつけますが、言わなくても分かるときや分からないときは省きます。
+# 形
+| 現在 | am / is / are + 過去分詞
+| 過去 | was / were + 過去分詞
+| 未来・助動詞 | will be / can be + 過去分詞
+| 否定・疑問 | be動詞 + not + 過去分詞 / Be動詞 + 主語 + 過去分詞?
+## 〜される・〜された
+- English is spoken in many countries. | 英語は多くの国で話されている。
+- This temple was built 500 years ago. | この寺は500年前に建てられた。
+- The window was broken by Tom. | 窓はトムによって割られた。
+## 否定文・疑問文・助動詞
+- The room wasn't cleaned yesterday. | その部屋は昨日そうじされなかった。
+- When was this picture taken? | この写真はいつ撮られましたか。
+- The game will be held next week. | その試合は来週開かれるだろう。
+## by 以外の前置詞を使うもの
+- I'm interested in history. | 私は歴史に興味がある。
+- The mountain is covered with snow. | その山は雪でおおわれている。
+- This singer is known to everyone. | この歌手はみんなに知られている。
+* be made of(材料が見て分かる)/ be made from(原料が変化):This desk is made of wood. / Cheese is made from milk.
+! This song is love by many people. | This song is loved by many people. | be動詞 + 過去分詞
+! The letter was write by her. | The letter was written by her. | write の過去分詞は written
+! I am interesting in music. | I am interested in music. | 「興味がある」は be interested in
+? This book ( ) by a famous writer. | was written | was wrote ; wrote ; is writing | 受け身は be動詞 + 過去分詞。write - wrote - written。
+? Many stars can ( ) here at night. | be seen | seen ; be saw ; see | 助動詞の受け身は can be + 過去分詞。
+? What language ( ) in Brazil? | is spoken | speaks ; is speaking ; spoken | 「話されている」は is spoken。
+? The top of the mountain is covered ( ) snow. | with | by ; of ; from | be covered with 〜「〜でおおわれている」。
+? This chair is made ( ) wood. | of | from ; by ; in | 材料が見て分かるときは be made of。
+= 受け身は be動詞 + 過去分詞(+ by 〜)。時制は be動詞で表す。interested in・covered with など前置詞にも注意。
+
+@ 現在完了(経験・完了)
+> 現在完了(have / has + 過去分詞)は、過去のできごとを「今」とつなげて話す言い方です。ここでは「〜したことがある(経験)」と「もう〜した・〜したところだ(完了)」を学びます。
+> 過去形は「過去の話」、現在完了は「今どうなのか」に重点があります。
+# 形
+| 肯定 | have / has + 過去分詞
+| 否定 | have not(haven't)+ 過去分詞
+| 疑問 | Have / Has + 主語 + 過去分詞?
+## 経験:〜したことがある
+ever(今までに)、never(一度も〜ない)、before(以前に)、once / twice / 〜 times(〜回)と一緒によく使います。
+- I have visited Okinawa twice. | 私は沖縄を2回訪れたことがある。
+- Have you ever eaten Thai food? | タイ料理を食べたことはありますか。
+- She has never seen snow. | 彼女は雪を一度も見たことがない。
+* have been to 〜(〜に行ったことがある)、have gone to 〜(〜に行ってしまって今はいない)。
+## 完了:もう〜した・ちょうど〜したところ
+already(もう)、just(ちょうど)、yet(疑問文で「もう」、否定文で「まだ」)と一緒によく使います。
+- I have just finished my homework. | ちょうど宿題を終えたところだ。
+- Has the train left yet? | 電車はもう出てしまいましたか。
+- I haven't read the book yet. | 私はまだその本を読んでいない。
+## 現在完了と一緒に使えない語
+yesterday / last 〜 / 〜 ago / when 〜? など、過去の時点をはっきり示す語は過去形で使います。
+- I saw the movie last week. | 先週その映画を見た。
+! I have visited Kyoto last year. | I visited Kyoto last year. | last year は過去形と使う
+! Did you ever see a panda? (経験) | Have you ever seen a panda? | 経験は現在完了
+! I have already finish it. | I have already finished it. | have の後ろは過去分詞
+? Have you ever ( ) to Hokkaido? | been | gone ; went ; go | 「行ったことがある」は have been to。
+? I have ( ) this movie three times. | seen | saw ; see ; seeing | have の後ろは過去分詞。see - saw - seen。
+? She hasn't finished her lunch ( ). | yet | already ; just ; ever | 否定文の「まだ」は yet。
+? I ( ) him at the station yesterday. | met | have met ; have meet ; meet | yesterday があるので過去形。
+? My father isn't here. He has ( ) to Osaka. | gone | been ; went ; go | 「大阪に行ってしまって今いない」は has gone to。
+= 現在完了は have / has + 過去分詞。経験は ever・never・〜 times、完了は already・just・yet。過去をはっきり言う語とは使わない。
+
+@ 現在完了(継続)
+> 現在完了の「継続」は、過去に始まったことが今も続いていることを表し、「(ずっと)〜している」という意味になります。
+> 「どれくらいの期間」は for、「いつから」は since で表します。
+# 形
+| 肯定 | have / has + 過去分詞 + for 期間 / since 起点
+| 期間をたずねる | How long have you + 過去分詞?
+## for と since
+for の後ろは期間(three years, a long time)、since の後ろは始まった時点(2020, last month)や文(I was a child)です。
+- I have lived in this town for ten years. | 私はこの町に10年間住んでいる。
+- She has been sick since last Friday. | 彼女は先週の金曜日からずっと具合が悪い。
+- We have known each other since we were children. | 私たちは子どものころから知り合いだ。
+## How long 〜?
+- How long have you studied English? ― For six years. | どのくらい英語を勉強していますか。― 6年間です。
+- How long has he been in Japan? ― Since April. | 彼はどのくらい日本にいますか。― 4月からです。
+## 継続に使う動詞
+継続の現在完了には live, know, be, want などの「状態」を表す動詞を使います。動作を続けていることは現在完了進行形(have been 〜ing)で表すことが多いです。
+- I have wanted this bag for a long time. | 長い間ずっとこのかばんがほしかった。
+* 「今どうなのか」に関心があるので、今も続いていることがポイント。
+! I live here since 2020. | I have lived here since 2020. | 「ずっと」は現在完了
+! I have known him since three years. | I have known him for three years. | 期間は for
+! How long do you live here? | How long have you lived here? | 期間をたずねるのは現在完了
+? I have been a member of this club ( ) two years. | for | since ; during ; from | 期間を表すので for。
+? My grandfather has lived here ( ) he was born. | since | for ; from ; when | 「生まれたときから」は since + 文。
+? ( ) have you been in Tokyo? ― For a week. | How long | How often ; How many ; When | 期間をたずねるのは How long。
+? We ( ) each other for a long time. | have known | know ; are knowing ; have knew | 「ずっと知っている」は have known。
+? It has been very cold ( ) last week. | since | for ; ago ; before | 「先週から」は since last week。
+= 「ずっと〜している」は have / has + 過去分詞。期間は for、起点は since、たずねるときは How long 〜?。

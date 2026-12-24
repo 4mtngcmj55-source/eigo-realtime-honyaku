@@ -1,0 +1,353 @@
+// 文法(高校・入試):完了形・仮定法・関係詞・分詞
+@ 現在完了進行形
+> 現在完了進行形(have / has been + 〜ing)は、過去に始まった「動作」が今まで続いていて、今もしている(または、ついさっきまでしていた)ことを表します。
+> 現在完了の継続が「状態(know, live, be)」に使われるのに対し、こちらは「動作(study, run, wait)」に使うのが基本です。
+# 形
+| 肯定 | have / has been + 〜ing
+| 疑問 | Have / Has + 主語 + been + 〜ing?
+| 期間 | for 〜(期間)/ since 〜(始まり)/ How long 〜?
+## ずっと〜し続けている
+- I have been studying English for three hours. | 私は3時間ずっと英語を勉強している。
+- It has been raining since this morning. | 今朝からずっと雨が降り続いている。
+- How long have you been waiting for the bus? | どのくらいバスを待っているのですか。
+## ついさっきまで続いていた動作
+- You look tired. ― I've been running. | 疲れているみたいだね。― (今まで)走っていたんだ。
+* 結果が今の様子に残っている(疲れている・ぬれている)ことが多い。
+## 現在完了(継続)との使い分け
+know / like / have(持っている)/ be など状態を表す動詞は、進行形にせず現在完了で表します。
+- I have known her for ten years. | 私は彼女を10年前から知っている。
+- She has been playing the piano since she was five. | 彼女は5歳からピアノをひき続けている。
+* live / work / study は、どちらの形でもほぼ同じ意味で使える。
+! I am studying English for three hours. | I have been studying English for three hours. | 「ずっと〜している」は現在完了進行形
+! I have been knowing him for years. | I have known him for years. | know は進行形にしない
+! It has raining since noon. | It has been raining since noon. | been が必要
+? He ( ) TV since lunch. | has been watching | is watching ; has watching ; was watching | 昼食からずっと見ている動作なので現在完了進行形。
+? How long have you ( ) for me? | been waiting | waiting ; waited been ; be waiting | have been + 〜ing。
+? I ( ) Tom since we were children. | have known | have been knowing ; am knowing ; know | know は状態の動詞なので現在完了。
+? Your eyes are red. ― I've been ( ). | crying | cried ; cry ; to cry | 今の様子の原因となった直前までの動作。
+? It ( ) snowing for two days. | has been | is ; was been ; have been | 主語 It は3人称単数なので has been。
+= 動作が今まで続いているときは have / has been + 〜ing。know・like など状態の動詞は現在完了(have known)。
+
+@ 過去完了
+> 過去完了(had + 過去分詞)は、過去のある時点を基準にして、それより前のこと・その時点までの経験や継続を表します。
+> 「過去の過去」と覚えると分かりやすいです。2つのできごとの順番をはっきりさせるときに使います。
+# 形と意味
+| 形 | had + 過去分詞(主語が何でも had)
+| 大過去 | 過去のある時点よりさらに前のこと
+| 完了 | その時点までにもう〜していた
+| 経験・継続 | その時点までに〜したことがあった / ずっと〜していた
+## 完了:(その時)もう〜していた
+- When I got to the station, the train had already left. | 私が駅に着いたとき、電車はもう出てしまっていた。
+- By the time he called, I had finished dinner. | 彼が電話してきたときには、私は夕食を終えていた。
+## 経験・継続:(その時までに)〜したことがあった・ずっと〜していた
+- I had never seen snow before I came to Hokkaido. | 北海道に来るまで、私は雪を見たことがなかった。
+- She had lived in Paris for five years before she moved to London. | 彼女はロンドンに引っ越す前、5年間パリに住んでいた。
+## 大過去:より前のできごと
+- I lost the watch that my father had given me. | 私は父がくれた時計をなくした。
+* before / after で順番が分かるときは過去形だけでもよい:I had breakfast before I left home.
+## 時制の一致
+- He said that he had seen the movie. | 彼はその映画を見たことがあると言った。
+! When I arrived, the train already left. | When I arrived, the train had already left. | 着いた時点より前に出発
+! I have never seen snow before I came here. | I had never seen snow before I came here. | 過去のある時点までの経験は過去完了
+! She had went home. | She had gone home. | had + 過去分詞
+? When we reached the stadium, the game ( ). | had already started | has already started ; already starts ; was already start | 着いた時点より前に始まっていた。
+? I ( ) him before I joined the club. | had never met | have never met ; never meet ; had never meet | 入部した時点までの経験。
+? I found the book that I ( ). | had lost | have lost ; lose ; had lose | 見つけた時点より前になくしていた(大過去)。
+? He told me that he ( ) to Canada twice. | had been | has been ; is ; had gone | 時制の一致。言った時点までの経験。
+? By the time I got up, my father ( ) for work. | had left | has left ; leaves ; had leave | 起きた時点までにもう出かけていた。
+= 過去完了は had + 過去分詞。過去のある時点より前のこと・その時点までの完了・経験・継続を表す。
+
+@ 助動詞 + have + 過去分詞
+> 助動詞 + have + 過去分詞 は、過去のことについて「今」推量したり、後悔したりする言い方です。助動詞の意味をそのまま過去にあてはめると理解しやすいです。
+# 形と意味
+| must have + 過去分詞 | 〜したにちがいない
+| can't have + 過去分詞 | 〜したはずがない
+| may / might have + 過去分詞 | 〜したかもしれない
+| should have + 過去分詞 | 〜すべきだったのに(しなかった)
+| shouldn't have + 過去分詞 | 〜すべきではなかったのに(してしまった)
+| needn't have + 過去分詞 | 〜する必要はなかったのに(してしまった)
+## 過去の推量
+- He must have been tired. | 彼は疲れていたにちがいない。
+- She can't have said such a thing. | 彼女がそんなことを言ったはずがない。
+- I may have left my umbrella on the train. | 電車にかさを置き忘れたかもしれない。
+## 後悔・非難
+- I should have studied harder. | もっと一生けんめい勉強すべきだった。
+- You shouldn't have eaten so much. | そんなに食べるべきじゃなかったのに。
+* should have 〜 は「実際にはしなかった」、shouldn't have 〜 は「実際にはしてしまった」という意味をふくむ。
+## 推量の強さ
+- The road is wet. It must have rained last night. | 道がぬれている。昨夜雨が降ったにちがいない。
+- He might have missed the bus. | 彼はバスに乗り遅れたのかもしれない。
+* 確信の強さ:must have(ほぼ確実)> may / might have(五分五分)> can't have(ありえない)。
+! I should study harder yesterday. | I should have studied harder yesterday. | 過去の後悔は should have + 過去分詞
+! He must has been busy. | He must have been busy. | 助動詞の後ろは have
+! She can't have do it. | She can't have done it. | have の後ろは過去分詞
+? The ground is wet. It ( ) rained last night. | must have | should have ; can't have ; needn't have | 状況から「降ったにちがいない」。
+? I failed the test. I ( ) harder. | should have studied | must have studied ; should study ; can't have studied | 過去の後悔「勉強すべきだった」。
+? He ( ) the email. He was in the hospital all week. | can't have sent | must have sent ; should have sent ; may send | 入院中だったので「送ったはずがない」。
+? I can't find my key. I ( ) it at school. | may have left | must leave ; should have left ; can't have leave | 「置いてきたかもしれない」。
+? You ( ) bought so many eggs. We already had a lot. | needn't have | must have ; can't have ; should have | 「買う必要はなかったのに」。
+= 過去の推量は must have(にちがいない)・can't have(はずがない)・may have(かもしれない)。後悔は should have + 過去分詞。
+
+@ 仮定法過去
+> 仮定法過去は、「今の事実」と反対のこと・ありえないことを想像して「(今)もし〜なら、…だろうに」と言う形です。
+> 「今」の話なのに過去形を使うのがポイント。過去形にすることで「現実から遠い」ことを表しています。
+# 形
+| if 節 | If + 主語 + 動詞の過去形(be動詞は were)
+| 主節 | 主語 + would / could / might + 動詞の原形
+| 意味 | (今)もし〜なら、…だろうに
+## 今の事実と反対
+- If I had a car, I could drive you home. | もし車があれば、家まで送ってあげられるのに。(実際は車がない)
+- If I were you, I wouldn't do that. | 私があなたなら、そんなことはしないだろう。
+* 主語が I や he でも、be動詞は were を使うのが正式(会話では was もある)。
+## 現実の条件(直説法)との比較
+- If it rains tomorrow, I will stay home. | 明日雨が降れば、家にいる。(ふつうの条件:ありえること)
+- If I were a bird, I would fly to you. | もし私が鳥なら、あなたのところへ飛んでいくのに。(ありえないこと)
+## 疑問文
+- What would you do if you won a million dollars? | もし100万ドル当たったらどうしますか。
+## if を使わない言い方
+- I'm busy now. Otherwise I would help you. | 今忙しい。そうでなければ手伝うのに。
+* 事実に直すと:As I don't have a car, I can't drive you home.(車がないので送れない)
+! If I have money, I would buy it. | If I had money, I would buy it. | if 節は過去形
+! If I were rich, I will travel. | If I were rich, I would travel. | 主節は would + 原形
+! If I was you, I would go. (試験では) | If I were you, I would go. | be動詞は were が正式
+? If I ( ) time, I would go with you. | had | have ; have had ; will have | 今の事実と反対なので if 節は過去形。
+? If she were here, she ( ) us. | would help | will help ; helps ; would helped | 主節は would + 原形。
+? If I ( ) you, I would apologize to her. | were | am ; be ; had been | 「私があなたなら」は If I were you。
+? If I knew his address, I ( ) him a letter. | could send | can send ; could sent ; will send | 主節は could + 原形。
+? I don't have a smartphone, so I can't look it up. = If I ( ) a smartphone, I could look it up. | had | have ; didn't have ; would have | 事実の反対を仮定法過去で表す。
+= 仮定法過去:If + 過去形(be は were), would / could + 原形。今の事実と反対のことを想像する。
+
+@ 仮定法過去完了
+> 仮定法過去完了は、「過去の事実」と反対のことを想像して「(あの時)もし〜だったら、…だっただろうに」と言う形です。
+> 仮定法過去より、時制を1つ前(過去完了)にずらします。
+# 形
+| if 節 | If + 主語 + had + 過去分詞
+| 主節 | 主語 + would / could / might + have + 過去分詞
+| 意味 | (あの時)もし〜だったら、…だっただろうに
+## 過去の事実と反対
+- If I had studied harder, I would have passed the exam. | もっと勉強していたら、試験に合格しただろうに。(実際は勉強せず不合格)
+- If you had told me, I could have helped you. | 言ってくれていたら、手伝えたのに。
+## 事実に直してみる
+- I didn't get up early, so I missed the train. | 早起きしなかったので、電車に乗り遅れた。
+- If I had got up early, I wouldn't have missed the train. | 早起きしていたら、電車に乗り遅れなかっただろうに。
+## 過去と今がまざった形
+「あの時〜していたら、今…だろう」は、if 節が仮定法過去完了、主節が仮定法過去になります。
+- If I had taken the medicine, I would feel better now. | あの時薬を飲んでいたら、今ごろ気分がよいだろうに。
+* now / today など「今」を表す語があれば、主節は would + 原形。
+! If I studied harder, I would have passed. | If I had studied harder, I would have passed. | 過去の反対は had + 過去分詞
+! If he had come, he would enjoy the party. (過去の話) | If he had come, he would have enjoyed the party. | 過去の結果は would have + 過去分詞
+! If I would have known, I would have told you. | If I had known, I would have told you. | if 節に would は入れない
+? If I had left home earlier, I ( ) the bus. | would have caught | would catch ; will catch ; had caught | 過去の事実の反対。主節は would have + 過去分詞。
+? If you ( ) me, I would have come to help. | had called | called ; have called ; would call | if 節は had + 過去分詞。
+? If she had not been sick, she ( ) the race. | could have won | could win ; can win ; would won | 「勝てただろうに」。could have + 過去分詞。
+? If I had eaten breakfast, I ( ) hungry now. | wouldn't be | wouldn't have been ; won't be ; am not | now があるので主節は仮定法過去(混合)。
+? I didn't know his number, so I didn't call him. = If I ( ) his number, I would have called him. | had known | knew ; have known ; would know | 過去の事実の反対は had + 過去分詞。
+= 仮定法過去完了:If + had + 過去分詞, would / could have + 過去分詞。過去の事実と反対のこと。「今」の結果なら would + 原形。
+
+@ I wish / as if
+> I wish 〜 は「〜ならいいのに」と、実現しない願いを表します。as if 〜 は「まるで〜のように」と、事実ではないたとえを表します。どちらも後ろは仮定法の形です。
+# 形と意味
+| I wish + 過去形 | (今)〜ならいいのに
+| I wish + had + 過去分詞 | (あの時)〜だったらよかったのに
+| I wish + 主語 + could / would 〜 | 〜できたらいいのに / 〜してくれたらいいのに
+| as if + 過去形 | まるで(今)〜であるかのように
+| as if + had + 過去分詞 | まるで(以前)〜だったかのように
+## I wish:今の願い
+- I wish I had a little sister. | 妹がいたらいいのに。
+- I wish I were taller. | もっと背が高かったらいいのに。
+- I wish I could speak French. | フランス語が話せたらいいのに。
+## I wish:過去への後悔
+- I wish I had listened to my parents. | 親の言うことを聞いておけばよかった。
+## as if:まるで〜のように
+- He talks as if he knew everything. | 彼はまるで何でも知っているかのように話す。
+- She looked as if she had seen a ghost. | 彼女はまるで幽霊を見たかのような顔をしていた。
+## hope との違い
+実現する可能性がある願いは hope を使い、後ろはふつうの形(現在・未来)にします。
+- I hope you will pass the exam. | あなたが試験に合格することを願っている。
+* If only 〜!(〜でありさえすれば)も I wish とほぼ同じ意味。
+! I wish I can fly. | I wish I could fly. | I wish の後ろは過去形
+! I wish I studied harder last year. | I wish I had studied harder last year. | 過去の後悔は had + 過去分詞
+! I wish you will pass the test. | I hope you will pass the test. | 実現しそうな願いは hope
+? I wish I ( ) a lot of money. | had | have ; will have ; have had | 今の願いは I wish + 過去形。
+? I wish I ( ) to the concert last night. | had gone | went ; have gone ; would go | 過去の後悔は had + 過去分詞。
+? He acts as if he ( ) the boss. | were | is being ; be ; has been | as if + 仮定法過去(be は were)。
+? I ( ) you have a good time in Hawaii. | hope | wish ; want ; would | 実現しそうな願いは hope。
+? I wish it ( ) stop raining. | would | will ; can ; is | 「やんでくれたらいいのに」は I wish + would。
+= I wish + 過去形(今)/ had + 過去分詞(過去)。as if も同じ形。実現しそうな願いは hope。
+
+@ If it were not for / Without
+> If it were not for 〜 は「(今)もし〜がなければ」と、何かがない状況を仮定する決まった言い方です。Without 〜 や But for 〜 でも同じ意味を表せます。
+# 形
+| 今 | If it were not for 〜, 主語 + would + 原形
+| 過去 | If it had not been for 〜, 主語 + would have + 過去分詞
+| 言いかえ | Without 〜 / But for 〜(今にも過去にも使える)
+| 倒置 | Were it not for 〜 / Had it not been for 〜
+## (今)〜がなければ
+- If it were not for water, no living things could survive. | もし水がなければ、どんな生き物も生きられないだろう。
+- Without your help, I couldn't finish this work. | あなたの助けがなければ、この仕事を終えられないだろう。
+## (あの時)〜がなかったら
+- If it had not been for his advice, I would have failed. | 彼の助言がなかったら、私は失敗していただろう。
+- Without the map, we would have gotten lost. | 地図がなかったら、私たちは道に迷っていただろう。
+* Without を使ったときは、主節の形(would + 原形か would have + 過去分詞か)で今か過去かを判断する。
+## if を省いた倒置
+- Were it not for the internet, our lives would be very different. | インターネットがなければ、私たちの生活はずいぶん違うだろう。
+- Had it not been for the rain, the game would have been held. | 雨がなかったら、試合は開かれていただろう。
+## 「〜があれば」
+- With a little more time, I could solve it. | もう少し時間があれば、それを解けるのに。
+! If it is not for water, we couldn't live. | If it were not for water, we couldn't live. | 仮定法なので were
+! If it were not for his help, I would have failed. (過去の話) | If it had not been for his help, I would have failed. | 過去は had not been for
+! Without you, I can't do it. (仮定のつもり) | Without you, I couldn't do it. | 仮定法なら could + 原形
+? If it ( ) not for the sun, we could not live. | were | is ; had ; would be | 今のことの仮定は If it were not for。
+? If it had not ( ) for your help, I would have lost my way. | been | were ; be ; being | 過去は If it had not been for。
+? ( ) music, life would be boring. | Without | With ; Unless ; Except | 「音楽がなければ」。
+? ( ) it not been for the seat belt, he would have been badly hurt. | Had | Were ; If ; Has | if を省いた倒置。過去なので Had it not been for。
+? Without his advice, I ( ) the wrong choice. | would have made | will make ; would make it ; have made | 過去の話なので would have + 過去分詞。
+= If it were not for 〜(今)/ If it had not been for 〜(過去)=「〜がなければ」。Without / But for で言いかえ、倒置もある。
+
+@ 関係代名詞 what
+> what は「先行詞(説明される名詞)」をふくんだ関係代名詞で、the thing(s) which と同じ意味を表します。「〜すること・〜するもの」と訳します。
+# 形と意味
+| what + 主語 + 動詞 | 〜すること・〜するもの(= the thing which)
+| what + 動詞 | 〜であるもの
+| 慣用表現 | what is called(いわゆる)/ what I am(今の私)/ what is more(さらに)
+## 〜すること・〜するもの
+- What he said is true. | 彼が言ったことは本当だ。
+- This is what I wanted. | これが私のほしかったものだ。
+- I can't believe what I saw. | 自分が見たものが信じられない。
+## what の前には名詞を置かない
+what にはすでに「もの・こと」の意味が入っているので、前に the thing などを置きません。
+- Show me what you bought. | あなたが買ったものを見せて。
+- Show me the thing that you bought. | あなたが買ったものを見せて。(同じ意味)
+## 慣用表現
+- He is what is called a genius. | 彼はいわゆる天才だ。
+- My parents made me what I am today. | 両親のおかげで今の私がある。
+- The hotel was clean, and what is more, it was cheap. | そのホテルはきれいで、そのうえ安かった。
+* 疑問詞の what(何を〜か)と形が同じ。I don't know what he wants. は「彼が何をほしいのか」とも「彼がほしいもの」とも読める。
+! This is the thing what I wanted. | This is what I wanted. | what の前に名詞を置かない
+! That he said is true. | What he said is true. | 「〜すること」は what
+! I'll give you which you want. | I'll give you what you want. | 先行詞がないので what
+? ( ) she told me was surprising. | What | That ; Which ; It | 「彼女が私に言ったこと」。先行詞がないので what。
+? Thank you for ( ) you have done for me. | what | that ; which ; it | 「してくれたこと」。前に名詞がないので what。
+? This is not ( ) I ordered. | what | which ; that ; the thing what | 「私が注文したもの」。
+? He is ( ) is called a walking dictionary. | what | which ; that ; who | what is called「いわゆる」。
+? Tell me the thing ( ) you need. | that | what ; where ; whose | 先行詞 the thing があるので that(which)。
+= what = the thing(s) which で「〜すること・もの」。前に名詞(先行詞)を置かない。what is called(いわゆる)。
+
+@ 関係副詞
+> 関係副詞(where / when / why / how)は、場所・時・理由・方法を表す名詞を後ろから説明します。関係代名詞と違い、後ろには主語・目的語のそろった完全な文が来ます。
+# 種類
+| where | 場所 + where + 文(the city where I was born)
+| when | 時 + when + 文(the day when we met)
+| why | the reason why + 文(理由)
+| how | how + 文 / the way + 文(方法)※ the way how は使わない
+## where と when
+- This is the hospital where I was born. | ここは私が生まれた病院だ。
+- I'll never forget the day when I first met her. | 初めて彼女に会った日を決して忘れない。
+## why と how
+- Tell me the reason why you were late. | 遅れた理由を教えて。
+- This is how I learned English. | こうやって私は英語を学んだ。
+- I like the way she talks. | 彼女の話し方が好きだ。
+* the reason や the place のような先行詞、または関係副詞のどちらかを省略することも多い:That's why I was late.(そういうわけで遅れた)
+## 関係代名詞との見分け方
+後ろの文が「完全」(主語・目的語がそろっている)なら関係副詞、「不完全」(何かが欠けている)なら関係代名詞です。
+- This is the town where I grew up. | ここは私が育った町だ。(grew up で完結)
+- This is the town which I visited last year. | ここは私が去年訪れた町だ。(visited の目的語が欠けている)
+! This is the house which I was born. | This is the house where I was born. | 文がそろっているので where
+! This is the way how he did it. | This is how he did it. / This is the way he did it. | the way how は使わない
+! Kyoto is the city where I want to visit. | Kyoto is the city which I want to visit. | visit の目的語が欠けているので which
+? Do you know the reason ( ) she left early? | why | which ; where ; how | 理由を説明するのは why。
+? Spring is the season ( ) many flowers bloom. | when | which ; where ; why | 時を説明し、後ろの文がそろっているので when。
+? This is the park ( ) I often played as a child. | where | which ; when ; what | 場所を説明し、後ろの文がそろっているので where。
+? Nara is a city ( ) many tourists visit every year. | which | where ; when ; how | visit の目的語が欠けているので which。
+? That's ( ) I solved the problem. | how | the way how ; which ; what way | 方法は how(the way how は使わない)。
+= 場所 where・時 when・理由 why・方法 how。後ろが完全な文なら関係副詞、何かが欠けていれば関係代名詞。
+
+@ 関係詞の非制限用法
+> 関係詞の前にコンマを置くと、「そしてその人は〜」「それは〜なのだが」と、前の名詞に情報を付け足す使い方になります。これを非制限用法(継続用法)といいます。
+# 形と意味
+| 名詞, who 〜 | (そして)その人は〜
+| 名詞, which 〜 | (そして)それは〜
+| 文, which 〜 | そしてそのことは〜(前の文全体を受ける)
+| 名詞, where / when 〜 | そしてそこで〜 / そしてその時〜
+| 注意 | コンマの後ろに that は使えない
+## 人・ものに情報を付け足す
+- I have a brother, who lives in Tokyo. | 私には兄がいて、その兄は東京に住んでいる。(兄は1人)
+- I have a brother who lives in Tokyo. | 私には東京に住んでいる兄がいる。(ほかにも兄がいるかもしれない)
+- My father, who is a doctor, is very busy. | 私の父は医者で、とても忙しい。
+## 前の文全体を受ける which
+- He said nothing, which made her angry. | 彼は何も言わず、そのことが彼女を怒らせた。
+- She passed the exam, which surprised everyone. | 彼女は試験に合格し、それはみんなを驚かせた。
+## where / when の非制限用法
+- We went to Kyoto, where we visited many temples. | 私たちは京都に行き、そこでたくさんの寺を訪れた。
+* 固有名詞(Kyoto, my father など1つに決まるもの)を説明するときは、コンマ付きの非制限用法にする。
+! My father, that is a doctor, is busy. | My father, who is a doctor, is busy. | コンマの後ろに that は使えない
+! He failed the test, what made him sad. | He failed the test, which made him sad. | 前の文を受けるのは , which
+! I visited Nara where I saw deer. | I visited Nara, where I saw deer. | 固有名詞の説明はコンマが必要
+? I met Mr. Brown, ( ) teaches us English. | who | that ; which ; what | 人に情報を付け足すのは , who。
+? He broke the window, ( ) made his mother angry. | which | that ; what ; who | 前の文全体を受けるのは , which。
+? We stayed in Sapporo, ( ) we enjoyed the snow festival. | where | which ; when ; that | 場所に付け足して「そこで」。後ろの文がそろっている。
+? This book, ( ) I bought last week, is very interesting. | which | that ; what ; where | コンマがあるので that は使えない。bought の目的語が欠けている。
+? I have two sisters, ( ) are both nurses. | who | which ; that ; what | 人に情報を付け足すのは , who。
+= コンマ + who / which で前の名詞に情報を付け足す。, which は前の文全体も受ける。コンマの後ろに that は使えない。
+
+@ 分詞構文
+> 分詞構文は、接続詞と主語を省いて、分詞(〜ing / 過去分詞)で始まるまとまりを文につなげる形です。時・理由・付帯状況(〜しながら)などを短く表せます。
+# 作り方と意味
+| 作り方 | 接続詞と(主節と同じ)主語を取り、動詞を 〜ing にする
+| 意味 | 〜するとき・〜なので・〜しながら・そして〜(文脈で判断)
+| 受け身 | (Being +)過去分詞 で始める
+| 否定 | Not + 〜ing
+| 前のこと | Having + 過去分詞(主節より前)
+## 〜ing で始まる分詞構文
+- Walking along the street, I met an old friend. | 通りを歩いていると、昔の友だちに会った。(= When I was walking)
+- Feeling tired, I went to bed early. | 疲れていたので早く寝た。(= Because I felt tired)
+- She sat on the bench, reading a book. | 彼女は本を読みながらベンチに座っていた。
+## 過去分詞で始まる(受け身)
+- Seen from the plane, the island looked small. | 飛行機から見ると、その島は小さく見えた。
+- Written in easy English, this book is good for beginners. | やさしい英語で書かれているので、この本は初心者によい。
+## 否定・完了
+- Not knowing what to do, I asked my teacher. | どうしてよいか分からなかったので、先生にたずねた。
+- Having finished my homework, I watched TV. | 宿題を終えたので、テレビを見た。
+## 主語が違うとき(独立分詞構文)
+主節と主語が違うときは、分詞の前に主語を残します。
+- It being rainy, we stayed home. | 雨だったので、私たちは家にいた。
+* 慣用表現:Generally speaking(一般的に言えば)/ Judging from 〜(〜から判断すると)/ Considering 〜(〜を考えると)。
+! Walking along the street, a dog followed me. | Walking along the street, I was followed by a dog. | 分詞の主語は主節の主語と同じ
+! Seeing from the hill, the city is beautiful. | Seen from the hill, the city is beautiful. | 街は「見られる」ので過去分詞
+! Knowing not the answer, I kept quiet. | Not knowing the answer, I kept quiet. | 否定は Not を前に
+? ( ) the news, she began to cry. | Hearing | Heard ; To hearing ; Hear | 「その知らせを聞いて」。彼女が聞く側なので 〜ing。
+? ( ) in a hurry, the letter had many mistakes. | Written | Writing ; Wrote ; To write | 手紙は「書かれた」側なので過去分詞。
+? ( ) what to say, he just smiled. | Not knowing | Knowing not ; Don't knowing ; No knowing | 否定の分詞構文は Not + 〜ing。
+? ( ) my homework, I went out to play. | Having finished | Finished ; Have finished ; To finish | 主節より前のことは Having + 過去分詞。
+? He came into the room, ( ) a song. | singing | sang ; sung ; to sing | 「歌いながら」入ってきた。付帯状況。
+= 接続詞と主語を省いて 〜ing / 過去分詞で始める。分詞の主語は主節と同じ。否定は Not 〜ing、前のことは Having + 過去分詞。
+
+@ 付帯状況の with
+> with + 名詞 + 〜ing / 過去分詞 / 形容詞 / 前置詞句 で「〜を…した状態で」「〜が…しながら」と、そのときの様子を表します。
+> 名詞と後ろの語の間に「主語と述語」の関係があるのがポイントです。
+# 形
+| with + 名詞 + 〜ing | 名詞が〜している状態で
+| with + 名詞 + 過去分詞 | 名詞が〜された状態で
+| with + 名詞 + 形容詞 | 名詞が〜の状態で
+| with + 名詞 + 前置詞句 | 名詞が〜にある状態で
+## with + 名詞 + 〜ing / 過去分詞
+名詞が「している」なら 〜ing、「されている」なら過去分詞を使います。
+- He was standing with his dog running around him. | 彼は犬がまわりを走り回る中で立っていた。(犬が「走る」)
+- She listened to music with her eyes closed. | 彼女は目を閉じて音楽を聞いた。(目は「閉じられた」)
+- Don't speak with your mouth full. | 口に食べ物を入れたまま話してはいけない。
+## with + 名詞 + 形容詞・前置詞句
+- He fell asleep with the TV on. | 彼はテレビをつけたまま眠ってしまった。
+- She came in with a smile on her face. | 彼女は顔にほほえみをうかべて入ってきた。
+- I slept with the window open. | 私は窓を開けたまま寝た。
+* on / off(つけたまま・消したまま)、open(開けたまま)はよく使う。
+## 理由を表す with
+- With so many people absent, the meeting was canceled. | とても多くの人が欠席していたので、会議は中止になった。
+! with my eyes closing | with my eyes closed | 目は「閉じられた」ので過去分詞
+! He sat with his legs crossing. | He sat with his legs crossed. | 足は「組まれた」
+! He went out with the light turning on. | He went out with the light on. | 「つけたまま」は with + 名詞 + on
+? He was reading a book with his legs ( ). | crossed | crossing ; cross ; to cross | 足は「組まれた」状態なので過去分詞。
+? She walked into the room with her dog ( ) her. | following | followed ; follow ; to follow | 犬が「ついてくる」ので 〜ing。
+? Don't talk with your mouth ( ). | full | fully ; filling ; to fill | with + 名詞 + 形容詞。
+? I fell asleep with the light ( ). | on | in ; at ; up | 「電気をつけたまま」は with the light on。
+? He listened to the teacher with his arms ( ). | folded | folding ; fold ; folds | 腕は「組まれた」状態なので過去分詞。
+= with + 名詞 + 〜ing(している)/ 過去分詞(されている)/ 形容詞 / on・off で「〜を…した状態で」。
