@@ -55,13 +55,13 @@ const score = name => { const t = S.t[name]; return t ? t.split('/').map(Number)
 function list() {
   view = 'list'; cur = null; Z = null; T = null; stat();
   const next = PT.find(p => !S.d[p.name]);
-  let h = `<p class="grlead">1つの項目は「解説 → 確認テスト → 並べかえ → 書いて練習」の順に進みます。確認テストで${PASS * 100}%以上とれたら「わかった ✓」になります。</p>
+  let h = `<p class="grlead">1つの項目は「解説 → 確認テスト → 並べかえ → 自分で書く(AI採点) → 和英・日訳」の順に進みます。確認テストで${PASS * 100}%以上とれたら「わかった ✓」になります。</p>
     <div class="grtopact">${next ? `<button class="pri" id="grGoNext">${S.last && byPt.has(S.last) && !S.d[S.last] ? '続きから' : '次の項目へ'}：${esc((S.last && byPt.has(S.last) && !S.d[S.last] ? S.last : next.name).replace(/\(.*$/, ''))}</button>` : '<p class="grres gok">全項目「わかった」になりました 🎉</p>'}
     ${S.w.length ? `<button class="hot" id="grRev">まちがえた問題を復習(${S.w.length}問)</button>` : ''}</div>`;
   for (const [lv, t, sub] of GROUPS) {
     const ps = PT.filter(p => p.lv === lv), n = ps.filter(p => S.d[p.name]).length;
     h += `<div class="grgh"><b>${t}</b><small>${sub}</small><span>${n}/${ps.length}</span></div><div class="grlist">`;
-    h += ps.map((p, i) => { const sc = score(p.name); return `<button class="gritem${S.d[p.name] ? ' gok' : ''}${S.last === p.name ? ' last' : ''}" data-p="${esc(p.name)}"><em>${i + 1}</em><span>${esc(p.name)}</span>${sc ? `<small>${sc[0]}/${sc[1]}</small>` : ''}<i>${S.d[p.name] ? '✓' : '›'}</i></button>`; }).join('');
+    h += ps.map((p, i) => { const sc = score(p.name); return `<button class="gritem${S.d[p.name] ? ' gok' : ''}${S.last === p.name ? ' last' : ''}" data-p="${esc(p.name)}"><em>${i + 1}</em><span>${esc(p.name)}</span>${sc ? `<small>${sc[0]}/${sc[1]}</small>` : ''}${S.wr && S.wr[p.name] && S.wr[p.name][0] ? `<small class="m${MARK.indexOf(S.wr[p.name][0].m)}">✍${S.wr[p.name][0].m}</small>` : ''}<i>${S.d[p.name] ? '✓' : '›'}</i></button>`; }).join('');
     h += '</div>';
   }
   out().innerHTML = h;
@@ -94,17 +94,18 @@ function lessonHTML(p) {
 function open(name, keep) {
   const p = byPt.get(name); if (!p) return list();
   view = 'pt'; cur = p; S.last = name; save();
-  if (!keep) { showJa = false; Z = null; T = null; }
+  if (!keep) { showJa = false; Z = null; T = null; W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: TOPICS[Math.random() * TOPICS.length | 0]}; }
   const lvN = p.lv === 0 ? '習得' : '文法';
   const ps = PT.filter(x => x.lv === p.lv), i = ps.indexOf(p), sc = score(name), L = LES[name];
   let h = `<div class="grtop"><button class="back" id="grBack">← 一覧</button><span>${lvN} ${i + 1}/${ps.length}</span></div>
   <div class="grhead"><h2>${esc(p.name)}</h2>
-    <div class="grsteps"><a href="#grS1">① 解説</a>${L ? '<a href="#grT">② 確認テスト</a>' : ''}<a href="#grQz">③ 並べかえ</a><a href="#grW">④ 書いて練習</a></div>
+    <div class="grsteps"><a href="#grS1">① 解説</a>${L ? '<a href="#grT">② 確認テスト</a>' : ''}<a href="#grQz">③ 並べかえ</a><a href="#grWr">④ 自分で書く</a><a href="#grW">⑤ 和英・日訳</a></div>
     <p class="grstat2">${S.d[name] ? '<b class="gok">✓ わかった</b>' : ''}${sc ? `確認テスト最高 ${sc[0]}/${sc[1]}` : 'まだテストしていません'}</p></div>
   ${lessonHTML(p)}
   ${L ? `<div class="grcard" id="grT">${testHTML()}</div>` : ''}
   <div class="grcard" id="grQz">${quiz()}</div>
-  <div class="grcard" id="grW"><div class="grstep">④ 書いて練習(アウトプット)</div>
+  <div class="grcard" id="grWr">${writeHTML()}</div>
+  <div class="grcard" id="grW"><div class="grstep">⑤ 和英・日訳で練習(アウトプット)</div>
     <p class="grlead">この項目の文を、和英・日訳で自分で書いてみよう。APIキーがあればAIが新しい問題を作ります。</p>
     <div class="gract"><button data-go="vWa">和英で練習</button><button data-go="vJa">日訳で練習</button></div>
     <button class="grdone${S.d[name] ? ' on' : ''}" id="grDone">${S.d[name] ? '✓ わかった' : 'わかった！にする'}</button>
@@ -239,6 +240,157 @@ function bindQ() {
   });
 }
 
+// ---------- 自分で文を書いて、AIに採点してもらう(APIを使うのはここだけ) ----------
+const MODEL = 'claude-sonnet-5-5';
+const getKey = () => { try { return localStorage.getItem('ckey') || ''; } catch { return ''; } };
+const setKey = k => { try { localStorage.setItem('ckey', k); } catch {} };
+const MARK = ['◎', '○', '△', '×'];
+const MARKN = {'◎': '文法を正しく使えている', '○': 'ほぼOK(小さなミス)', '△': '直しが必要', '×': 'この文法が使えていない'};
+const WSCHEMA = {
+  type: 'object', additionalProperties: false, required: ['overall', 'summary', 'sentences', 'review', 'next'],
+  properties: {
+    overall: {type: 'string', enum: MARK, description: 'Overall mark for how well the student used the target grammar point: ◎ correct and natural, ○ target grammar right but small slips elsewhere, △ target grammar attempted but with an error, × target grammar not used or not understood.'},
+    summary: {type: 'string', description: 'In simple Japanese, 1-2 short sentences (max ~70 characters): how well the student understands this grammar point, starting with what they did well.'},
+    sentences: {type: 'array', description: "One entry per sentence the student wrote, in order.", items: {
+      type: 'object', additionalProperties: false, required: ['original', 'corrected', 'uses_target', 'mark', 'comment', 'better'],
+      properties: {
+        original: {type: 'string', description: 'The sentence exactly as the student wrote it.'},
+        corrected: {type: 'string', description: "The student's sentence with the fewest changes needed to make it correct (spelling included). Same as original if already correct."},
+        uses_target: {type: 'boolean', description: 'True if the sentence uses the target grammar point (correctly or not).'},
+        mark: {type: 'string', enum: MARK, description: 'Mark for this sentence, same scale as overall.'},
+        comment: {type: 'string', description: 'In simple Japanese, max ~60 characters: the key point about this sentence. If there is a mistake, say what was wrong and why, focusing on the target grammar point first.'},
+        better: {type: 'string', description: 'A more natural or more advanced English version using the target grammar point, or empty string if the corrected sentence is already natural.'}}}},
+    review: {type: 'string', description: 'In simple Japanese, max ~60 characters: the one thing to review about this grammar point, or empty string if nothing.'},
+    next: {type: 'string', description: 'In Japanese: one short idea for the next sentence the student could write to practice this grammar point (a topic or a Japanese sentence to express), max ~40 characters.'}
+  }
+};
+const WSYS = [
+  'You are a kind, careful English teacher for a Japanese high school student who is studying one grammar point at a time.',
+  'The student wrote their own English sentences to practice the target grammar point. Grade how well they understand and use that grammar point.',
+  'Read each sentence carefully and understand what the student wants to say. If the student wrote what they wanted to say in Japanese, use it to judge the meaning.',
+  'Check the target grammar point first (form, word order, tense, choice of words that the point is about), then other grammar and spelling.',
+  'In corrected, keep the student\'s own words and ideas and change as little as possible. A sentence that is correct but does not use the target grammar point gets ×, and say in comment how to use the point.',
+  'Ignore capitalization at the start and a missing final period. Do not penalize simple vocabulary.',
+  'Be brief and encouraging. Write every explanation in simple, kind Japanese.'
+].join('\n');
+async function callAPI(body) {
+  const key = getKey();
+  if (!key) throw new Error('APIキーが入っていません。');
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true'},
+    body: JSON.stringify(Object.assign({model: MODEL, thinking: {type: 'between_tools'}}, body))
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const m = (j.error && j.error.message) || ('HTTP ' + res.status);
+    if (res.status === 401) throw new Error('APIキーが正しくないか、期限切れです。');
+    if (/credit balance/i.test(m)) throw new Error('クレジット残高が足りません。');
+    if (res.status === 429 || res.status === 529) throw new Error('混み合っています。少し待ってからもう一度押してください。');
+    throw new Error(m);
+  }
+  if (j.stop_reason === 'refusal') throw new Error('この内容には答えられませんでした。');
+  return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+}
+function unitInfo(p) {
+  const L = LES[p.name];
+  let s = `Target grammar point: ${p.name}\nKey point (Japanese): ${p.tip}\n`;
+  if (L) {
+    s += `Summary (Japanese): ${L.sum}\n`;
+    for (const t of L.tables) s += t.h + ': ' + t.r.map(r => r[0] + ' = ' + r[1]).join(' / ') + '\n';
+    s += 'Usages: ' + L.uses.map(u => u.h).join(' / ') + '\n';
+  }
+  return s;
+}
+async function gradeWrite(p, text, ja) {
+  const t = await callAPI({max_tokens: 1800, output_config: {format: {type: 'json_schema', schema: WSCHEMA}}, system: WSYS,
+    messages: [{role: 'user', content: unitInfo(p) + `\nWhat the student wanted to say (Japanese, optional): ${ja || '(not given)'}\n\nThe student's English:\n${text}`}]});
+  let o;
+  try { o = JSON.parse(t); } catch { throw new Error('結果を読み取れませんでした。もう一度押してください。'); }
+  if (!MARK.includes(o.overall)) o.overall = '△';
+  o.sentences = Array.isArray(o.sentences) ? o.sentences : [];
+  return o;
+}
+// 書いた文 → 直した文 を単語ごとに比べて色をつける
+function diff(a, b) {
+  const tok = t => t.replace(/([.,!?;:])(?=[A-Za-z])/g, '$1 ').split(/\s+/).filter(Boolean);
+  const x = tok(a), y = tok(b), nz = t => t.toLowerCase().replace(/[.,!?;:"]+$/, ''), eq = (i, j) => nz(x[i]) === nz(y[j]);
+  const n = x.length, m = y.length, D = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) D[i][j] = eq(i, j) ? D[i + 1][j + 1] + 1 : Math.max(D[i + 1][j], D[i][j + 1]);
+  const r = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && eq(i, j)) { r.push(esc(y[j])); i++; j++; }
+    else if (i < n && (j >= m || D[i + 1][j] >= D[i][j + 1])) { r.push('<del>' + esc(x[i]) + '</del>'); i++; }
+    else { r.push('<ins>' + esc(y[j]) + '</ins>'); j++; }
+  }
+  return r.join(' ');
+}
+const TOPICS = ['自分の学校', '家族', '週末にしたこと', '好きな食べ物', '将来の夢', '部活動', '最近うれしかったこと', '旅行', '友だち', '天気', '好きな音楽・映画', '朝の過ごし方'];
+let W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: ''};
+function writeHTML() {
+  const p = cur, past = (S.wr && S.wr[p.name]) || [];
+  let h = `<div class="grstep">④ 自分で書く(AI採点)</div>
+    <p class="grlead">「${esc(p.name)}」を使って、自分の言葉で英文を1〜3文書こう。AIが文法を正しく使えているかを ◎○△× で採点し、直し方を教えてくれます。</p>
+    <p class="grtopic">お題の例:<b>${esc(W.topic || TOPICS[0])}</b><button id="grTopic">別のお題</button></p>
+    <textarea id="grWt" lang="en" rows="4" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英文を書こう(1行に1文)" aria-label="英文"${W.busy ? ' disabled' : ''}>${esc(W.text)}</textarea>
+    <input id="grWj" placeholder="言いたかったこと(日本語・書かなくてもOK)" aria-label="言いたかったこと(日本語)" value="${esc(W.ja)}"${W.busy ? ' disabled' : ''}>
+    <button class="pri grstart" id="grWgo"${W.busy ? ' disabled' : ''}>${W.busy ? 'AIが採点しています…' : 'AIに採点してもらう'}</button>`;
+  if (W.err) h += `<div class="waerr">${esc(W.err)}</div>`;
+  if (W.showKey || (W.err && !getKey())) h += `<div class="cokey"><b>採点に使う Claude の APIキー</b>
+    <input id="grKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(getKey())}">
+    <div class="row"><button class="pri" id="grKeySave">保存</button></div>
+    <p>翻訳・英会話・和英と共通のキーです。この画面で API を使うのは「AIに採点してもらう」を押したときだけです(1回 約1〜2円)。</p></div>`;
+  const r = W.res;
+  if (r) {
+    h += `<div class="grwres"><div class="grwov m${MARK.indexOf(r.overall)}"><b>${esc(r.overall)}</b><span>${esc(MARKN[r.overall] || '')}</span></div>
+      <p class="grwsum">${esc(r.summary)}</p>
+      ${r.sentences.map(x => { const same = (x.corrected || '').trim() === (x.original || '').trim(); return `<div class="grws">
+        <div class="grwsh"><b class="m${MARK.indexOf(x.mark)}">${esc(x.mark)}</b>${x.uses_target ? '' : '<small>この文法が入っていません</small>'}</div>
+        ${same ? `<p class="grwen" lang="en">${esc(x.original)} <span class="gok">✓</span></p>` : `<p class="grwen wadiff" lang="en">${diff(x.original || '', x.corrected || '')}<button class="wasay sm" data-say="${esc(x.corrected)}" aria-label="読み上げ">${SPK}</button></p>`}
+        <p class="grwc">${esc(x.comment)}</p>
+        ${x.better ? `<p class="grwb"><span>もっと自然に</span><span lang="en">${esc(x.better)}</span><button class="wasay sm" data-say="${esc(x.better)}" aria-label="読み上げ">${SPK}</button></p>` : ''}
+      </div>`; }).join('')}
+      ${r.review ? `<p class="grtipbox">📌 復習ポイント:${esc(r.review)}</p>` : ''}
+      ${r.next ? `<p class="grwnext">次のチャレンジ:${esc(r.next)}</p>` : ''}
+      <div class="gract"><button id="grWfix">直して書き直す</button><button class="hot" id="grWnew">新しく書く</button></div></div>`;
+  }
+  if (past.length) h += `<div class="grsec">これまでの答案</div>` + past.map((x, k) => `<button class="grwold" data-k="${k}"><b class="m${MARK.indexOf(x.m)}">${esc(x.m)}</b><span lang="en">${esc(x.t)}</span></button>`).join('');
+  return h;
+}
+function redrawW() { const b = $('grWr'); if (!b) return; b.innerHTML = writeHTML(); bindW(); }
+function bindW() {
+  const b = $('grWr'); if (!b) return;
+  b.querySelectorAll('[data-say]').forEach(x => x.onclick = () => say(x.dataset.say));
+  if ($('grWt')) $('grWt').oninput = () => { W.text = $('grWt').value; };
+  if ($('grWj')) $('grWj').oninput = () => { W.ja = $('grWj').value; };
+  if ($('grTopic')) $('grTopic').onclick = () => { const o = TOPICS.filter(t => t !== W.topic); W.topic = o[Math.random() * o.length | 0]; redrawW(); };
+  if ($('grWgo')) $('grWgo').onclick = goWrite;
+  if ($('grWfix')) $('grWfix').onclick = () => { W.text = W.res.sentences.map(x => x.original).join('\n'); W.res = null; redrawW(); $('grWt').focus(); };
+  if ($('grWnew')) $('grWnew').onclick = () => { W.text = ''; W.ja = ''; W.res = null; redrawW(); $('grWt').focus(); };
+  if ($('grKeySave')) $('grKeySave').onclick = () => { const k = $('grKey').value.trim(); if (!k) return; setKey(k); W.showKey = false; W.err = ''; redrawW(); };
+  if ($('grKey')) $('grKey').oninput = () => { const k = $('grKey').value.trim(); if (k.startsWith('sk-ant-')) setKey(k); };
+  b.querySelectorAll('.grwold').forEach(x => x.onclick = () => { const r = S.wr[cur.name][Number(x.dataset.k)]; if (r && r.r) { W.res = r.r; W.text = r.t; redrawW(); } });
+}
+async function goWrite() {
+  if (W.busy) return;
+  const text = W.text.trim();
+  if (!text) { W.err = '英文を書いてから押してください。'; redrawW(); return; }
+  if (!/[A-Za-z]/.test(text)) { W.err = '英語で書いてください。'; redrawW(); return; }
+  if (!getKey()) { W.err = 'AIの採点にはAPIキーが必要です。下に入れてください。'; W.showKey = true; redrawW(); return; }
+  const p = cur;
+  W.busy = true; W.err = ''; redrawW();
+  try {
+    const r = await gradeWrite(p, text.slice(0, 800), W.ja.trim().slice(0, 300));
+    try { CAL.bump('s'); } catch {}
+    S.wr = S.wr || {};
+    S.wr[p.name] = [{t: text.replace(/\s*\n\s*/g, ' / ').slice(0, 200), m: r.overall, r}, ...(S.wr[p.name] || [])].slice(0, 5);
+    save();
+    if (cur === p) { W.res = r; se(r.overall === '◎' || r.overall === '○' ? 'ok' : 'ng'); }
+  } catch (e) { W.err = e.message || String(e); }
+  W.busy = false;
+  if (cur === p) { redrawW(); const x = $('grWr'); if (x && W.res) x.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+}
+
 function bind(ps, i) {
   const o = out();
   o.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
@@ -254,7 +406,7 @@ function bind(ps, i) {
     if (w) w.focus(cur.lv === 0 ? '0' : 'g', cur.name);
     if (window.showTab) showTab(b.dataset.go);
   });
-  bindT(); bindQ();
+  bindT(); bindQ(); bindW();
 }
 $('grStat').onclick = () => { if (view !== 'list') list(); };
 list();
