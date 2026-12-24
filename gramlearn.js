@@ -94,7 +94,7 @@ function lessonHTML(p) {
 function open(name, keep) {
   const p = byPt.get(name); if (!p) return list();
   view = 'pt'; cur = p; S.last = name; save();
-  if (!keep) { showJa = false; Z = null; T = null; E = {text: '', res: null, show: false}; W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: TOPICS[Math.random() * TOPICS.length | 0]}; }
+  if (!keep) { showJa = false; Z = null; T = null; E = {text: '', res: null, show: false, busy: false, err: '', key: false}; W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: TOPICS[Math.random() * TOPICS.length | 0]}; }
   const lvN = p.lv === 0 ? '習得' : '文法';
   const ps = PT.filter(x => x.lv === p.lv), i = ps.indexOf(p), sc = score(name), L = LES[name];
   let h = `<div class="grtop"><button class="back" id="grBack">← 一覧</button><span>${lvN} ${i + 1}/${ps.length}</span></div>
@@ -429,19 +429,66 @@ function gradeExplain(name, text) {
   else msg.unshift('「書けていないポイント」を解説で確認して、もう一度書いてみよう。');
   return {m: MARK[m], got, n: k.length, k, st, msg};
 }
-let E = {text: '', res: null, show: false};
+// AIで日本語の説明を採点(安いモデル Haiku・1回 約0.1円)
+const EMODEL = 'claude-haiku-5-5';
+const ESCHEMA = {
+  type: 'object', additionalProperties: false, required: ['mark', 'summary', 'points', 'wrong', 'example', 'better'],
+  properties: {
+    mark: {type: 'string', enum: MARK, description: '◎ explains the key ideas correctly with a good example, ○ mostly right but missing something, △ partly right or some misunderstanding, × wrong or almost nothing explained.'},
+    summary: {type: 'string', description: 'Simple Japanese, max ~70 characters: overall feedback, start with what is good.'},
+    points: {type: 'array', description: 'One entry per checklist item, in the same order.', items: {type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: {
+      ok: {type: 'boolean', description: 'True if the student explained this idea, in any wording (paraphrases count).'},
+      comment: {type: 'string', description: 'Simple Japanese, max ~40 characters. If ok, empty string. If not ok, a short hint about what to add (you may state the idea).'}}}},
+    wrong: {type: 'array', description: 'Statements in the student text that are factually wrong about the grammar (not style). Empty if none.', items: {type: 'object', additionalProperties: false, required: ['quote', 'fix'], properties: {
+      quote: {type: 'string', description: 'The wrong part, quoted from the student text.'},
+      fix: {type: 'string', description: 'Simple Japanese: what is correct and why, max ~60 characters.'}}}},
+    example: {type: 'string', description: 'Simple Japanese, max ~60 characters: comment on the English example sentences the student wrote (are they correct, do they show the grammar point; give the corrected sentence if wrong). If none, suggest adding one with a short example.'},
+    better: {type: 'string', description: "The student's explanation rewritten in natural, correct Japanese, keeping their wording and structure (〜とは〜。だから例えば〜) and adding the missing key ideas. Max ~200 characters."}
+  }
+};
+async function gradeExplainAI(name, text) {
+  const L = LES[name], R = L.rub;
+  const info = `Grammar point: ${name}\nLesson summary (Japanese): ${L.sum}\nLesson intro (Japanese): ${L.intro.join('')}\nChecklist of key ideas (Japanese):\n` + R.k.map((x, i) => `${i + 1}. ${x[0]}`).join('\n');
+  const t = await callAPI({model: EMODEL, thinking: {type: 'disabled'}, max_tokens: 1200,
+    output_config: {format: {type: 'json_schema', schema: ESCHEMA}},
+    system: 'You are a kind English grammar teacher for a Japanese high school student. The student explains a grammar point in their own Japanese words. Read for meaning: accept any wording that shows the idea. Check each checklist item, point out factual mistakes, and check English examples. Be brief and encouraging. Write all feedback in simple Japanese.',
+    messages: [{role: 'user', content: info + '\n\nStudent explanation:\n' + text}]});
+  let o; try { o = JSON.parse(t); } catch { throw new Error('結果を読み取れませんでした。もう一度押してください。'); }
+  if (!MARK.includes(o.mark)) o.mark = '△';
+  const pts = Array.isArray(o.points) ? o.points : [];
+  return {ai: true, m: o.mark, summary: o.summary || '', k: R.k.map((x, i) => ({label: x[0], ok: !!(pts[i] && pts[i].ok), c: (pts[i] && pts[i].comment) || ''})),
+    wrong: Array.isArray(o.wrong) ? o.wrong : [], example: o.example || '', better: o.better || ''};
+}
+let E = {text: '', res: null, show: false, busy: false, err: '', key: false};
 function exHTML() {
   const p = cur, L = LES[p.name];
   if (!L || !L.rub) return '';
   const past = (S.ex && S.ex[p.name]) || [];
-  let h = `<div class="grstep">④ 日本語で説明してみる(自動採点・無料)</div>
-    <p class="grlead">「${esc(p.name)}」を、何も見ずに自分の言葉で説明しよう。<br>型の例:<b>〜とは〜で、〜である。だから例えば〜のときは〜、〜となる。</b><br>英語の例文も入れると◎がとりやすくなります。この端末の中で採点するので API は使いません。</p>
+  let h = `<div class="grstep">④ 日本語で説明してみる</div>
+    <p class="grlead">「${esc(p.name)}」を、何も見ずに自分の言葉で説明しよう。<br>型の例:<b>〜とは〜で、〜である。だから例えば〜のときは〜、〜となる。</b><br>英語の例文も入れると◎がとりやすくなります。</p>
     <textarea id="grEt" rows="6" placeholder="例)${esc(p.name.replace(/\(.*$/, ''))}とは…" aria-label="日本語の説明">${esc(E.text)}</textarea>
     <div class="grecount" id="grEc">${E.text.length}字</div>
-    <button class="pri grstart" id="grEgo">採点する</button>`;
+    <button class="pri grstart" id="grEai"${E.busy ? ' disabled' : ''}>${E.busy ? 'AIが読んでいます…' : 'AIに採点してもらう(1回 約0.1円)'}</button>
+    <button class="grfree" id="grEgo"${E.busy ? ' disabled' : ''}>無料で採点(キーワードで判定)</button>`;
+  if (E.err) h += `<div class="waerr">${esc(E.err)}</div>`;
+  if (E.key) h += `<div class="cokey"><b>採点に使う Claude の APIキー</b>
+    <input id="grEKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(getKey())}">
+    <div class="row"><button class="pri" id="grEKeySave">保存</button></div>
+    <p>翻訳・英会話・和英と共通のキーです。いちばん安いモデル(Haiku)を使います。</p></div>`;
   const r = E.res;
-  if (r) {
-    h += `<div class="grwres"><div class="grwov m${MARK.indexOf(r.m)}"><b>${esc(r.m)}</b><span>大事なポイント ${r.got} / ${r.n}</span></div>
+  if (r && r.ai) {
+    const got = r.k.filter(x => x.ok).length;
+    h += `<div class="grwres"><div class="grwov m${MARK.indexOf(r.m)}"><b>${esc(r.m)}</b><span>大事なポイント ${got} / ${r.k.length}<small class="graitag">AI採点</small></span></div>
+      <p class="grwsum">${esc(r.summary)}</p>
+      <div class="grsec">大事なポイント</div>
+      <ul class="grek">${r.k.map((x, i) => x.ok ? `<li class="gok">✓ ${esc(x.label)}</li>` : `<li class="grekng"><button data-ek="${i}">${E.show ? '・ ' + esc(x.label) : '・ まだ書けていないポイント(タップで見る)'}</button>${E.show && x.c ? `<small>${esc(x.c)}</small>` : ''}</li>`).join('')}</ul>
+      ${r.wrong.length ? `<div class="grsec">まちがっているところ</div><ul class="grek">${r.wrong.map(w => `<li><span class="grwq">「${esc(w.quote)}」</span><small>→ ${esc(w.fix)}</small></li>`).join('')}</ul>` : ''}
+      ${r.example ? `<div class="grsec">英語の例文</div><p class="grwc">${esc(r.example)}</p>` : ''}
+      ${r.better ? `<details class="grmodel" open><summary>あなたの説明をよくすると</summary><p>${esc(r.better)}</p></details>` : ''}
+      <details class="grmodel"><summary>お手本の説明を見る</summary><p>${esc(L.intro.join(''))}<br>${esc(L.sum)}<br>例えば <span lang="en">${esc(L.uses[0].ex[0][0])}</span>(${esc(L.uses[0].ex[0][1])})</p></details>
+      <div class="gract"><button id="grEfix">書き足す</button><button class="hot" id="grEnew">最初から書く</button></div></div>`;
+  } else if (r) {
+    h += `<div class="grwres"><div class="grwov m${MARK.indexOf(r.m)}"><b>${esc(r.m)}</b><span>大事なポイント ${r.got} / ${r.n}<small class="graitag">キーワード判定</small></span></div>
       <p class="grwsum">${r.msg.map(esc).join('<br>')}</p>
       <div class="grsec">大事なポイント</div>
       <ul class="grek">${r.k.map((x, i) => x.ok ? `<li class="gok">✓ ${esc(x.label)}</li>` : `<li class="grekng"><button data-ek="${i}">${E.show ? '・ ' + esc(x.label) : '・ まだ書けていないポイント(タップで見る)'}</button></li>`).join('')}</ul>
@@ -453,6 +500,22 @@ function exHTML() {
   if (past.length) h += `<div class="grsec">これまでの説明</div>` + past.map((x, k) => `<button class="grwold" data-ek2="${k}"><b class="m${MARK.indexOf(x.m)}">${esc(x.m)}</b><span>${esc(x.t.slice(0, 60))}${x.t.length > 60 ? '…' : ''}</span></button>`).join('');
   return h;
 }
+async function goExplainAI() {
+  if (E.busy) return;
+  const t = E.text.trim(), p = cur;
+  if (!t) { $('grEt').focus(); return; }
+  if (!getKey()) { E.err = 'AIの採点にはAPIキーが必要です。下に入れてください。'; E.key = true; redrawE(); return; }
+  E.busy = true; E.err = ''; redrawE();
+  try {
+    const r = await gradeExplainAI(p.name, t.slice(0, 1500));
+    S.ex = S.ex || {};
+    S.ex[p.name] = [{t, m: r.m, r}, ...(S.ex[p.name] || []).filter(x => x.t !== t)].slice(0, 5);
+    save(); bump();
+    if (cur === p) { E.res = r; E.show = false; se(r.m === '◎' || r.m === '○' ? 'ok' : 'ng'); }
+  } catch (e) { E.err = e.message || String(e); }
+  E.busy = false;
+  if (cur === p) { redrawE(); const x = document.querySelector('#grEx .grwres'); if (x) x.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+}
 function redrawE() { const b = $('grEx'); if (!b) return; b.innerHTML = exHTML(); bindE(); }
 function bindE() {
   const b = $('grEx'); if (!b) return;
@@ -463,14 +526,16 @@ function bindE() {
     const r = gradeExplain(cur.name, t); if (!r) return;
     E.res = r; E.show = false;
     S.ex = S.ex || {};
-    S.ex[cur.name] = [{t, m: r.m}, ...(S.ex[cur.name] || []).filter(x => x.t !== t)].slice(0, 5);
+    if (!(S.ex[cur.name] || []).some(x => x.t === t && x.r)) S.ex[cur.name] = [{t, m: r.m}, ...(S.ex[cur.name] || []).filter(x => x.t !== t)].slice(0, 5);
     save(); bump(); se(r.m === '◎' || r.m === '○' ? 'ok' : 'ng');
     redrawE(); const x = b.querySelector('.grwres'); if (x) x.scrollIntoView({block: 'start', behavior: 'smooth'});
   };
   b.querySelectorAll('[data-ek]').forEach(x => x.onclick = () => { E.show = true; redrawE(); });
   if ($('grEfix')) $('grEfix').onclick = () => { E.res = null; redrawE(); const t = $('grEt'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
-  if ($('grEnew')) $('grEnew').onclick = () => { E = {text: '', res: null, show: false}; redrawE(); $('grEt').focus(); };
-  b.querySelectorAll('[data-ek2]').forEach(x => x.onclick = () => { const o = S.ex[cur.name][Number(x.dataset.ek2)]; if (o) { E.text = o.t; E.res = gradeExplain(cur.name, o.t); E.show = false; redrawE(); } });
+  if ($('grEnew')) $('grEnew').onclick = () => { E = {text: '', res: null, show: false, busy: false, err: '', key: false}; redrawE(); $('grEt').focus(); };
+  b.querySelectorAll('[data-ek2]').forEach(x => x.onclick = () => { const o = S.ex[cur.name][Number(x.dataset.ek2)]; if (o) { E.text = o.t; E.res = o.r || gradeExplain(cur.name, o.t); E.show = false; redrawE(); } });
+  if ($('grEai')) $('grEai').onclick = goExplainAI;
+  if ($('grEKeySave')) $('grEKeySave').onclick = () => { const k = $('grEKey').value.trim(); if (!k) return; setKey(k); E.key = false; E.err = ''; redrawE(); };
 }
 
 function bind(ps, i) {
