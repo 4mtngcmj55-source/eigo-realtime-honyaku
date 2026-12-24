@@ -55,13 +55,13 @@ const score = name => { const t = S.t[name]; return t ? t.split('/').map(Number)
 function list() {
   view = 'list'; cur = null; Z = null; T = null; stat();
   const next = PT.find(p => !S.d[p.name]);
-  let h = `<p class="grlead">1つの項目は「解説 → 確認テスト → 並べかえ → 自分で書く(AI採点) → 和英・日訳」の順に進みます。確認テストで${PASS * 100}%以上とれたら「わかった ✓」になります。</p>
+  let h = `<p class="grlead">1つの項目は「解説 → 確認テスト → 並べかえ → 日本語で説明 → 英文を書く(AI採点) → 和英・日訳」の順に進みます。確認テストで${PASS * 100}%以上とれたら「わかった ✓」になります。</p>
     <div class="grtopact">${next ? `<button class="pri" id="grGoNext">${S.last && byPt.has(S.last) && !S.d[S.last] ? '続きから' : '次の項目へ'}：${esc((S.last && byPt.has(S.last) && !S.d[S.last] ? S.last : next.name).replace(/\(.*$/, ''))}</button>` : '<p class="grres gok">全項目「わかった」になりました 🎉</p>'}
     ${S.w.length ? `<button class="hot" id="grRev">まちがえた問題を復習(${S.w.length}問)</button>` : ''}</div>`;
   for (const [lv, t, sub] of GROUPS) {
     const ps = PT.filter(p => p.lv === lv), n = ps.filter(p => S.d[p.name]).length;
     h += `<div class="grgh"><b>${t}</b><small>${sub}</small><span>${n}/${ps.length}</span></div><div class="grlist">`;
-    h += ps.map((p, i) => { const sc = score(p.name); return `<button class="gritem${S.d[p.name] ? ' gok' : ''}${S.last === p.name ? ' last' : ''}" data-p="${esc(p.name)}"><em>${i + 1}</em><span>${esc(p.name)}</span>${sc ? `<small>${sc[0]}/${sc[1]}</small>` : ''}${S.wr && S.wr[p.name] && S.wr[p.name][0] ? `<small class="m${MARK.indexOf(S.wr[p.name][0].m)}">✍${S.wr[p.name][0].m}</small>` : ''}<i>${S.d[p.name] ? '✓' : '›'}</i></button>`; }).join('');
+    h += ps.map((p, i) => { const sc = score(p.name); return `<button class="gritem${S.d[p.name] ? ' gok' : ''}${S.last === p.name ? ' last' : ''}" data-p="${esc(p.name)}"><em>${i + 1}</em><span>${esc(p.name)}</span>${sc ? `<small>${sc[0]}/${sc[1]}</small>` : ''}${S.ex && S.ex[p.name] && S.ex[p.name][0] ? `<small class="m${MARK.indexOf(S.ex[p.name][0].m)}">📝${S.ex[p.name][0].m}</small>` : ''}${S.wr && S.wr[p.name] && S.wr[p.name][0] ? `<small class="m${MARK.indexOf(S.wr[p.name][0].m)}">✍${S.wr[p.name][0].m}</small>` : ''}<i>${S.d[p.name] ? '✓' : '›'}</i></button>`; }).join('');
     h += '</div>';
   }
   out().innerHTML = h;
@@ -94,18 +94,19 @@ function lessonHTML(p) {
 function open(name, keep) {
   const p = byPt.get(name); if (!p) return list();
   view = 'pt'; cur = p; S.last = name; save();
-  if (!keep) { showJa = false; Z = null; T = null; W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: TOPICS[Math.random() * TOPICS.length | 0]}; }
+  if (!keep) { showJa = false; Z = null; T = null; E = {text: '', res: null, show: false}; W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: TOPICS[Math.random() * TOPICS.length | 0]}; }
   const lvN = p.lv === 0 ? '習得' : '文法';
   const ps = PT.filter(x => x.lv === p.lv), i = ps.indexOf(p), sc = score(name), L = LES[name];
   let h = `<div class="grtop"><button class="back" id="grBack">← 一覧</button><span>${lvN} ${i + 1}/${ps.length}</span></div>
   <div class="grhead"><h2>${esc(p.name)}</h2>
-    <div class="grsteps"><a href="#grS1">① 解説</a>${L ? '<a href="#grT">② 確認テスト</a>' : ''}<a href="#grQz">③ 並べかえ</a><a href="#grWr">④ 自分で書く</a><a href="#grW">⑤ 和英・日訳</a></div>
+    <div class="grsteps"><a href="#grS1">① 解説</a>${L ? '<a href="#grT">② 確認テスト</a>' : ''}<a href="#grQz">③ 並べかえ</a>${L ? '<a href="#grEx">④ 日本語で説明</a>' : ''}<a href="#grWr">⑤ 英文を書く</a><a href="#grW">⑥ 和英・日訳</a></div>
     <p class="grstat2">${S.d[name] ? '<b class="gok">✓ わかった</b>' : ''}${sc ? `確認テスト最高 ${sc[0]}/${sc[1]}` : 'まだテストしていません'}</p></div>
   ${lessonHTML(p)}
   ${L ? `<div class="grcard" id="grT">${testHTML()}</div>` : ''}
   <div class="grcard" id="grQz">${quiz()}</div>
+  ${L ? `<div class="grcard" id="grEx">${exHTML()}</div>` : ''}
   <div class="grcard" id="grWr">${writeHTML()}</div>
-  <div class="grcard" id="grW"><div class="grstep">⑤ 和英・日訳で練習(アウトプット)</div>
+  <div class="grcard" id="grW"><div class="grstep">⑥ 和英・日訳で練習(アウトプット)</div>
     <p class="grlead">この項目の文を、和英・日訳で自分で書いてみよう。APIキーがあればAIが新しい問題を作ります。</p>
     <div class="gract"><button data-go="vWa">和英で練習</button><button data-go="vJa">日訳で練習</button></div>
     <button class="grdone${S.d[name] ? ' on' : ''}" id="grDone">${S.d[name] ? '✓ わかった' : 'わかった！にする'}</button>
@@ -329,7 +330,7 @@ const TOPICS = ['自分の学校', '家族', '週末にしたこと', '好きな
 let W = {text: '', ja: '', busy: false, err: '', res: null, showKey: false, topic: ''};
 function writeHTML() {
   const p = cur, past = (S.wr && S.wr[p.name]) || [];
-  let h = `<div class="grstep">④ 自分で書く(AI採点)</div>
+  let h = `<div class="grstep">⑤ 英文を書く(AI採点)</div>
     <p class="grlead">「${esc(p.name)}」を使って、自分の言葉で英文を1〜3文書こう。AIが文法を正しく使えているかを ◎○△× で採点し、直し方を教えてくれます。</p>
     <p class="grtopic">お題の例:<b>${esc(W.topic || TOPICS[0])}</b><button id="grTopic">別のお題</button></p>
     <textarea id="grWt" lang="en" rows="4" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="英文を書こう(1行に1文)" aria-label="英文"${W.busy ? ' disabled' : ''}>${esc(W.text)}</textarea>
@@ -391,6 +392,87 @@ async function goWrite() {
   if (cur === p) { redrawW(); const x = $('grWr'); if (x && W.res) x.scrollIntoView({block: 'start', behavior: 'smooth'}); }
 }
 
+// ---------- 日本語で文法を説明する(この端末だけで採点・APIなし) ----------
+const nrm = t => t.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[〜~～]/g, '~').replace(/[’‘]/g, "'");
+const isAsc = k => /^[\x20-\x7e]+$/.test(k);
+function hasKw(raw, kw) {
+  const tA = nrm(raw), tJ = tA.replace(/\s+/g, '');
+  return kw.split('&').every(p => {
+    p = nrm(p.trim());
+    if (!p) return true;
+    if (isAsc(p)) return new RegExp('(?<![a-z])' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*') + '(?![a-z])').test(tA);
+    return tJ.includes(p.replace(/\s+/g, ''));
+  });
+}
+const engParts = t => (t.replace(/[’‘]/g, "'").match(/[A-Za-z][A-Za-z0-9'’,\- ]*[A-Za-z0-9.!?]/g) || []).filter(s => s.trim().split(/\s+/).length >= 3);
+function gradeExplain(name, text) {
+  const R = LES[name] && LES[name].rub; if (!R) return null;
+  const k = R.k.map(([label, kws]) => ({label, ok: kws.some(w => hasKw(text, w))}));
+  const got = k.filter(x => x.ok).length, ratio = got / k.length;
+  const jp = text.replace(/[A-Za-z0-9'’,.!?\-\s]/g, '');
+  const eng = engParts(text), re = new RegExp(R.ex[0], 'i');
+  const st = [
+    {label: '何なのかを説明している(「〜とは」「〜のこと」「〜を表す」など)', ok: /とは|というのは|って(いう)?のは|のこと|を表|をあらわ|である|意味|使う|つかう|言い方|形/.test(text)},
+    {label: '理由やつながりを書いている(「だから」「なので」「〜ため」など)', ok: /だから|なので|ので|ため|そのため|つまり|したがって|から、|から,|理由/.test(text)},
+    {label: '具体例を出している(「例えば」や英語の例)', ok: /例えば|たとえば|例:|例:|例\)|例）|例として|example/i.test(text) || eng.length > 0},
+    {label: '英語の例文でこの文法の形を使えている', ok: eng.some(s => re.test(s)), hint: R.ex[1]}
+  ];
+  const sOk = st.filter(x => x.ok).length;
+  let m = ratio >= .8 && sOk >= 3 ? 0 : ratio >= .6 && sOk >= 2 ? 1 : ratio >= .3 ? 2 : 3;
+  const short = jp.length < 30;
+  if (short && m < 2) m = 2;
+  const msg = [];
+  if (short) msg.push('もう少しくわしく書いてみよう(30字以上が目安)。');
+  if (!st[3].ok) msg.push(eng.length ? '英文の例はあるけど、この文法の形が見つかりませんでした。形をもう一度確認しよう。' : '英語の例文(3語以上)を入れると、説明がぐっと分かりやすくなります。');
+  if (m === 0) msg.unshift('大事なポイントをしっかり自分の言葉で説明できています!');
+  else if (m === 1) msg.unshift('よく書けています。書けていないポイントを足すと完ぺき。');
+  else msg.unshift('「書けていないポイント」を解説で確認して、もう一度書いてみよう。');
+  return {m: MARK[m], got, n: k.length, k, st, msg};
+}
+let E = {text: '', res: null, show: false};
+function exHTML() {
+  const p = cur, L = LES[p.name];
+  if (!L || !L.rub) return '';
+  const past = (S.ex && S.ex[p.name]) || [];
+  let h = `<div class="grstep">④ 日本語で説明してみる(自動採点・無料)</div>
+    <p class="grlead">「${esc(p.name)}」を、何も見ずに自分の言葉で説明しよう。<br>型の例:<b>〜とは〜で、〜である。だから例えば〜のときは〜、〜となる。</b><br>英語の例文も入れると◎がとりやすくなります。この端末の中で採点するので API は使いません。</p>
+    <textarea id="grEt" rows="6" placeholder="例)${esc(p.name.replace(/\(.*$/, ''))}とは…" aria-label="日本語の説明">${esc(E.text)}</textarea>
+    <div class="grecount" id="grEc">${E.text.length}字</div>
+    <button class="pri grstart" id="grEgo">採点する</button>`;
+  const r = E.res;
+  if (r) {
+    h += `<div class="grwres"><div class="grwov m${MARK.indexOf(r.m)}"><b>${esc(r.m)}</b><span>大事なポイント ${r.got} / ${r.n}</span></div>
+      <p class="grwsum">${r.msg.map(esc).join('<br>')}</p>
+      <div class="grsec">大事なポイント</div>
+      <ul class="grek">${r.k.map((x, i) => x.ok ? `<li class="gok">✓ ${esc(x.label)}</li>` : `<li class="grekng"><button data-ek="${i}">${E.show ? '・ ' + esc(x.label) : '・ まだ書けていないポイント(タップで見る)'}</button></li>`).join('')}</ul>
+      <div class="grsec">説明の組み立て</div>
+      <ul class="grek">${r.st.map(x => `<li class="${x.ok ? 'gok' : 'grekng2'}">${x.ok ? '✓' : '・'} ${esc(x.label)}${!x.ok && x.hint ? `<small>(${esc(x.hint)}を書いてみよう)</small>` : ''}</li>`).join('')}</ul>
+      <details class="grmodel"><summary>お手本の説明を見る</summary><p>${esc(L.intro.join(''))}<br>${esc(L.sum)}<br>例えば <span lang="en">${esc(L.uses[0].ex[0][0])}</span>(${esc(L.uses[0].ex[0][1])})</p></details>
+      <div class="gract"><button id="grEfix">書き足す</button><button class="hot" id="grEnew">最初から書く</button></div></div>`;
+  }
+  if (past.length) h += `<div class="grsec">これまでの説明</div>` + past.map((x, k) => `<button class="grwold" data-ek2="${k}"><b class="m${MARK.indexOf(x.m)}">${esc(x.m)}</b><span>${esc(x.t.slice(0, 60))}${x.t.length > 60 ? '…' : ''}</span></button>`).join('');
+  return h;
+}
+function redrawE() { const b = $('grEx'); if (!b) return; b.innerHTML = exHTML(); bindE(); }
+function bindE() {
+  const b = $('grEx'); if (!b) return;
+  if ($('grEt')) $('grEt').oninput = () => { E.text = $('grEt').value; $('grEc').textContent = E.text.length + '字'; };
+  if ($('grEgo')) $('grEgo').onclick = () => {
+    const t = E.text.trim();
+    if (!t) { $('grEt').focus(); return; }
+    const r = gradeExplain(cur.name, t); if (!r) return;
+    E.res = r; E.show = false;
+    S.ex = S.ex || {};
+    S.ex[cur.name] = [{t, m: r.m}, ...(S.ex[cur.name] || []).filter(x => x.t !== t)].slice(0, 5);
+    save(); bump(); se(r.m === '◎' || r.m === '○' ? 'ok' : 'ng');
+    redrawE(); const x = b.querySelector('.grwres'); if (x) x.scrollIntoView({block: 'start', behavior: 'smooth'});
+  };
+  b.querySelectorAll('[data-ek]').forEach(x => x.onclick = () => { E.show = true; redrawE(); });
+  if ($('grEfix')) $('grEfix').onclick = () => { E.res = null; redrawE(); const t = $('grEt'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
+  if ($('grEnew')) $('grEnew').onclick = () => { E = {text: '', res: null, show: false}; redrawE(); $('grEt').focus(); };
+  b.querySelectorAll('[data-ek2]').forEach(x => x.onclick = () => { const o = S.ex[cur.name][Number(x.dataset.ek2)]; if (o) { E.text = o.t; E.res = gradeExplain(cur.name, o.t); E.show = false; redrawE(); } });
+}
+
 function bind(ps, i) {
   const o = out();
   o.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
@@ -406,7 +488,7 @@ function bind(ps, i) {
     if (w) w.focus(cur.lv === 0 ? '0' : 'g', cur.name);
     if (window.showTab) showTab(b.dataset.go);
   });
-  bindT(); bindQ(); bindW();
+  bindT(); bindQ(); bindE(); bindW();
 }
 $('grStat').onclick = () => { if (view !== 'list') list(); };
 list();

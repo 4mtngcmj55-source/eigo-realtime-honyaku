@@ -1,0 +1,381 @@
+// 「日本語で説明する」の採点基準。node gram-src/lesson.js で gramlesson.js に入る
+// @ 項目名
+// + 書けていてほしいこと | キーワード / キーワード / A&B(AとBの両方)
+// = 英語の例文で見る形(正規表現) | その説明
+// キーワードはひらがな・カタカナ・全角半角・大文字小文字を区別しない。英字だけのキーワードは単語として探す
+@ 名詞と冠詞(a / an / the)
++ 名詞は数えられるか・数えられないかを区別する | 数えられ / 数えれ / 可算 / 不可算 / 数える
++ 1つなら a / an、2つ以上なら -s(複数形) | 1つ / ひとつ / 一つ / 単数 / 複数 / -s / s をつけ / sをつけ
++ a と an は次の語の最初の音(母音)で決める | 母音 / an&音 / あいうえお / 発音
++ どれか決まっているもの(話に出たもの・1つしかないもの)には the | 決まっ / 特定 / 2回目 / 二回目 / 1つしかない / ひとつしかない / 共通 / わかっている / 分かっている
+= \b(a|an|the)\s+[a-z]+ | a / an / the を使った例
+@ 代名詞(I / my / me / mine)
++ 名詞の代わりに使い、くり返しをさける語 | 代わり / かわり / 代用 / くり返さ / 繰り返さ / 置き換え / おきかえ / 言い換え
++ 文の中での役割(格)で形が変わる | 主格 / 目的格 / 所有格 / 形が変わ / 変化 / 役割
++ 主語には I・he など、「〜の」は my・his など | 主語&i / 主語&he / 主語&she / my / his / 〜の / のの形
++ 動詞・前置詞の後ろは me・him など目的格 | 目的格 / 目的語 / 前置詞の後 / me / him / them
++ 「〜のもの」は mine・hers など | mine / hers / yours / ours / のもの / 所有代名詞
+= \b(me|him|her|us|them|mine|yours|hers|ours|theirs|my|his|their|its)\b | 代名詞を使った例
+@ 形容詞
++ 名詞のようす・性質を表す語 | 名詞&ようす / 名詞&様子 / 名詞&性質 / 名詞&説明 / 名詞を修飾 / 名詞をくわしく / 名詞を詳しく
++ 名詞の前に置く使い方 | 名詞の前 / 前に置
++ be動詞・look・become などの後ろに置く使い方 | be動詞の後 / be動詞のあと / look / become / 補語 / 後ろに置
++ something などは形容詞を後ろに置く | something / anything / nothing / thing
++ -ing は「させる」、-ed は「させられた気持ち」 | ing&ed / させる / exciting / excited / interesting / interested / bored / surprised
+= \b(a|an|the|is|are|was|were|looks?|feel|became|very)\s+(big|small|happy|sad|new|old|good|bad|kind|tired|beautiful|interesting|exciting|excited|interested|cold|hot|tall|long|nice|busy|easy|difficult|cute|young|[a-z]+(ful|ous|ive|ing|ed|y))\b | 形容詞を使った例
+@ 副詞
++ 動詞・形容詞・文全体をくわしくする語 | 動詞を&くわしく / 動詞を&詳しく / 動詞を修飾 / 動詞&説明 / 形容詞を修飾 / 文全体
++ 形容詞に ly をつけた形が多い | ly
++ 名詞を説明するのは形容詞、動詞を説明するのは副詞(good と well など) | good&well / 形容詞と&ちが / 形容詞と&違 / 区別
++ fast・hard など形が同じものや、hardly のように意味が変わるもの | fast / hard / hardly / late / lately / 同じ形 / 意味が変わ
+= \b[a-z]+ly\b|\b(well|fast|hard|very|really|too|soon|here|there)\b | 副詞を使った例
+@ 頻度の副詞(always / usually / often / sometimes / never)
++ どのくらいの回数・頻度かを表す | 回数 / 頻度 / どのくらい / どれくらい / ひんど
++ always・usually・often・sometimes・never の強さの順 | always / usually / often / sometimes / never / いつも / たいてい / よく / ときどき
++ 一般動詞の前に置く | 一般動詞の前 / 動詞の前
++ be動詞・助動詞の後ろに置く | be動詞の後 / be動詞のあと / 助動詞の後 / 助動詞のあと
+= \b(always|usually|often|sometimes|never)\b | 頻度の副詞を使った例
+@ 前置詞(時の at / on / in)
++ 前置詞は名詞の前に置く語 | 名詞の前 / 前置
++ 時刻など短い一点は at | 時刻 / 時間&at / 点&at / at&時
++ 曜日・日付・特定の日は on | 曜日 / 日付 / 日にち / on&日
++ 月・年・季節など長い期間は in | 月 / 年 / 季節 / in&期間 / 長い
++ this / next / last / every の前には前置詞をつけない | next / last / every / this / つけない
+= \b(at|on|in)\s+([0-9]|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|autumn|winter|the morning|the afternoon|the evening|night|noon)\b | 時の前置詞を使った例
+@ 前置詞(場所の at / on / in / under など)
++ ものと場所の位置関係を表す | 位置 / 場所 / 位置関係
++ at は地点 | 地点 / 点&at / at&場所
++ on は表面にくっついている(上だけではない) | 接触 / くっつ / 表面 / 接して
++ in は中・広い場所 | 中 / 広い / 内側
++ under・near・between A and B など | under / near / between / behind / in front of / 下 / 近く / 間
+= \b(at|on|in|under|near|between|behind|by)\s+(the|my|your|his|her|a|[a-z]+)\b | 場所の前置詞を使った例
+@ 前置詞(with / for / by / about)
++ with は「一緒に」「〜を使って(道具)」 | with&一緒 / with&道具 / with&使って / 一緒に / 道具
++ for は「〜のために」「〜の間(期間)」 | for&ため / for&期間 / for&間 / のために
++ by は「〜で(手段)」「〜までに(期限)」 | by&手段 / by&期限 / までに / 手段 / 期限
++ about は「〜について」「およそ」 | about / について / およそ / 約
++ by(期限)と until(継続)のちがい | until / ずっと / 継続
+= \b(with|for|by|about|until)\s+[a-z0-9]+ | with / for / by / about を使った例
+@ 接続詞(and / but / or / so)
++ 語と語・文と文をつなぐ語 | つなぐ / 繋ぐ / つなげる / 結ぶ
++ and は付け加え、but は反対 | and / but / 付け加 / 反対 / 逆 / しかし / そして
++ or は選択(命令文, or は「さもないと」) | or / 選択 / または / さもないと / どちらか
++ so は結果(前が理由、後ろが結果) | so / 結果 / だから / 理由
+= \b(and|but|or|so)\b | 接続詞を使った例
+@ 文の形(SVC / SVOO / SVOC)
++ 主語・動詞・目的語・補語の並び方で文の型が決まる | 主語 / 目的語 / 補語 / 型 / 文型 / svc / svo / svoo / svoc
++ SVC は S = C(look・become + 形容詞) | s=c / s＝c / イコール / look / become / svc
++ SVOO は「人に物を」(give・show・tell など) | 人に物 / 人に&物を / give / show / tell / svoo / 目的語を2つ / 目的語が2つ
++ SVOC は O = C(make・call・keep) | o=c / o＝c / make / call / keep / svoc
+= \b(looks?|became|become|gave|give|showed|show|told|tell|made|make|call|called|keep|kept)\s+[a-z]+ | 文の形が分かる例
+@ be動詞
++ 「〜です」「〜にいる・ある」を表す | です / いる / ある / イコール / =
++ 主語によって am / is / are を使い分ける | am / is / are / 主語によ / 主語に合わせ
++ 過去は was / were | was / were / 過去
++ 否定は not、疑問文は be動詞を前に出す | not / 否定 / 疑問 / 前に出 / 主語の前
+= \b(am|is|are|was|were)\b | be動詞を使った例
+@ 一般動詞(三単現)
++ 主語が3人称単数で現在のとき動詞に s / es をつける | 3人称 / 三人称 / 3単現 / 三単現 / he&s / she&s / 単数
++ 3人称とは I と you 以外 | i&you以外 / 自分と相手以外 / 以外
++ es・ies・has など特別な形 | es / ies / has / study / goes / watches
++ 否定・疑問は does + 原形(s はつけない) | does / doesn't / 原形
+= \b(he|she|it|[a-z]+)\s+(plays|likes|has|goes|does|watches|studies|lives|works|[a-z]+s)\b | 三単現を使った例
+@ 現在進行形
++ 「(今)〜しているところ」を表す | している / 今 / 進行中 / 途中
++ be動詞 + 〜ing の形 | be動詞&ing / am&ing / is&ing / are&ing
++ ing 形の作り方(e をとる・子音を重ねる) | making / running / swimming / 重ね / eをとる / e をとる
++ know・like など状態の動詞は進行形にしない | 状態 / know / like / want / しない
+= \b(am|is|are|'m|'s|'re)\s+[a-z]+ing\b | 現在進行形の例
+@ 過去形・過去進行形
++ 過去のことは動詞を過去形にする | 過去形 / 過去
++ 規則動詞は -ed、不規則動詞は形を覚える | ed / 規則 / 不規則 / went / saw
++ 否定・疑問は did + 原形 | did / didn't / 原形
++ 過去進行形は was / were + 〜ing で「〜していた」 | was&ing / were&ing / 過去進行形 / していた
+= \b([a-z]+ed|went|saw|bought|took|made|came|ate|was|were|did)\b | 過去形を使った例
+@ 未来(will / be going to)
++ これからのことを表し、後ろは動詞の原形 | 未来 / これから / 原形
++ will は予想・その場で決めたこと | will&予想 / will&その場 / will / だろう / その場
++ be going to は前から決めていた予定・今の様子からの予測 | going to / 予定 / 前から / つもり
++ will と be going to は一緒に使わない | 一緒に使わ / 一緒には使わ / 同時
+= \b(will|won't|going to)\s+[a-z]+ | will / be going to を使った例
+@ 助動詞
++ 動詞の前に置いて気持ち(できる・すべき など)を加える | 動詞の前 / 気持ち / 意味を加 / 意味を足 / 付け加
++ 後ろの動詞は必ず原形 | 原形
++ can・must・should・may などの意味 | can / must / should / may / できる / しなければ / すべき / かもしれない
++ must not は禁止、don't have to は不必要 | must not / don't have to / 禁止 / 必要ない / しなくてよい / しなくていい
++ 助動詞は2つ並べない(will be able to など) | be able to / have to / 2つ並べ / 二つ並べ / 重ね
+= \b(can|must|should|may|might|will|could|would)\s+[a-z]+ | 助動詞を使った例
+@ 命令文・Let's
++ 主語を言わず、動詞の原形で始める | 原形 / 主語を言わ / 主語なし / 主語をつけ / 主語を省
++ 「〜しないで」は Don't + 原形 | don't / しないで / 禁止
++ 形容詞の命令文は Be で始める | be / 形容詞
++ 「〜しよう」は Let's + 原形 | let's / lets / しよう / 誘
+= \b(let's|don't|be|please)\b|^[a-z]+\s | 命令文の例
+@ There is / There are
++ (場所に)〜がある・いるを表す | ある / いる / 存在
++ 後ろの名詞が単数なら is、複数なら are | 単数&is / 複数&are / 単数 / 複数
++ 疑問文は Is there / Are there | is there / are there / 疑問
++ the・my など決まったものには使わない | 決まっ / 特定 / the / my / 使わない
+= \bthere\s+(is|are|was|were)\b | There is / are の例
+@ 不定詞(名詞的)
++ to + 動詞の原形で「〜すること」 | to&原形 / すること
++ 文の中で名詞と同じ働き(目的語・主語・補語) | 名詞 / 目的語 / 主語 / 補語
++ want・hope・decide などの後ろで使う | want / hope / decide / plan / try
++ enjoy・finish の後ろは to ではなく 〜ing | enjoy / finish / ing
++ what to 〜・how to 〜 など疑問詞 + to | how to / what to / where to / 疑問詞
+= \bto\s+[a-z]+ | to + 原形の例
+@ 不定詞(副詞的・形容詞的)
++ 「〜するために」(目的) | ために / 目的
++ 「〜して」(感情の原因) | 感情 / 原因 / うれしい / 嬉しい / happy / glad / sad / surprised
++ 名詞の後ろで「〜するための・〜すべき」(名詞を説明) | 名詞を説明 / 名詞の後 / ための / すべき / something
++ どれも to + 動詞の原形 | to&原形 / to
+= \b[a-z]+\s+to\s+[a-z]+ | 不定詞の例
+@ 動名詞
++ 動詞の ing 形で「〜すること」 | ing&すること / すること / 名詞
++ enjoy・finish・stop・give up の後ろは 〜ing | enjoy / finish / stop / give up / mind
++ 前置詞の後ろの動詞は必ず 〜ing | 前置詞
++ stop・remember は to 〜 と意味が変わる | stop&to / remember / 意味が変わ / 意味がちが / 意味が違
+= \b[a-z]+ing\b | 動名詞の例
+@ 比較(比較級・最上級)
++ 2つを比べる比較級は -er + than | 比較級 / er / than / 2つ / 二つ
++ 3つ以上で一番は the + -est(最上級) | 最上級 / est / 一番 / いちばん / 3つ以上
++ 長い語は more / most | more / most / 長い
++ good → better → best など不規則な変化 | better / best / worse / 不規則
++ 最上級の後ろは in(場所・グループ)/ of(複数) | in&of / of&複数 / in&場所
+= \b([a-z]+er\s+than|more\s+[a-z]+\s+than|the\s+([a-z]+est|most\s+[a-z]+)|better|best)\b | 比較の例
+@ as 〜 as
++ as + 原級 + as で「…と同じくらい〜」 | 同じくらい / 同じ / 同程度
++ as と as の間は原級(-er にしない) | 原級 / erにしない / er にしない / そのまま
++ not as 〜 as は「…ほど〜ない」 | ほど / not as / 否定
++ twice as 〜 as(倍)・as 〜 as possible(できるだけ) | twice / times / 倍 / possible / できるだけ
+= \bas\s+[a-z]+\s+as\b | as 〜 as の例
+@ 受け身
++ 「〜される・〜された」を表す | される / された / 受け身 / 受動
++ be動詞 + 過去分詞の形 | be動詞&過去分詞 / 過去分詞
++ する人は by 〜 で表す(言わなくてもよい) | by
++ 時制は be動詞で表す(was・will be など) | was / will be / be動詞で / 時制
++ by 以外の前置詞(interested in・covered with など) | interested / covered / known / made of / in / with
+= \b(is|are|was|were|be|been)\s+(\w+ed|\w+en|made|built|sold|told|held|seen|done|known|loved|taken)\b | 受け身の例
+@ 現在完了(経験・完了)
++ have / has + 過去分詞 | have&過去分詞 / has&過去分詞 / 過去分詞
++ 過去のことを「今」とつなげて言う | 今 / 現在 / つなげ / 繋げ
++ 経験「〜したことがある」(ever・never・〜 times) | 経験 / したことがある / ever / never / times
++ 完了「もう〜した」(already・just・yet) | 完了 / already / just / yet / もう
++ yesterday・ago など過去をはっきり言う語とは使わない | yesterday / ago / last / 使わない / 使えない
+= \b(have|has|haven't|hasn't)\s+(ever\s+|never\s+|already\s+|just\s+)?(\w+ed|\w+en|been|gone|seen|done|made|had|met|read|heard|lost|found|eaten)\b | 現在完了の例
+@ 現在完了(継続)
++ 「(ずっと)〜している」(過去から今まで続く) | ずっと / 継続 / 続い / 今まで
++ have / has + 過去分詞 | 過去分詞 / have / has
++ for は期間、since は始まった時点 | for&期間 / since&から / since&始 / for / since
++ How long 〜? で期間をたずねる | how long / どのくらい / どれくらい
+= \b(have|has)\s+(\w+ed|been|known|lived|had|wanted)\b.*\b(for|since)\b | 継続の例
+@ 接続詞(when / if / because)
++ when は「〜するとき」 | when / とき / 時
++ if は「もし〜なら」 | if / もし / 条件
++ because は「〜なので」(理由) | because / 理由 / ので
++ when・if の中は未来のことでも現在形 | 現在形 / willを使わ / will を使わ / 未来
++ 文の前に置くときはコンマで区切る | コンマ / カンマ / , / 区切
+= \b(when|if|because)\b | when / if / because の例
+@ 疑問詞
++ 何・誰・どこ・いつ・なぜ・どのようにをたずねる語 | what / who / where / when / why / how / 何 / 誰 / どこ / いつ / なぜ
++ 疑問詞を文の最初に置き、そのあとは疑問文の語順 | 最初 / 文頭 / 先頭 / 疑問文の語順 / 語順
++ 疑問詞が主語のときはそのまま動詞を続ける | 主語 / do を使わ / didを使わ / did を使わ / そのまま
++ How many(数)・How much(量・値段)など | how many / how much / how long / how old / 数 / 値段
+= \b(what|who|where|when|why|how|which|whose)\b | 疑問詞を使った例
+@ 関係代名詞
++ 名詞を後ろから説明する | 後ろから / うしろから / 名詞を説明 / 名詞を修飾 / 説明
++ 人は who、もの・動物は which、どちらにも that | who&人 / which&もの / which / who / that
++ 主格(後ろに動詞)と目的格(後ろに主語 + 動詞) | 主格 / 目的格 / 後ろに動詞 / 主語と動詞
++ 目的格は省略できる | 省略
++ 説明される名詞を後ろでくり返さない | くり返さ / 繰り返さ / 二重 / 入れない
+= \b[a-z]+\s+(who|which|that)\s+[a-z]+ | 関係代名詞の例
+@ 分詞の後置修飾
++ 分詞を名詞の後ろに置いて説明する | 名詞の後ろ / 後ろから / 名詞を説明 / 名詞を修飾
++ 名詞 + 〜ing は「〜している…」 | ing&している / している / 現在分詞
++ 名詞 + 過去分詞は「〜された…」 | 過去分詞&された / された / 過去分詞
++ 名詞が「する」側か「される」側かで選ぶ | する側 / される側 / するか / されるか / 能動 / 受動
++ 1語だけなら名詞の前 | 1語 / 一語 / 名詞の前
+= \b[a-z]+\s+([a-z]+ing|written|made|spoken|taken|built|called|[a-z]+ed)\s+(by|in|on|at|with|from|over|the|a)\b | 分詞で名詞を説明した例
+@ 間接疑問
++ 疑問文を文の中に入れる形 | 文の中 / 文の一部 / 組み込 / 入れ
++ 疑問詞 + 主語 + 動詞(ふつうの語順) | 主語&動詞 / ふつうの語順 / 普通の語順 / 平叙文 / 語順
++ do / does / did は使わない | do / does / did / 使わない
++ Yes / No の疑問は if・whether | if / whether / かどうか
+= \b(know|wonder|tell me|ask|understand|remember)\s+(what|where|who|when|why|how|if|whether)\b | 間接疑問の例
+@ want / tell / ask 人 to 〜
++ want 人 to 〜 は「人に〜してほしい」 | want / してほしい / して欲しい
++ tell 人 to 〜 は「人に〜するように言う」 | tell / 言う / 命令
++ ask 人 to 〜 は「人に〜するように頼む」 | ask / 頼む / お願い
++ to 〜 をするのは「人」の方 | 人が / 人の方 / するのは人 / 動作をするのは
++ 否定は not to 〜 | not to
+= \b(want|wanted|told|tell|asked|ask|would like)\s+[a-z]+\s+(not\s+)?to\s+[a-z]+ | 動詞 + 人 + to の例
+@ It is 〜 for 人 to …
++ 「(人にとって)…することは〜だ」 | にとって / することは
++ It は仮の主語で、本当の主語は to 以下 | 仮の主語 / 形式主語 / 仮主語 / 本当の主語 / to以下 / to 以下
++ to … をする人は for + 人 | for&人 / for
++ kind・nice など人の性格は of 人 | of / kind / nice / 性格
+= \bit\s+(is|was)\s+[a-z]+\s+(for\s+[a-z]+\s+|of\s+[a-z]+\s+)?to\s+[a-z]+ | It is 〜 to … の例
+@ 名詞節(that 〜)
++ that + 主語 + 動詞で「〜ということ」 | ということ / that&主語
++ 文の中で名詞の働きをする | 名詞
++ think・know・hope などの後ろで使う | think / know / hope / say / believe / 思う
++ that は省略できる | 省略
++ 前の動詞が過去なら中も過去(時制の一致) | 時制の一致 / 過去 / 時制
+= \b(think|thought|know|knew|hope|said|say|believe|sure)\s+(that\s+)?[a-z]+\s+[a-z]+ | that 節の例
+@ 副詞節(when / before / after / until)
++ 接続詞 + 主語 + 動詞のまとまりで時などを表す | 時 / 接続詞 / まとまり
++ before・after・until・while などの意味 | before / after / until / while / 前に / あとで / までずっと / 間に
++ 文の前に置くときはコンマで区切る | コンマ / カンマ / 区切
++ 中は未来のことでも現在形 | 現在形 / 未来 / will
++ until(ずっと)と by the time(までには)のちがい | until / by the time / までには / ずっと
+= \b(when|before|after|until|while|as soon as|since)\s+[a-z]+\s+[a-z]+ | 時を表す副詞節の例
+@ 形容詞節(名詞を後ろから説明する節)
++ 名詞の後ろに関係詞 + 主語 + 動詞を置いて説明する | 名詞の後ろ / 後ろから / 名詞を説明 / 名詞を修飾
++ 人・ものは who・which・that | who / which / that
++ 場所は where、時は when | where / when / 場所 / 時
++ 後ろの文が欠けていれば関係代名詞、そろっていれば関係副詞 | 欠け / そろっ / 揃っ / 完全 / 不完全
++ 目的語の that・which は省略できる | 省略
+= \b[a-z]+\s+(who|which|that|where|when)\s+[a-z]+\s+[a-z]+ | 形容詞節の例
+@ 現在完了進行形
++ have / has been + 〜ing | have been / has been / been&ing
++ 動作が今まで続いている(ずっと〜し続けている) | 続い / ずっと / 継続 / 今まで
++ know・like など状態の動詞は現在完了を使う | 状態 / know / like / 現在完了
++ for・since・How long と一緒によく使う | for / since / how long
+= \b(have|has)\s+been\s+[a-z]+ing\b | 現在完了進行形の例
+@ 過去完了
++ had + 過去分詞 | had&過去分詞 / had
++ 過去のある時点を基準にする | 基準 / ある時点 / 過去のある / 時点
++ それより前のこと(大過去) | より前 / 大過去 / 過去の過去 / もっと前
++ その時点までの完了・経験・継続 | 完了 / 経験 / 継続 / までに
+= \bhad\s+(already\s+|never\s+|just\s+)?(\w+ed|\w+en|been|gone|left|seen|done|met|lost|had)\b | 過去完了の例
+@ 助動詞 + have + 過去分詞
++ 過去のことについての推量や後悔を表す | 過去 / 推量 / 後悔
++ must have は「〜したにちがいない」 | must have / ちがいない / 違いない
++ can't have は「〜したはずがない」 | can't have / cannot have / はずがない
++ should have は「〜すべきだったのに(しなかった)」 | should have / すべきだった / 後悔
++ may have は「〜したかもしれない」 | may have / might have / かもしれない
+= \b(must|can't|cannot|should|shouldn't|may|might|could)\s+have\s+(\w+ed|\w+en|been|done|left|seen|gone|made|had|lost)\b | 助動詞 + have + 過去分詞の例
+@ 仮定法過去
++ 今の事実と反対のこと・ありえないことを言う | 事実と反対 / 現実と反対 / 事実に反 / ありえない / 反対 / 想像
++ 今のことなのに過去形を使う | 過去形
++ If + 主語 + 過去形, 主語 + would / could + 原形 | would / could / 原形
++ be動詞は were を使う | were
+= \bif\s+[a-z]+\s+(were|had|knew|was|did|could|[a-z]+ed)\b.*\b(would|could|might)\s+[a-z]+ | 仮定法過去の例
+@ 仮定法過去完了
++ 過去の事実と反対のことを言う | 過去の事実 / 事実と反対 / 事実に反 / 反対 / あの時 / あのとき
++ If + 主語 + had + 過去分詞 | had&過去分詞 / had
++ 主節は would / could have + 過去分詞 | would have / could have / might have
++ 「今」の結果なら would + 原形(過去と今がまざった形) | 今 / 混合 / まざ / 混ざ / now
+= \bif\s+[a-z]+\s+had\s+(not\s+)?[a-z]+.*\b(would|could|might)n?'?t?\s+have\s+[a-z]+ | 仮定法過去完了の例
+@ I wish / as if
++ I wish は実現しない願い「〜ならいいのに」 | 願い / いいのに / 良いのに / 実現しない
++ 今の願いは過去形、過去への後悔は had + 過去分詞 | 過去形 / had / 後悔
++ as if は「まるで〜のように」 | as if / まるで
++ 実現しそうな願いは hope を使う | hope / 実現しそう / 実現する
+= \b(wish|as if|as though)\b | I wish / as if の例
+@ If it were not for / Without
++ 「〜がなければ」と、ないことを仮定する | がなければ / なかったら / なければ / 仮定
++ 今のことは If it were not for 〜 | were not for / were
++ 過去のことは If it had not been for 〜 | had not been for / had not been / 過去
++ Without 〜 / But for 〜 で言いかえられる | without / but for
+= \b(if it were not for|if it had not been for|without|but for|were it not for|had it not been for)\b | 「〜がなければ」の例
+@ 関係代名詞 what
++ what = the thing(s) which | the thing / thing which / thing that / もの / こと
++ 「〜すること・〜するもの」と訳す | すること / するもの / したこと / したもの
++ 先行詞(前の名詞)をふくむので前に名詞を置かない | 先行詞 / 前に名詞 / 含 / ふくむ / 置かない
+= \bwhat\s+[a-z]+\s+[a-z]+ | what を使った例
+@ 関係副詞
++ 場所は where、時は when、理由は why、方法は how | where / when / why / how / 場所 / 理由 / 方法
++ 後ろには主語・目的語がそろった完全な文が来る | 完全 / そろっ / 揃っ / 欠けていない
++ 欠けていれば関係代名詞(which など) | 欠け / 不完全 / 関係代名詞 / which
++ the way how とは言わない | the way / how
+= \b[a-z]+\s+(where|when|why)\s+[a-z]+\s+[a-z]+|\bthat's how\b|\bthis is how\b | 関係副詞の例
+@ 関係詞の非制限用法
++ 関係詞の前にコンマを置く | コンマ / カンマ / ,
++ 前の名詞に情報を付け足す(そしてその人は〜) | 付け足 / 付け加 / 補足 / 追加 / そして
++ , which は前の文全体を受けることができる | 文全体 / 前の文 / which
++ コンマの後ろに that は使えない | that
+= ,\s*(who|which|where|when)\b | コンマ + 関係詞の例
+@ 分詞構文
++ 接続詞と主語を省いて分詞で始める | 接続詞 / 主語 / 省
++ 時・理由・〜しながら など、意味は文脈で判断する | 理由 / 時 / ながら / 文脈 / 同時
++ 受け身の意味なら過去分詞で始める | 過去分詞 / 受け身 / される
++ 分詞の主語は主節の主語と同じ | 主語が同じ / 同じ主語 / 主節の主語 / 主語と同じ
++ 否定は Not + 〜ing、前のことは Having + 過去分詞 | not / having
+= ^\s*(not\s+)?([a-z]+ing|having\s+[a-z]+|[a-z]+ed|seen|written|taken|built|made|given)\b[^.]*,|,\s*[a-z]+ing\b | 分詞構文の例
+@ 付帯状況の with
++ with + 名詞 + 〜で「〜を…した状態で」 | 状態 / with
++ 名詞が「している」なら 〜ing | ing / している
++ 名詞が「されている」なら過去分詞 | 過去分詞 / されている / closed / crossed
++ 形容詞や on / off なども置ける | 形容詞 / on / off / open / full
+= \bwith\s+(my|his|her|the|their|your|a)?\s*[a-z]+\s+([a-z]+ing|[a-z]+ed|on|off|open|full|closed|crossed)\b | with + 名詞 + 〜 の例
+@ 使役動詞
++ make は「(無理に)〜させる」 | make / 無理に / 強制
++ let は「(望みどおり)〜させてやる」 | let / 許可 / させてあげる / させてやる / 許す
++ have は「〜してもらう」 | have / してもらう / 頼んで
++ 後ろは 人 + 動詞の原形(to はつけない) | 原形 / to をつけない / toをつけない / to はつけない / toはつけない / to なし
++ get 人 to 〜 / have + もの + 過去分詞 | get / 過去分詞 / されて
+= \b(made|make|makes|let|lets|had|have|has|got|get)\s+(me|him|her|us|them|my|his|[a-z]+)\s+[a-z]+ | 使役動詞の例
+@ 知覚動詞
++ see・hear・feel など見る・聞く・感じる動詞 | see / hear / feel / watch / 見る / 聞く / 感じる
++ 知覚動詞 + O + 原形は「最初から最後まで」 | 原形 / 最初から最後 / 全部 / 一部始終
++ 〜ing は「している途中」 | ing / 途中 / している
++ 過去分詞は「〜されるのを」 | 過去分詞 / される
++ 受け身では to が出る | to / 受け身
+= \b(saw|see|heard|hear|felt|feel|watched|watch|noticed)\s+[a-z]+\s+[a-z]+ | 知覚動詞の例
+@ too 〜 to … / enough to …
++ too + 形容詞 + to 〜 は「…すぎて〜できない」 | too / すぎて / 過ぎて / できない
++ 形容詞 + enough to 〜 は「〜できるほど十分…」 | enough / 十分 / できるほど
++ enough は形容詞の後ろ(名詞なら前) | 後ろ / 名詞の前 / 形容詞の後
++ so 〜 that … に書きかえられる | so / that / 書きかえ / 書き換え / 言いかえ / 言い換え
+= \b(too\s+[a-z]+\s+(for\s+[a-z]+\s+)?to|[a-z]+\s+enough\s+to|enough\s+[a-z]+\s+to)\s+[a-z]+ | too / enough の例
+@ 動名詞の慣用表現
++ 決まった言い方で動名詞(〜ing)を使う | 慣用 / 決まった / 熟語 / ing
++ look forward to・be used to の to は前置詞なので後ろは 〜ing | look forward / used to / 前置詞
++ be used to 〜ing(慣れている)と used to + 原形(以前は〜した) | 慣れ / 以前 / used to
++ be worth 〜ing・cannot help 〜ing など | worth / cannot help / can't help / no use / feel like / how about
+= \b(looking forward to|look forward to|used to|worth|help|no use|feel like|how about|on)\s+[a-z]+ing\b | 動名詞の慣用表現の例
+@ 比較の慣用表現
++ The + 比較級, the + 比較級 で「〜すればするほど…」 | ほど / すればする / the&比較級
++ 比較級 and 比較級 で「ますます〜」 | ますます / and
++ 比較級 than any other + 単数名詞 で最上級の意味 | any other / 最上級の意味 / 単数
++ No other 〜 as … as / 倍数表現 など | no other / times / 倍
+= \bthe\s+(more|less|[a-z]+er)\b.*,\s*the\s+(more|less|[a-z]+er)\b|\b([a-z]+er\s+and\s+[a-z]+er|more\s+and\s+more)\b|\bthan\s+any\s+other\b|\bno\s+other\b | 比較の慣用表現の例
+@ 強調構文
++ It is / was 〜 that … で「…なのは〜だ」と強調する | 強調 / なのは
++ 強調したい語句を It is と that の間に入れる | 間に / はさ / 挟
++ It is と that を取ると元の文に戻る | 元の文 / 取る / 取り去 / 戻る
++ 人なら who も使える・過去なら It was | who / it was / 過去
+= \bit\s+(is|was)\s+.+\s+(that|who)\s+[a-z]+ | 強調構文の例
+@ 倒置
++ ふつうの語順(主語 + 動詞)が入れかわる | 語順 / 入れかわ / 入れ替わ / 逆
++ 否定の語を文頭に出して強調する | 否定 / 文頭 / 前に出 / 強調
++ そのあとは疑問文と同じ語順 | 疑問文
++ Never・Little・Not until・No sooner など | never / little / not until / no sooner / hardly
++ So do I・Neither do I も倒置 | so do i / neither / so am i
+= \b(never|little|not until|no sooner|hardly|neither|so)\s+(have|has|had|did|do|does|am|is|was|can|will)\s+[a-z]+ | 倒置の例
+@ 否定の表現(部分否定・not until など)
++ not always・not all は「〜とは限らない」(部分否定) | 部分否定 / とは限らない / 限らない / not always / not all
++ not 〜 at all・never などは全部否定 | 全部否定 / 全否定 / at all / まったく / 全く
++ not 〜 until … は「…して初めて〜」 | until / 初めて / はじめて
++ never fail to(必ず〜する)など | never fail / 必ず / cannot / too
+= \b(not\s+always|not\s+all|not\s+every|at\s+all|until|never\s+fails?\s+to|none)\b | 否定の表現の例
+@ 形式目的語 it
++ 目的語が長いとき、仮の目的語 it を置く | 仮の目的語 / 形式目的語 / 仮目的語 / it
++ 本当の目的語は後ろの to 〜 や that 節 | 本当の目的語 / to以下 / to 以下 / that節 / that 節 / 後ろ
++ find・think・make + it + 形容詞 + to 〜 | find / think / make / consider
++ make it a rule to・take it for granted など | rule / granted / 慣用
+= \b(found|find|think|thought|make|makes|made|consider)\s+it\s+[a-z]+\s+(for\s+[a-z]+\s+)?(to|that)\b | 形式目的語 it の例
+@ 譲歩(no matter / however / whatever)
++ 「たとえ〜でも」「どんなに〜でも」と、それでも結果は変わらない | たとえ / どんなに / でも / 変わらない
++ however + 形容詞・副詞 + 主語 + 動詞 | however / 形容詞
++ whatever・whoever・wherever など疑問詞 + ever | whatever / whoever / wherever / whenever / ever
++ no matter + 疑問詞で言いかえられる | no matter
++ even if と even though のちがい | even if / even though
+= \b(however|whatever|whoever|wherever|whenever|no matter|even if|even though)\b | 譲歩の例
+@ 提案・要求の that 節 / It is time
++ suggest・insist・demand などの後ろの that 節 | suggest / insist / demand / recommend / 提案 / 要求
++ that 節の動詞は(should +)原形 | 原形 / should
++ 主語が he でも s をつけない(be動詞は be) | sをつけない / s をつけない / 三単現 / be
++ It is time + 主語 + 過去形で「もう〜する時間だ」 | it is time / it's time / 時間だ / 過去形
+= \b(suggest|suggested|insist|insisted|demand|demanded|recommend|recommended)\s+that\b|\bit'?s\s+(high\s+|about\s+)?time\b|\bit\s+is\s+time\b | 提案の that 節 / It is time の例

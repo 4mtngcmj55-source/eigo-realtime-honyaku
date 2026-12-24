@@ -49,6 +49,21 @@ for (const f of fs.readdirSync(__dirname).filter(x => /^les\d+\.txt$/.test(x)).s
 for (const [k, v] of Object.entries(L)) {
   if (!v.intro.length || !v.uses.length || v.quiz.length < 4 || !v.sum || !v.miss.length) err('', 0, '足りない: ' + k + ` intro${v.intro.length} use${v.uses.length} quiz${v.quiz.length} miss${v.miss.length} sum${!!v.sum}`);
 }
+// 日本語で説明する問題の採点基準(rub.txt)
+{
+  let r = null;
+  fs.readFileSync(path.join(__dirname, 'rub.txt'), 'utf8').split('\n').forEach((raw, i) => {
+    const line = raw.trim(), n = i + 1;
+    if (!line || line.startsWith('//')) return;
+    const t = line[0], body = line.slice(1).trim(), c = body.split(' | ').map(x => x.trim());
+    if (t === '@') { if (!L[body]) return err('rub.txt', n, '項目がない: ' + body); r = L[body].rub = {k: [], ex: null}; }
+    else if (!r) err('rub.txt', n, '@ の前の行');
+    else if (t === '+') { if (c.length !== 2) return err('rub.txt', n, '+ は2つ'); r.k.push([c[0], c[1].split(' / ').map(x => x.trim()).filter(Boolean)]); }
+    else if (t === '=') { if (c.length !== 2) return err('rub.txt', n, '= は2つ'); try { new RegExp(c[0], 'i'); } catch (e) { return err('rub.txt', n, '正規表現: ' + e.message); } r.ex = c; }
+    else err('rub.txt', n, '不明な行: ' + line);
+  });
+  for (const [k, v] of Object.entries(L)) if (!v.rub || v.rub.k.length < 3 || !v.rub.ex) err('rub.txt', 0, '採点基準が足りない: ' + k);
+}
 const miss = [...names].filter(x => !L[x]);
 console.log('教材', Object.keys(L).length, '/', names.size, miss.length ? '未作成: ' + miss.join(' / ') : '');
 console.log('問題', Object.values(L).reduce((s, v) => s + v.quiz.length, 0), '例文', Object.values(L).reduce((s, v) => s + v.uses.reduce((a, u) => a + u.ex.length, 0), 0));
